@@ -9,6 +9,7 @@ Lee este archivo antes de cada tarea en este repositorio.
 ## Tecnología
 
 - **React con TypeScript y Vite** como base del proyecto.
+- **Storybook** como catálogo para ver, probar y documentar cada componente.
 - **Tailwind** para los estilos.
 - **Tabler Icons** para los iconos.
 - **Ninguna librería de componentes:** los componentes los creamos desde cero.
