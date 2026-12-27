@@ -37,7 +37,7 @@ Quienes usan migasalud no ven miga directamente, pero son quienes más notan si 
 
 | Bloque | Qué incluye | Estado |
 |---|---|---|
-| Base del proyecto | React, Vite y Storybook | Pendiente |
+| Base del proyecto | React con TypeScript, Vite, Tailwind, Tabler Icons y Storybook | Pendiente |
 | Tokens | Color, tipografía, espaciado | Pendiente |
 | Componentes básicos | Botón, campo de texto, etiqueta, tarjeta | Pendiente |
 | Recetas y medicación | Lista de recetas, toma de medicación | Pendiente |
@@ -50,8 +50,12 @@ La lista es un punto de partida y cambiará a medida que avance el diseño.
 
 ## Tecnología prevista
 
-- [React](https://react.dev): para construir los componentes.
+- [React](https://react.dev) con [TypeScript](https://www.typescriptlang.org): para construir los componentes. TypeScript avisa si una pieza se usa con una opción que no existe.
 - [Vite](https://vite.dev): para ver los cambios al momento mientras se trabaja.
+- [Tailwind](https://tailwindcss.com): para los estilos.
+- [Tabler Icons](https://tabler.io/icons): para los iconos.
 - [Storybook](https://storybook.js.org): el catálogo donde se ve, se prueba y se documenta cada componente.
+
+No usamos ninguna librería de componentes: los creamos desde cero.
 
 Para trabajar en el proyecto hacen falta [Git](https://git-scm.com/downloads) y [Node.js](https://nodejs.org/es) en versión LTS, 22.12 o superior. Las instrucciones de instalación se añadirán cuando exista la base del proyecto.
