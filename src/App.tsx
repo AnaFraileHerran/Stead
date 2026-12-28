@@ -14,12 +14,7 @@ const pages: Page[] = [
   { path: '#/tailwind', name: 'Tailwind', Component: TailwindPage },
   ...Object.entries(screens).map(([file, Component]) => {
     const id = file.replace('./screens/', '').replace('.tsx', '')
-    const name = id.replaceAll('-', ' ')
-    return {
-      path: `#/${id}`,
-      name: name.charAt(0).toUpperCase() + name.slice(1),
-      Component,
-    }
+    return { path: `#/${id}`, name: id, Component }
   }),
 ]
 
@@ -38,21 +33,28 @@ function App() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <nav
-        aria-label="Pantallas"
-        className="flex shrink-0 gap-1 overflow-x-auto border-b border-slate-200 bg-white p-2"
-      >
-        {pages.map(({ path, name }) => (
-          <a
-            key={path}
-            href={path}
-            aria-current={path === page?.path ? 'page' : undefined}
-            className="rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700 aria-[current=page]:bg-teal-50 aria-[current=page]:text-teal-800"
+      <header className="shrink-0 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2 sm:px-6">
+          <span className="shrink-0 font-semibold text-slate-900">
+            Stead DS
+          </span>
+          <nav
+            aria-label="Pantallas"
+            className="flex min-w-0 gap-1 overflow-x-auto"
           >
-            {name}
-          </a>
-        ))}
-      </nav>
+            {pages.map(({ path, name }) => (
+              <a
+                key={path}
+                href={path}
+                aria-current={path === page?.path ? 'page' : undefined}
+                className="rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700 aria-[current=page]:bg-teal-50 aria-[current=page]:text-teal-800"
+              >
+                {name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
 
       <div key={hash} className="min-h-0 flex-1 overflow-y-auto">
         {page ? (
