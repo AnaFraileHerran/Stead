@@ -106,7 +106,7 @@ Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abr
 ### Lo que nos cuesta
 
 - **El código actual no cumple estos principios.** Según la auditoría, los cuatro componentes incumplen el principio 1, porque usan la paleta de Tailwind y números sueltos, y hay nombres que incumplen el 3. Hay que:
-  1. Definir los tokens de Stead DS: color con nombres según su uso, espaciado, radios, texto, sombras e iconos.
+  1. Definir los tokens de Stead DS: color con nombres según su uso, espaciado, radios, texto, sombras, iconos y tiempos.
   2. Migrar Button, Input, Card y Badge a esos tokens.
   3. Unificar el foco, que tiene una separación distinta en Button y en Input, y decidir qué rojo significa peligro: Badge usa otro que Button e Input.
   4. Decidir si se cambian los nombres que no siguen el vocabulario común, como `iconLeft` y `padding`, y cómo hacerlo sin romper lo que ya los usa.
@@ -115,4 +115,4 @@ Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abr
 - **Habrá más paradas al principio.** Con el principio 2, una pantalla puede quedarse bloqueada hasta que exista la pieza que falta. La pantalla «antes» ya señala las primeras candidatas: cabecera de pantalla, mensaje, lista de sugerencias y barra para escribir.
 - **La revisión es manual.** Depende de que quien revisa recorra la lista con cuidado, y algún color de la paleta se puede pasar por alto. Si ocurre a menudo, se valorará añadir comprobaciones automáticas en otro ADR.
 - **El producto es grande.** Stead DS cubre toda la app, así que falta decidir en qué orden se construye.
-- **Ampliar el alcance pide otro ADR.** Por ejemplo, para añadir gráficas. Hasta entonces, el panel no enseña bien cómo evoluciona una métrica.
+- **Ampliar el alcance requiere un ADR nuevo.** Añadir gráficas, modo oscuro, otra marca u otra plataforma no se decide sobre la marcha: se propone en un nuevo ADR que actualice o sustituya a este. Hasta que haya gráficas, el panel no enseña bien cómo evoluciona una métrica.
