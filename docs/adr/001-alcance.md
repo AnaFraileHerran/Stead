@@ -36,36 +36,52 @@ Antes de seguir creando piezas hace falta decidir qué cubre Stead DS y qué reg
 
 Cada principio se puede comprobar: se cumple o no se cumple.
 
-1. **Todo valor visual sale de un token, y el token se llama por su uso.** Por ejemplo, «acción principal» y no «verde azulado».
-   - *Se comprueba:* en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni colores de fábrica de Tailwind, como `bg-teal-700`.
+#### 1. Todo valor visual sale de un token
 
-2. **Las pantallas se montan con componentes de Stead DS. Si falta uno, el agente para, avisa y lo propone, sin construir nada.**
-   - *Se comprueba:* en `src/screens` no hay botones, campos ni tarjetas hechos a mano, ni trozos copiados de un componente. Antes de crear un componente nuevo, su propuesta tiene mi visto bueno por escrito.
+El token se llama por su uso, no por su aspecto: por ejemplo, «acción principal» y no «verde azulado».
 
-3. **La misma idea se llama igual en todos los componentes.**
-   - *Se comprueba:* al comparar las props de todos los componentes, no hay dos nombres para lo mismo, como hoy `icon` e `iconLeft`. Ningún token ni prop nuevo repite un significado que ya existía.
+**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni colores de fábrica de Tailwind, como `bg-teal-700`.
 
-4. **Todo cumple WCAG 2.2 nivel AA.** Como mínimo, en cada componente y cada pantalla:
-   - El texto tiene un contraste de al menos 4,5:1 con su fondo (3:1 si es grande).
-   - Los bordes de los controles, los iconos con significado y el indicador de foco tienen un contraste de al menos 3:1.
-   - Todo se puede usar solo con el teclado, y el foco se ve siempre.
-   - Las zonas que se pulsan miden al menos 24 × 24 px o tienen la separación que pide la norma.
-   - El color nunca es la única pista: un estado como error, aviso o éxito lleva también texto o icono.
-   - Todo campo tiene su etiqueta, y todo botón sin texto tiene una descripción para lectores de pantalla (`aria-label`).
-   - *Se comprueba:* la PR indica el contraste de las combinaciones de color nuevas, y se recorre el cambio con el teclado (Tab, Mayús + Tab, Intro y Espacio). El resto de criterios AA se revisa a mano en cada pantalla.
+#### 2. Las pantallas se montan con componentes de Stead DS
 
-5. **Cada componente se construye desde cero, con nuestra tecnología.** Los componentes se escriben en React con TypeScript y se estilan con Tailwind usando tokens. No se instalan ni se usan librerías de componentes (MUI, Chakra, Ant Design, shadcn/ui, Radix, Headless UI o similares). Los iconos salen solo de Tabler Icons.
-   - *Se comprueba:* el cambio no añade al proyecto ninguna librería de componentes (se revisa `package.json`), y todos los iconos que usa se importan de Tabler Icons.
+Si falta uno, el agente para, avisa y lo propone, sin construir nada. Para crearlo hace falta mi visto bueno por escrito.
+
+**Cómo se comprueba:** en `src/screens` no hay botones, campos ni tarjetas hechos a mano, ni trozos copiados de un componente. Cada componente nuevo tiene su propuesta aprobada.
+
+#### 3. La misma idea se llama igual en todos los componentes
+
+Ningún token ni prop nuevo repite un significado que ya existía.
+
+**Cómo se comprueba:** al comparar las props de todos los componentes, no hay dos nombres para lo mismo, como hoy `icon` e `iconLeft`.
+
+#### 4. Todo cumple WCAG 2.2 AA
+
+Cada componente y cada pantalla cumplen el nivel AA. Como mínimo:
+
+- El texto tiene un contraste de al menos **4,5:1** con su fondo (3:1 si es texto grande).
+- Los bordes de los controles, los iconos con significado y el indicador de foco tienen un contraste de al menos **3:1**.
+- Todo se puede usar **solo con teclado** y el **foco se ve siempre**.
+- Las zonas que se pueden pulsar miden al menos **24 × 24 px**.
+- **El color nunca es la única pista:** un estado (error, aviso, éxito) va siempre acompañado de un texto o un icono.
+- Todo campo tiene su etiqueta, y todo botón sin texto tiene una descripción para lectores de pantalla (`aria-label`).
+
+**Cómo se comprueba:** en la PR se indican los contrastes de las combinaciones de color nuevas y se recorre el cambio con el teclado (Tab, Mayús + Tab, Intro y Espacio) para confirmar que todo funciona y que el foco se ve.
+
+#### 5. Cada componente se construye desde cero, con nuestra tecnología
+
+Los componentes se escriben en React con TypeScript y se estilan con Tailwind usando tokens. No se instalan ni se usan librerías de componentes (MUI, Chakra, Ant Design, shadcn/ui, Radix, Headless UI o similares). Los iconos salen solo de Tabler Icons.
+
+**Cómo se comprueba:** el cambio no añade al proyecto ninguna librería de componentes (se revisa `package.json`) y todos los iconos que usa se importan de Tabler Icons.
 
 ### Documentación
 
 Un componente no está terminado hasta que está documentado.
 
-- *Se comprueba:* tiene historias en Storybook con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
+**Cómo se comprueba:** tiene historias en Storybook con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
 
 ### Lista de comprobación para cada PR
 
-Los principios y la documentación se comprueban **a mano, en cada PR**. Quien abre la PR copia esta lista en la descripción y marca lo que cumple. Quien revisa comprueba que es verdad. Si un punto no aplica al cambio, se indica.
+Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abre la PR la copia en la descripción. Quien revisa comprueba que es verdad.
 
 ```markdown
 - [ ] 1. Todos los valores visuales salen de un token: no hay hex, px, valores entre corchetes ni colores de fábrica de Tailwind.
