@@ -15,7 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Principal: Story = {}
+export const Default: Story = {}
 
 export const Variantes: Story = {
   render: () => (
@@ -38,7 +38,8 @@ export const Tamaños: Story = {
   ),
 }
 
-export const Iconos: Story = {
+export const ConIcono: Story = {
+  name: 'Con icono',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button iconLeft={IconPlus}>Añadir toma</Button>
@@ -58,5 +59,6 @@ export const Estados: Story = {
 }
 
 export const AnchoCompleto: Story = {
+  name: 'Ancho completo',
   args: { fullWidth: true },
 }

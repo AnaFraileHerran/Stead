@@ -20,7 +20,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Principal: Story = {}
+export const Default: Story = {}
 
 export const Variantes: Story = {
   render: (args) => (
@@ -32,7 +32,7 @@ export const Variantes: Story = {
   ),
 }
 
-export const EspacioInterior: Story = {
+export const Padding: Story = {
   render: (args) => (
     <div className="grid items-start gap-5 sm:grid-cols-3">
       <Card {...args} padding="sm" title="Pequeño" />
@@ -42,10 +42,32 @@ export const EspacioInterior: Story = {
   ),
 }
 
+export const ConIcono: Story = {
+  name: 'Con icono',
+  args: { icon: IconPill, className: 'max-w-sm' },
+}
+
+export const ConPie: Story = {
+  name: 'Con pie',
+  args: {
+    footer: <Button size="sm">Marcar toma</Button>,
+    className: 'max-w-sm',
+  },
+}
+
+export const SinCabecera: Story = {
+  name: 'Sin cabecera',
+  args: {
+    title: undefined,
+    description: undefined,
+    className: 'max-w-sm',
+  },
+}
+
 export const Completa: Story = {
   args: {
     icon: IconPill,
-    aside: <Badge tone="success">Al día</Badge>,
+    aside: <Badge variant="success">Al día</Badge>,
     footer: <Button size="sm">Marcar toma</Button>,
     className: 'max-w-sm',
   },

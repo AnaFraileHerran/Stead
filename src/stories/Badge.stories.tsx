@@ -18,16 +18,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Principal: Story = {}
+export const Default: Story = {}
 
-export const Significados: Story = {
+export const Variantes: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge tone="neutral">Pendiente</Badge>
-      <Badge tone="info">Nuevo</Badge>
-      <Badge tone="success">Tomada</Badge>
-      <Badge tone="warning">Caduca pronto</Badge>
-      <Badge tone="danger">Olvidada</Badge>
+      <Badge variant="neutral">Pendiente</Badge>
+      <Badge variant="info">Nuevo</Badge>
+      <Badge variant="success">Tomada</Badge>
+      <Badge variant="warning">Caduca pronto</Badge>
+      <Badge variant="danger">Olvidada</Badge>
     </div>
   ),
 }
@@ -41,16 +41,17 @@ export const Tamaños: Story = {
   ),
 }
 
-export const Iconos: Story = {
+export const ConIcono: Story = {
+  name: 'Con icono',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge tone="info" icon={IconInfoCircle}>
+      <Badge variant="info" icon={IconInfoCircle}>
         Nuevo
       </Badge>
-      <Badge tone="success" icon={IconCheck}>
+      <Badge variant="success" icon={IconCheck}>
         Tomada
       </Badge>
-      <Badge tone="warning" icon={IconAlertTriangle}>
+      <Badge variant="warning" icon={IconAlertTriangle}>
         Caduca pronto
       </Badge>
     </div>
