@@ -179,3 +179,58 @@ Un agente que no lea el código probará primero el nombre más habitual en otra
 - En Input, `className` va al contenedor, pero el resto de props van al campo.
 - En Input, `hint` desaparece cuando hay `error`.
 - En Card, `title` y `description` solo admiten texto, y el título siempre es un `h3`.
+
+## 5. Prueba sin reglas
+
+Qué pasa cuando un agente hace una pantalla con estos componentes, pero sin tokens ni reglas que le digan cómo usarlos. La pantalla es `src/screens/antes.tsx`, revisada sobre el commit `ec2bec5`.
+
+| Qué se ha buscado | Resultado |
+|---|---|
+| Valores escritos a mano | 10: ocho colores de Tailwind, un tamaño de icono y un ancho máximo |
+| Componentes copiados en vez de usados | 2: la cabecera de Card y el borde de foco |
+| Nombres distintos de los de los componentes | Ninguna prop mal escrita; 3 nombres propios que no coinciden |
+
+### Valores escritos a mano
+
+| Archivo y línea | Valor | Para qué |
+|---|---|---|
+| `src/screens/antes.tsx:101` | `text-slate-800` | Texto de la pantalla |
+| `src/screens/antes.tsx:102` | `border-slate-200` | Línea bajo la cabecera |
+| `src/screens/antes.tsx:104` | `bg-teal-50`, `text-teal-700` | Círculo del icono |
+| `src/screens/antes.tsx:105` | `size={22}` | Tamaño del icono, en píxeles |
+| `src/screens/antes.tsx:108` | `text-slate-900` | Título |
+| `src/screens/antes.tsx:109` | `text-slate-600` | Subtítulo |
+| `src/screens/antes.tsx:128` | `focus-visible:outline-teal-700` | Borde de foco del historial |
+| `src/screens/antes.tsx:160` | `max-w-[85%]` | Ancho máximo de cada mensaje |
+| `src/screens/antes.tsx:191` | `border-slate-200` | Línea sobre el campo |
+
+Los ocho usos son de seis colores distintos, y todos están ya escritos a mano dentro de los componentes: la pantalla los repite porque no hay un token que los nombre. `max-w-[85%]` es el único valor inventado, fuera de la escala de Tailwind.
+
+### Componentes copiados en vez de usados
+
+**La cabecera de la pantalla rehace la de Card** (`src/screens/antes.tsx:103-111`): icono en una caja verde, título y subtítulo. Al copiarla a mano, ya se han separado en dos detalles:
+
+| Parte | En la pantalla | En Card | ¿Igual? |
+|---|---|---|---|
+| Caja del icono | `src/screens/antes.tsx:104`, `rounded-full` | `src/components/Card.tsx:50`, `rounded-lg` | No: círculo frente a esquinas de 8 px |
+| Tamaño del icono | `src/screens/antes.tsx:105`, `size={22}` | `src/components/Card.tsx:51`, `size={22}` | Sí |
+| Título | `src/screens/antes.tsx:108`, `text-lg` | `src/components/Card.tsx:55`, sin tamaño (16 px) | No: 18 px frente a 16 px |
+| Subtítulo | `src/screens/antes.tsx:109`, `text-sm text-slate-600` | `src/components/Card.tsx:57`, `text-sm text-slate-600` | Sí |
+
+Usar Card tal cual tampoco habría servido: su título siempre es un `h3`, y una pantalla necesita un `h1`. Falta una pieza de cabecera.
+
+**El borde de foco del historial** (`src/screens/antes.tsx:128`) repite el de Button (`src/components/Button.tsx:54`) y el de Input (`src/components/Input.tsx:63`), con otra separación.
+
+No hay botones, campos ni tarjetas rehechos a mano: todos son Button, Input y Card.
+
+### Nombres distintos de los de los componentes
+
+Todas las props que se pasan a Button, Card e Input existen y están bien escritas. Lo que no coincide son los nombres que la pantalla usa para sus propios datos:
+
+| Archivo y línea | En la pantalla | En los componentes | Por qué confunde |
+|---|---|---|---|
+| `src/screens/antes.tsx:23` | `icon` | `iconLeft` en Button | Hay que traducirlo en la línea 146: `iconLeft={icon}` |
+| `src/screens/antes.tsx:15` | `text` | `children` en Card y Button | Además cambia de nombre dos veces: a `suggestion` (línea 142) y a `body` (línea 157) |
+| `src/screens/antes.tsx:17` | `card` | `Card` es un componente | Aquí `card` son solo datos: icono, título y descripción |
+
+**Límite de esta prueba:** quien hizo la pantalla había leído antes los componentes y esta auditoría. Que las props estén bien no demuestra que un agente sin ese contexto las acertara.
