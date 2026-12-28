@@ -40,19 +40,23 @@ Cada principio se puede comprobar: se cumple o no se cumple.
 
 Son valores visuales el color, el espaciado, los radios, el texto, las sombras, el tamaño de los iconos y los tiempos de las animaciones. El token se llama por su uso, no por su aspecto: por ejemplo, «acción principal» y no «verde azulado».
 
-**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni valores de fábrica de Tailwind, como `bg-teal-700` o `rounded-lg`. Cada valor visual usa un nombre que está en la lista de tokens de Stead DS.
+Todos los tokens se definen en `src/styles/tokens.css`. Los hay de dos tipos: los **primitivos** guardan el valor (un verde concreto) y los **semánticos** dicen para qué se usa (acción principal) y apuntan a un primitivo. Los componentes y las pantallas usan solo los semánticos.
+
+**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni valores de fábrica de Tailwind, como `bg-teal-700` o `rounded-lg`. Cada valor visual usa un token semántico de `src/styles/tokens.css`, nunca uno primitivo.
 
 #### 2. Las pantallas se montan con componentes de Stead DS
 
 Si falta uno, el agente para, avisa y lo propone, sin construir nada. Para crearlo hace falta mi visto bueno por escrito.
 
-**Cómo se comprueba:** en `src/screens` no hay etiquetas HTML `button`, `input`, `select` ni `textarea`, ni clases de fondo, borde, radio o sombra: si una pantalla las necesita, es que falta un componente. La PR que añade un componente enlaza el mensaje donde lo aprobé.
+Cada componente se usa para lo que dice su página Docs de Storybook, y las pantallas no le cambian el aspecto. Para colocarlo, se mete en una caja de maquetación.
+
+**Cómo se comprueba:** en `src/screens` no hay etiquetas HTML `button`, `input`, `select` ni `textarea`, ni clases de fondo, borde, radio o sombra: si una pantalla las necesita, es que falta un componente. Tampoco se pasa `className` a los componentes. En Storybook se mira que cada uno se use para lo que dice su página Docs. La PR que añade un componente enlaza el mensaje donde lo aprobé.
 
 #### 3. La misma idea se llama igual en todos los componentes
 
 Dos props significan lo mismo si se pueden describir con la misma frase, como hoy `icon` e `iconLeft`: «icono antes del texto». Con los tokens pasa igual.
 
-**Cómo se comprueba:** la PR describe en una frase cada prop y cada token nuevos. Se busca esa frase en las tablas de props de Storybook y en la lista de tokens: si ya hay un nombre para ella, se usa ese.
+**Cómo se comprueba:** la PR describe en una frase cada prop y cada token nuevos. Se busca esa frase en las tablas de props de Storybook y en `src/styles/tokens.css`: si ya hay un nombre para ella, se usa ese.
 
 #### 4. Todo cumple WCAG 2.2 AA
 
@@ -77,9 +81,9 @@ Los componentes se escriben en React con TypeScript y se estilan con Tailwind us
 
 | Principio | Revisando el código | Mirándolo en Storybook |
 |---|---|---|
-| 1. Todo valor visual sale de un token | **Sí.** Se buscan valores a mano y de fábrica en `src/components` y `src/screens` | No: un valor a mano y un token pueden verse igual |
-| 2. Las pantallas se montan con componentes de Stead DS | **Sí.** Se buscan etiquetas HTML y clases de fondo, borde, radio y sombra en `src/screens` | No: Storybook enseña componentes, no pantallas |
-| 3. La misma idea se llama igual en todos los componentes | **Sí, los tokens.** Se comparan en la lista de tokens | **Sí, las props.** Se comparan en la tabla de la página Docs de cada componente |
+| 1. Todo valor visual sale de un token | **Sí.** Se buscan valores a mano, valores de fábrica y tokens primitivos en `src/components` y `src/screens` | No: un valor a mano y un token pueden verse igual |
+| 2. Las pantallas se montan con componentes de Stead DS | **Sí.** Se buscan etiquetas HTML, clases de fondo, borde, radio y sombra, y `className` en los componentes de `src/screens` | **Sí, el uso.** Cada componente se usa para lo que dice su página Docs |
+| 3. La misma idea se llama igual en todos los componentes | **Sí, los tokens.** Se comparan en `src/styles/tokens.css` | **Sí, las props.** Se comparan en la tabla de la página Docs de cada componente |
 | 4. Todo cumple WCAG 2.2 AA | **Sí, las etiquetas.** Se busca que cada campo tenga la suya y cada botón sin texto, su `aria-label` | **Sí, lo demás.** Contraste, teclado, foco, tamaño y color. Las pantallas se miran en su dirección |
 | 5. Cada componente se construye desde cero, con nuestra tecnología | **Sí.** Se revisan `package.json` y las importaciones de `src/components` | No: no se ve de dónde sale una pieza |
 
@@ -87,19 +91,19 @@ Los componentes se escriben en React con TypeScript y se estilan con Tailwind us
 
 Un componente no está terminado hasta que está documentado.
 
-**Cómo se comprueba:** tiene historias en Storybook con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
+**Cómo se comprueba:** su página Docs de Storybook dice para qué se usa, tiene historias con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
 
 ### Lista de comprobación para cada PR
 
 Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abre la PR la copia en la descripción. Quien revisa comprueba que es verdad.
 
 ```markdown
-- [ ] 1. Todos los valores visuales salen de un token: no hay hex, px, valores entre corchetes ni valores de fábrica de Tailwind.
-- [ ] 2. Las pantallas no tienen botones ni campos HTML, ni fondos, bordes, radios o sombras propios. Cada componente nuevo enlaza el visto bueno de Ana.
+- [ ] 1. Todos los valores visuales salen de un token: no hay hex, px, valores entre corchetes, valores de fábrica de Tailwind ni tokens primitivos.
+- [ ] 2. Las pantallas no tienen botones ni campos HTML, ni fondos, bordes, radios o sombras propios, ni pasan className a los componentes. Cada componente se usa para lo que dice su página Docs. Cada componente nuevo enlaza el visto bueno de Ana.
 - [ ] 3. Cada prop y cada token nuevos están descritos en una frase, y ningún otro nombre significa lo mismo.
 - [ ] 4. Cumple los seis puntos de WCAG 2.2 AA: contrastes nuevos indicados y cambio recorrido con el teclado.
 - [ ] 5. No se añade ninguna librería de componentes, y los componentes solo importan de React, Tabler Icons y el proyecto.
-- [ ] Documentación: cada componente nuevo o cambiado tiene sus historias de Storybook y su fila en docs/componentes.md.
+- [ ] Documentación: cada componente nuevo o cambiado explica para qué se usa y tiene sus historias de Storybook y su fila en docs/componentes.md.
 ```
 
 ## Consecuencias
@@ -116,11 +120,12 @@ Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abr
 ### Lo que nos cuesta
 
 - **El código actual no cumple estos principios.** Según la auditoría, los cuatro componentes incumplen el principio 1, porque usan la paleta de Tailwind y números sueltos, y hay nombres que incumplen el 3. Hay que:
-  1. Definir los tokens de Stead DS: color con nombres según su uso, espaciado, radios, texto, sombras, iconos y tiempos.
+  1. Definir los tokens de Stead DS en `src/styles/tokens.css`: color con nombres según su uso, espaciado, radios, texto, sombras, iconos y tiempos.
   2. Migrar Button, Input, Card y Badge a esos tokens.
   3. Unificar el foco, que tiene una separación distinta en Button y en Input, y decidir qué rojo significa peligro: Badge usa otro que Button e Input.
   4. Decidir si se cambian los nombres que no siguen el vocabulario común, como `iconLeft` y `padding`, y cómo hacerlo sin romper lo que ya los usa.
   5. Revisar los cuatro componentes con WCAG 2.2 AA. De momento solo se ha medido el contraste del texto de Badge.
+  6. Explicar para qué se usa cada componente en su página Docs. Hoy Badge, Card e Input no tienen descripción, y la de Button solo habla de su forma.
 - **La pantalla [`src/screens/antes.tsx`](../../src/screens/antes.tsx) se queda como está.** Es la prueba sin reglas y sirve de ejemplo de lo que este ADR quiere evitar. Es la única excepción a los principios y no se usa como modelo.
 - **Habrá más paradas al principio.** Con el principio 2, una pantalla puede quedarse bloqueada hasta que exista la pieza que falta. La pantalla «antes» ya señala las primeras candidatas: cabecera de pantalla, mensaje, lista de sugerencias y barra para escribir.
 - **La revisión es manual.** Depende de que quien revisa recorra la lista con cuidado, y algún color de la paleta se puede pasar por alto. Si ocurre a menudo, se valorará añadir comprobaciones automáticas en otro ADR.
