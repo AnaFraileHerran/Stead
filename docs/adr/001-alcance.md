@@ -94,25 +94,25 @@ Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abr
 
 ## Consecuencias
 
-**Qué ganamos**
+### Lo que ganamos
 
-- Cambiar un color de marca será cambiar un token, no revisar cada componente.
-- Un agente o alguien nuevo en el equipo sabe qué puede usar y cuándo tiene que parar.
-- Cada PR se revisa con la misma lista.
+- **Una única fuente de verdad.** Al cambiar un token cambia todo lo que lo usa, sin revisar cada componente.
+- **Coherencia sin copiar.** Quien diseña o programa, persona o agente, ya no tiene que copiar `bg-teal-700` de otro componente: usa el token que significa lo mismo.
+- **Los huecos del sistema se ven.** Al obligar a parar y avisar, sabremos qué piezas faltan en vez de descubrirlas repetidas y distintas en cada pantalla.
+- **Una base accesible.** Fijar AA en todo hace que más personas puedan usar Stead, sea cual sea su forma de acceder. En una app de salud es esencial.
+- **Unos límites claros.** Al dejar fuera las gráficas, el modo oscuro, otras marcas y las apps nativas, podemos centrarnos en hacer bien la web.
+- **Una misma revisión para todo.** Cada PR se revisa con la misma lista.
 
-**Qué nos cuesta**
+### Lo que nos cuesta
 
-- El alcance es grande: cubre toda la app. Habrá que decidir en qué orden se construye.
-- Sin gráficas, el panel no enseña bien cómo evoluciona una métrica. Para añadirlas hará falta otro ADR.
-- La revisión es manual: depende de que alguien la haga con atención en cada PR.
-- Parar a proponer cada componente que falta hace más lentas las primeras pantallas.
-- Habrá que cambiar nombres que ya se usan y actualizar sus historias y pantallas.
-
-**Qué hay que arreglar**
-
-Hoy no se cumplen todos los principios:
-
-- **Principio 1:** faltan los tokens. Hay que sustituir los valores a mano de las secciones 3 y 5 de la auditoría.
-- **Principio 2:** falta una cabecera de pantalla, que en `antes.tsx` está copiada de Card.
-- **Principio 3:** hay que unificar los nombres de la sección 4 de la auditoría.
-- **Principio 4:** falta una revisión completa. De momento solo se ha medido el contraste del texto de Badge.
+- **El código actual no cumple estos principios.** Según la auditoría, los cuatro componentes incumplen el principio 1, porque usan la paleta de Tailwind y números sueltos, y hay nombres que incumplen el 3. Hay que:
+  1. Definir los tokens de Stead DS: color con nombres según su uso, espaciado, radios, texto, sombras e iconos.
+  2. Migrar Button, Input, Card y Badge a esos tokens.
+  3. Unificar el foco, que tiene una separación distinta en Button y en Input, y decidir qué rojo significa peligro: Badge usa otro que Button e Input.
+  4. Decidir si se cambian los nombres que no siguen el vocabulario común, como `iconLeft` y `padding`, y cómo hacerlo sin romper lo que ya los usa.
+  5. Revisar los cuatro componentes con WCAG 2.2 AA. De momento solo se ha medido el contraste del texto de Badge.
+- **La pantalla [`src/screens/antes.tsx`](../../src/screens/antes.tsx) se queda como está.** Es la prueba sin reglas y sirve de ejemplo de lo que este ADR quiere evitar. Es la única excepción a los principios y no se usa como modelo.
+- **Habrá más paradas al principio.** Con el principio 2, una pantalla puede quedarse bloqueada hasta que exista la pieza que falta. La pantalla «antes» ya señala las primeras candidatas: cabecera de pantalla, mensaje, lista de sugerencias y barra para escribir.
+- **La revisión es manual.** Depende de que quien revisa recorra la lista con cuidado, y algún color de la paleta se puede pasar por alto. Si ocurre a menudo, se valorará añadir comprobaciones automáticas en otro ADR.
+- **El producto es grande.** Stead DS cubre toda la app, así que falta decidir en qué orden se construye.
+- **Ampliar el alcance pide otro ADR.** Por ejemplo, para añadir gráficas. Hasta entonces, el panel no enseña bien cómo evoluciona una métrica.
