@@ -1,0 +1,137 @@
+import {
+  IconAlertTriangle,
+  IconArrowRight,
+  IconCalendar,
+  IconCheck,
+  IconInfoCircle,
+  IconMail,
+  IconPill,
+  IconPlus,
+  IconYoga,
+} from '@tabler/icons-react'
+import type { ReactNode } from 'react'
+import { Badge, Button, Card, Input } from './components'
+
+// Muestra de los componentes de Stead DS. Los textos son ejemplos.
+
+function Example({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-10">
+      <h3 className="mb-4 text-xl font-semibold">{title}</h3>
+      <div className="space-y-4">{children}</div>
+    </section>
+  )
+}
+
+function Row({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap items-center gap-3">{children}</div>
+}
+
+export function ComponentShowcase() {
+  return (
+    <section className="mt-12">
+      <h2 className="text-3xl font-bold">Componentes</h2>
+
+      <Example title="Button">
+        <Row>
+          <Button>Pedir cita</Button>
+          <Button variant="secondary">Ver análisis</Button>
+          <Button variant="ghost">Cancelar</Button>
+          <Button variant="danger">Borrar receta</Button>
+        </Row>
+        <Row>
+          <Button size="sm">Pequeño</Button>
+          <Button size="md">Mediano</Button>
+          <Button size="lg">Grande</Button>
+        </Row>
+        <Row>
+          <Button iconLeft={IconPlus}>Añadir toma</Button>
+          <Button variant="secondary" iconRight={IconArrowRight}>
+            Siguiente
+          </Button>
+          <Button loading>Guardando</Button>
+          <Button disabled>Desactivado</Button>
+        </Row>
+      </Example>
+
+      <Example title="Input">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Input label="Nombre" placeholder="Escribe tu nombre" required />
+          <Input
+            label="Correo"
+            type="email"
+            icon={IconMail}
+            placeholder="nombre@ejemplo.com"
+            hint="Te avisaremos de tus citas aquí."
+          />
+          <Input
+            label="Fecha de la cita"
+            icon={IconCalendar}
+            defaultValue="32/01/2027"
+            error="Esta fecha no existe. Revisa el día."
+          />
+          <Input label="Número de historia" defaultValue="000123" disabled />
+        </div>
+      </Example>
+
+      <Example title="Badge">
+        <Row>
+          <Badge>Pendiente</Badge>
+          <Badge tone="info" icon={IconInfoCircle}>
+            Nuevo
+          </Badge>
+          <Badge tone="success" icon={IconCheck}>
+            Tomada
+          </Badge>
+          <Badge tone="warning" icon={IconAlertTriangle}>
+            Caduca pronto
+          </Badge>
+          <Badge tone="danger">Olvidada</Badge>
+          <Badge size="md" tone="success" icon={IconCheck}>
+            Tamaño mediano
+          </Badge>
+        </Row>
+      </Example>
+
+      <Example title="Card">
+        <div className="grid gap-5 md:grid-cols-3">
+          <Card
+            title="Ibuprofeno"
+            description="Cada 8 horas"
+            icon={IconPill}
+            aside={<Badge tone="success">Al día</Badge>}
+            footer={<Button size="sm">Marcar toma</Button>}
+          >
+            <p className="text-sm">Próxima toma a las 16:00.</p>
+          </Card>
+          <Card
+            variant="elevated"
+            title="Yoga suave"
+            description="30 min, online"
+            icon={IconYoga}
+            footer={
+              <Button size="sm" variant="secondary">
+                Reservar
+              </Button>
+            }
+          >
+            <p className="text-sm">Hoy a las 19:00.</p>
+          </Card>
+          <Card
+            variant="subtle"
+            title="Dentista"
+            description="Revisión anual"
+            icon={IconCalendar}
+            footer={
+              <Button size="sm" variant="ghost">
+                Ver cita
+              </Button>
+            }
+          >
+            <p className="text-sm">12 de enero, 10:30.</p>
+          </Card>
+        </div>
+      </Example>
+    </section>
+  )
+}
