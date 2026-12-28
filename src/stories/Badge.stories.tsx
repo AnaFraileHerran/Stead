@@ -10,7 +10,10 @@ const meta = {
   title: 'Componentes/Badge',
   component: Badge,
   args: { children: 'Pendiente' },
+  // Orden de las opciones en el panel de controles.
   argTypes: {
+    variant: { options: ['neutral', 'info', 'success', 'warning', 'danger'] },
+    size: { options: ['sm', 'md'] },
     icon: { control: false },
   },
 } satisfies Meta<typeof Badge>
