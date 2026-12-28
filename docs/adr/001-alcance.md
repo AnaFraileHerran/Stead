@@ -39,7 +39,7 @@ Cada principio se puede comprobar: se cumple o no se cumple.
 1. **Todo valor visual sale de un token, y el token se llama por su uso.** Por ejemplo, «acción principal» y no «verde azulado».
    - *Se comprueba:* en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni colores de fábrica de Tailwind, como `bg-teal-700`.
 
-2. **Las pantallas se montan con componentes de Stead DS. Si falta uno, el agente para y lo propone.**
+2. **Las pantallas se montan con componentes de Stead DS. Si falta uno, el agente para, avisa y lo propone, sin construir nada.**
    - *Se comprueba:* en `src/screens` no hay botones, campos ni tarjetas hechos a mano, ni trozos copiados de un componente. Antes de crear un componente nuevo, su propuesta tiene mi visto bueno por escrito.
 
 3. **La misma idea se llama igual en todos los componentes.**
@@ -51,17 +51,28 @@ Cada principio se puede comprobar: se cumple o no se cumple.
 5. **Ningún componente está terminado sin su documentación.**
    - *Se comprueba:* tiene historias en Storybook con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
 
+### Cómo se comprueban
+
+A mano, en cada PR, con esta lista:
+
+- [ ] Todos los valores visuales salen de un token.
+- [ ] Las pantallas solo usan componentes de Stead DS, y no se ha creado ninguno sin mi visto bueno.
+- [ ] La misma idea se llama igual en todos los componentes.
+- [ ] Cumple WCAG 2.2 AA.
+- [ ] Cada componente nuevo o cambiado tiene su documentación al día.
+
 ## Consecuencias
 
 **Qué ganamos**
 
 - Cambiar un color de marca será cambiar un token, no revisar cada componente.
 - Un agente o alguien nuevo en el equipo sabe qué puede usar y cuándo tiene que parar.
-- Cada PR se revisa con las mismas cinco preguntas.
+- Cada PR se revisa con la misma lista.
 
 **Qué nos cuesta**
 
 - El alcance es grande: cubre toda la app. Habrá que decidir en qué orden se construye.
+- La revisión es manual: depende de que alguien la haga con atención en cada PR.
 - Parar a proponer cada componente que falta hace más lentas las primeras pantallas.
 - Habrá que cambiar nombres que ya se usan y actualizar sus historias y pantallas.
 
