@@ -1,0 +1,99 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import '@fontsource/hanken-grotesk/400.css'
+import '@fontsource/hanken-grotesk/500.css'
+import '@fontsource/hanken-grotesk/600.css'
+import '@fontsource/hanken-grotesk/700.css'
+import {
+  Bordes,
+  Breakpoints,
+  Colores,
+  Espaciado,
+  Familias,
+  Interlineados,
+  Pesos,
+  Radios,
+  Sombras,
+  Tamanos,
+} from './PrimitivosMuestras'
+
+<Meta title="Fundamentos/Primitivos" />
+
+# Primitivos
+
+Son los valores básicos de Stead DS, como las variables de una colección «Primitives» en Figma. Dicen **qué valor es**, no para qué se usa.
+
+Esta página lee `tokens/tokens.json`: si cambia el archivo, cambia la página. Los componentes todavía no usan estos valores.
+
+## Color
+
+`slate`, `blue`, `red`, `orange` y `green` son los de Tailwind. `brand` es la escala de Stead: sale de `#005f78`, que es el tono 800.
+
+<Unstyled>
+  <Colores />
+</Unstyled>
+
+## Espaciado
+
+100 son 4px.
+
+<Unstyled>
+  <Espaciado />
+</Unstyled>
+
+## Radios
+
+Usan la misma escala que el espaciado.
+
+<Unstyled>
+  <Radios />
+</Unstyled>
+
+## Grosor de borde
+
+El nombre es el valor en px.
+
+<Unstyled>
+  <Bordes />
+</Unstyled>
+
+## Familia tipográfica
+
+<Unstyled>
+  <Familias />
+</Unstyled>
+
+## Tamaño de texto
+
+<Unstyled>
+  <Tamanos />
+</Unstyled>
+
+## Peso
+
+<Unstyled>
+  <Pesos />
+</Unstyled>
+
+## Interlineado
+
+100 son 4px, como en el espaciado. Las bandas muestran la altura de cada línea.
+
+<Unstyled>
+  <Interlineados />
+</Unstyled>
+
+## Sombra
+
+Las sombras se montan con tres piezas: desplazamiento, desenfoque y color. Cada fila cambia una y deja fijas las otras dos.
+
+<Unstyled>
+  <Sombras />
+</Unstyled>
+
+## Breakpoints
+
+El ancho de ventana a partir del cual cambia la composición. Las barras están a escala.
+
+<Unstyled>
+  <Breakpoints />
+</Unstyled>
