@@ -6,6 +6,14 @@ const meta = {
   title: 'Componentes/Button',
   component: Button,
   args: { children: 'Pedir cita' },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Botón con forma de píldora: los extremos son totalmente redondos en todas las variantes y tamaños, también a ancho completo.',
+      },
+    },
+  },
   // Orden de las opciones en el panel de controles.
   argTypes: {
     variant: { options: ['primary', 'secondary', 'ghost', 'danger'] },
