@@ -1,4 +1,5 @@
 import { useSyncExternalStore, type ComponentType } from 'react'
+import { SteadPage } from './SteadPage.tsx'
 import { TailwindPage } from './TailwindPage.tsx'
 
 type Page = { path: string; name: string; Component: ComponentType }
@@ -9,6 +10,9 @@ const screens = import.meta.glob<ComponentType>('./screens/*.tsx', {
   eager: true,
   import: 'default',
 })
+
+// Se abre desde el nombre del design system, a la izquierda del menú.
+const home: Page = { path: '#/', name: 'Stead DS', Component: SteadPage }
 
 const pages: Page[] = [
   { path: '#/tailwind', name: 'Tailwind', Component: TailwindPage },
@@ -25,19 +29,22 @@ function subscribe(onChange: () => void) {
 
 function App() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash)
-  // Sin dirección, se abre la primera página.
   const page =
     hash === '' || hash === '#/'
-      ? pages[0]
+      ? home
       : pages.find(({ path }) => path === hash)
 
   return (
     <div className="flex h-dvh flex-col">
       <header className="shrink-0 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2 sm:px-6">
-          <span className="shrink-0 font-semibold text-slate-900">
-            Stead DS
-          </span>
+        <div className="mx-auto flex max-w-6xl items-center gap-1 px-2 py-2 sm:px-4">
+          <a
+            href={home.path}
+            aria-current={page === home ? 'page' : undefined}
+            className="shrink-0 rounded-full px-4 py-2 font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700 aria-[current=page]:bg-teal-50 aria-[current=page]:text-teal-800"
+          >
+            {home.name}
+          </a>
           <nav
             aria-label="Pantallas"
             className="flex min-w-0 gap-1 overflow-x-auto"
