@@ -20,3 +20,11 @@ Lee este archivo antes de cada tarea en este repositorio.
 - Siempre en una rama con PR; nunca directamente en `main`.
 - Explicando los cambios sin jerga.
 - Si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
+
+## Decisiones
+
+- Las decisiones del design system viven en `docs/adr/`.
+- Léelas antes de proponer cualquier cambio que afecte al alcance o a los principios.
+- Nunca las contradigas sin escribir un ADR nuevo.
+- Apunta cada ADR nuevo en esta lista, en la misma PR:
+  - [ADR-001 · Alcance y principios](docs/adr/001-alcance.md)
