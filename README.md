@@ -78,7 +78,7 @@ npm ci
 | Comando | Qué hace |
 |---|---|
 | `npm run storybook` | Abre Storybook en http://localhost:6006 |
-| `npm run dev` | Abre la página de muestra en http://localhost:3000 |
+| `npm run dev` | Abre la página Tailwind y las pantallas en http://localhost:3000 |
 | `npm run lint` | Revisa el código y avisa de fallos |
 | `npm run build` | Compila la página de muestra |
 
