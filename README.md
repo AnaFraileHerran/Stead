@@ -2,7 +2,10 @@
 
 **Stead DS** es el design system de **Stead**, una app de salud y bienestar con clases online de yoga y pilates. Reúne en un solo sitio las decisiones de diseño y los componentes con los que se construye la app.
 
-> **Estado: empezando de cero.** Todavía no hay tokens ni componentes. Este README describe lo que vamos a construir.
+> **Estado: en construcción.** Ya están la base del proyecto y los primeros componentes, con colores provisionales. El siguiente bloque son los tokens.
+
+- **[Ver los componentes en Storybook](https://anafraileherran.github.io/Stead/)**
+- **[Ver el estado de cada componente](docs/componentes.md)**
 
 ## Qué es Stead
 
@@ -39,9 +42,9 @@ Quienes usan Stead no ven Stead DS directamente, pero son quienes más notan si 
 
 | Bloque | Qué incluye | Estado |
 |---|---|---|
-| Base del proyecto | React con TypeScript, Vite, Tailwind, Tabler Icons y Storybook | Pendiente |
+| Base del proyecto | React con TypeScript, Vite, Tailwind, Tabler Icons y Storybook | Hecho |
 | Tokens | Color, tipografía, espaciado | Pendiente |
-| Componentes básicos | Botón, campo de texto, etiqueta, tarjeta | Pendiente |
+| Componentes básicos | Botón, campo de texto, etiqueta, tarjeta | Hecho, con colores provisionales |
 | Recetas y medicación | Lista de recetas, toma de medicación | Pendiente |
 | Análisis, chequeos y citas | Resultados, historial, próxima cita | Pendiente |
 | Consultas | Grabación y notas | Pendiente |
@@ -52,7 +55,7 @@ Quienes usan Stead no ven Stead DS directamente, pero son quienes más notan si 
 
 La lista es un punto de partida y cambiará a medida que avance el diseño.
 
-## Tecnología prevista
+## Tecnología
 
 - [React](https://react.dev) con [TypeScript](https://www.typescriptlang.org): para construir los componentes. TypeScript avisa si una pieza se usa con una opción que no existe.
 - [Vite](https://vite.dev): para ver los cambios al momento mientras se trabaja.
@@ -62,4 +65,21 @@ La lista es un punto de partida y cambiará a medida que avance el diseño.
 
 No usamos ninguna librería de componentes: los creamos desde cero.
 
-Para trabajar en el proyecto hacen falta [Git](https://git-scm.com/downloads) y [Node.js](https://nodejs.org/es) en versión LTS, 22.12 o superior. Las instrucciones de instalación se añadirán cuando exista la base del proyecto.
+## Cómo arrancarlo
+
+Hacen falta [Git](https://git-scm.com/downloads) y [Node.js](https://nodejs.org/es) en versión LTS: 22.13 o superior de la 22, o desde la 24.
+
+```bash
+git clone https://github.com/AnaFraileHerran/Stead.git
+cd Stead
+npm ci
+```
+
+| Comando | Qué hace |
+|---|---|
+| `npm run storybook` | Abre Storybook en http://localhost:6006 |
+| `npm run dev` | Abre la página de muestra en http://localhost:3000 |
+| `npm run lint` | Revisa el código y avisa de fallos |
+| `npm run build` | Compila la página de muestra |
+
+El Storybook público se actualiza solo con cada cambio en `main`.
