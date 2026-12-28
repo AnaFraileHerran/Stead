@@ -77,17 +77,17 @@ export function ComponentShowcase() {
       <Example title="Badge">
         <Row>
           <Badge>Pendiente</Badge>
-          <Badge tone="info" icon={IconInfoCircle}>
+          <Badge variant="info" icon={IconInfoCircle}>
             Nuevo
           </Badge>
-          <Badge tone="success" icon={IconCheck}>
+          <Badge variant="success" icon={IconCheck}>
             Tomada
           </Badge>
-          <Badge tone="warning" icon={IconAlertTriangle}>
+          <Badge variant="warning" icon={IconAlertTriangle}>
             Caduca pronto
           </Badge>
-          <Badge tone="danger">Olvidada</Badge>
-          <Badge size="md" tone="success" icon={IconCheck}>
+          <Badge variant="danger">Olvidada</Badge>
+          <Badge size="md" variant="success" icon={IconCheck}>
             Tamaño mediano
           </Badge>
         </Row>
@@ -99,7 +99,7 @@ export function ComponentShowcase() {
             title="Ibuprofeno"
             description="Cada 8 horas"
             icon={IconPill}
-            aside={<Badge tone="success">Al día</Badge>}
+            aside={<Badge variant="success">Al día</Badge>}
             footer={<Button size="sm">Marcar toma</Button>}
           >
             <p className="text-sm">Próxima toma a las 16:00.</p>

@@ -14,7 +14,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Principal: Story = {}
+export const Default: Story = {}
 
 export const Tamaños: Story = {
   render: () => (
@@ -46,7 +46,8 @@ export const Estados: Story = {
   ),
 }
 
-export const Iconos: Story = {
+export const ConIcono: Story = {
+  name: 'Con icono',
   render: () => (
     <div className="grid max-w-sm gap-5">
       <Input label="Correo" icon={IconMail} placeholder="nombre@ejemplo.com" />
