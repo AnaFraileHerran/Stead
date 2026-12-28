@@ -17,7 +17,7 @@ const sizes = {
 const iconSizes = { sm: 14, md: 16 }
 
 export type BadgeProps = ComponentProps<'span'> & {
-  /** Significado del estado, no el color. */
+  /** Variante según lo que comunica: información, éxito, aviso o peligro. */
   variant?: keyof typeof variants
   size?: keyof typeof sizes
   /** Icono de Tabler antes del texto. */
