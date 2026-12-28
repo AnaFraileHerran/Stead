@@ -11,7 +11,7 @@ import {
 import type { ReactNode } from 'react'
 
 // Todos los valores de esta página son los que trae Tailwind por defecto.
-// No son decisiones del design system miga.
+// No son decisiones del design system Stead DS.
 
 const colors = [
   'red',
@@ -105,7 +105,7 @@ function App() {
       <h1 className="text-4xl font-bold">Tailwind</h1>
       <p className="mt-4 max-w-2xl text-gray-600">
         Estos son los valores que trae Tailwind por defecto. No son los del
-        design system miga: todavía no hemos elegido los nuestros.
+        design system Stead: todavía no hemos elegido los nuestros.
       </p>
 
       <Section title="Colores">
