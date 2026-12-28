@@ -30,7 +30,7 @@ Antes de seguir creando piezas hace falta decidir qué cubre Stead DS y qué reg
 | **Estilos e iconos** | Tailwind y Tabler Icons |
 | **Modos** | Claro. Los tokens se preparan para añadir el oscuro sin tocar los componentes |
 
-**Queda fuera:** el modo oscuro, otras marcas y las apps nativas de iOS o Android.
+**Queda fuera por ahora:** las gráficas, el modo oscuro, otras marcas y las apps nativas de iOS o Android. Mientras tanto, el panel enseña las métricas con cifras y texto.
 
 ### Principios
 
@@ -72,6 +72,7 @@ A mano, en cada PR, con esta lista:
 **Qué nos cuesta**
 
 - El alcance es grande: cubre toda la app. Habrá que decidir en qué orden se construye.
+- Sin gráficas, el panel no enseña bien cómo evoluciona una métrica. Para añadirlas hará falta otro ADR.
 - La revisión es manual: depende de que alguien la haga con atención en cada PR.
 - Parar a proponer cada componente que falta hace más lentas las primeras pantallas.
 - Habrá que cambiar nombres que ya se usan y actualizar sus historias y pantallas.
