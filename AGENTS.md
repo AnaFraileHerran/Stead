@@ -29,6 +29,6 @@ Las decisiones del design system se guardan en `docs/adr/`, cada una en un ADR (
 - **No las contradigas sin un ADR nuevo:** si un cambio va en contra de una decisión, no lo hagas sin más. Primero escribe un ADR nuevo que explique la nueva decisión y diga a cuál actualiza o sustituye.
 - **Apunta cada ADR nuevo aquí:** añádelo a la lista de abajo en la misma PR en la que lo creas.
 
-| ADR | Qué decide |
-|---|---|
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué cubre Stead DS, qué queda fuera por ahora y los cinco principios que cumple todo lo que se construye |
+| ADR | Qué decide | Estado |
+|---|---|---|
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en Stead DS (web en React, una sola marca, WCAG 2.2 AA) y los cinco principios que se comprueban en cada PR. | Aceptado |
