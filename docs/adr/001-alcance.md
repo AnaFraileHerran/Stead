@@ -32,10 +32,6 @@ Antes de seguir creando piezas hace falta decidir qué cubre Stead DS y qué reg
 
 **Queda fuera por ahora:** las gráficas, el modo oscuro, otras marcas y las apps nativas de iOS o Android. Mientras tanto, el panel enseña las métricas con cifras y texto.
 
-**Tecnología:** los componentes se escriben desde cero en React con TypeScript y se estilan con Tailwind usando tokens. No se instala ninguna librería de componentes (MUI, Chakra, Ant Design, shadcn/ui, Radix, Headless UI o similares), y los iconos salen solo de Tabler Icons.
-
-- *Se comprueba:* `package.json` no añade ninguna librería de componentes ni de iconos, y todos los iconos se importan de `@tabler/icons-react`.
-
 ### Principios
 
 Cada principio se puede comprobar: se cumple o no se cumple.
@@ -58,20 +54,26 @@ Cada principio se puede comprobar: se cumple o no se cumple.
    - Todo campo tiene su etiqueta, y todo botón sin texto tiene una descripción para lectores de pantalla (`aria-label`).
    - *Se comprueba:* la PR indica el contraste de las combinaciones de color nuevas, y se recorre el cambio con el teclado (Tab, Mayús + Tab, Intro y Espacio). El resto de criterios AA se revisa a mano en cada pantalla.
 
-5. **Ningún componente está terminado sin su documentación.**
-   - *Se comprueba:* tiene historias en Storybook con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
+5. **Cada componente se construye desde cero, con nuestra tecnología.** Los componentes se escriben en React con TypeScript y se estilan con Tailwind usando tokens. No se instalan ni se usan librerías de componentes (MUI, Chakra, Ant Design, shadcn/ui, Radix, Headless UI o similares). Los iconos salen solo de Tabler Icons.
+   - *Se comprueba:* el cambio no añade al proyecto ninguna librería de componentes (se revisa `package.json`), y todos los iconos que usa se importan de Tabler Icons.
+
+### Documentación
+
+Un componente no está terminado hasta que está documentado.
+
+- *Se comprueba:* tiene historias en Storybook con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
 
 ### Lista de comprobación para cada PR
 
-Los principios se comprueban **a mano, en cada PR**. Quien abre la PR copia esta lista en la descripción y marca lo que cumple. Quien revisa comprueba que es verdad. Si un punto no aplica al cambio, se indica.
+Los principios y la documentación se comprueban **a mano, en cada PR**. Quien abre la PR copia esta lista en la descripción y marca lo que cumple. Quien revisa comprueba que es verdad. Si un punto no aplica al cambio, se indica.
 
 ```markdown
 - [ ] 1. Todos los valores visuales salen de un token: no hay hex, px, valores entre corchetes ni colores de fábrica de Tailwind.
 - [ ] 2. Las pantallas solo usan componentes de Stead DS, y no se ha creado ninguno sin el visto bueno de Ana.
 - [ ] 3. La misma idea se llama igual en todos los componentes, y no hay tokens ni props nuevos que repitan un significado.
 - [ ] 4. Cumple WCAG 2.2 AA: contrastes nuevos indicados y cambio recorrido con el teclado.
-- [ ] 5. Cada componente nuevo o cambiado tiene sus historias de Storybook y su fila en docs/componentes.md.
-- [ ] Tecnología: no se añade ninguna librería de componentes, y los iconos son de Tabler Icons.
+- [ ] 5. No se añade ninguna librería de componentes, y los iconos son de Tabler Icons.
+- [ ] Documentación: cada componente nuevo o cambiado tiene sus historias de Storybook y su fila en docs/componentes.md.
 ```
 
 ## Consecuencias
