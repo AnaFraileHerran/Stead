@@ -38,25 +38,25 @@ Cada principio se puede comprobar: se cumple o no se cumple.
 
 #### 1. Todo valor visual sale de un token
 
-El token se llama por su uso, no por su aspecto: por ejemplo, «acción principal» y no «verde azulado».
+Son valores visuales el color, el espaciado, los radios, el texto, las sombras, el tamaño de los iconos y los tiempos de las animaciones. El token se llama por su uso, no por su aspecto: por ejemplo, «acción principal» y no «verde azulado».
 
-**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni colores de fábrica de Tailwind, como `bg-teal-700`.
+**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni valores de fábrica de Tailwind, como `bg-teal-700` o `rounded-lg`. Cada valor visual usa un nombre que está en la lista de tokens de Stead DS.
 
 #### 2. Las pantallas se montan con componentes de Stead DS
 
 Si falta uno, el agente para, avisa y lo propone, sin construir nada. Para crearlo hace falta mi visto bueno por escrito.
 
-**Cómo se comprueba:** en `src/screens` no hay botones, campos ni tarjetas hechos a mano, ni trozos copiados de un componente. Cada componente nuevo tiene su propuesta aprobada.
+**Cómo se comprueba:** en `src/screens` no hay etiquetas HTML `button`, `input`, `select` ni `textarea`, ni clases de fondo, borde, radio o sombra: si una pantalla las necesita, es que falta un componente. La PR que añade un componente enlaza el mensaje donde lo aprobé.
 
 #### 3. La misma idea se llama igual en todos los componentes
 
-Ningún token ni prop nuevo repite un significado que ya existía.
+Dos props significan lo mismo si se pueden describir con la misma frase, como hoy `icon` e `iconLeft`: «icono antes del texto». Con los tokens pasa igual.
 
-**Cómo se comprueba:** al comparar las props de todos los componentes, no hay dos nombres para lo mismo, como hoy `icon` e `iconLeft`.
+**Cómo se comprueba:** la PR describe en una frase cada prop y cada token nuevos. Se busca esa frase en las tablas de props de Storybook y en la lista de tokens: si ya hay un nombre para ella, se usa ese.
 
 #### 4. Todo cumple WCAG 2.2 AA
 
-Cada componente y cada pantalla cumplen el nivel AA. Como mínimo:
+Cada componente y cada pantalla cumplen el nivel AA. En cada PR se comprueban estos seis puntos:
 
 - El texto tiene un contraste de al menos **4,5:1** con su fondo (3:1 si es texto grande).
 - Los bordes de los controles, los iconos con significado y el indicador de foco tienen un contraste de al menos **3:1**.
@@ -65,13 +65,23 @@ Cada componente y cada pantalla cumplen el nivel AA. Como mínimo:
 - **El color nunca es la única pista:** un estado (error, aviso, éxito) va siempre acompañado de un texto o un icono.
 - Todo campo tiene su etiqueta, y todo botón sin texto tiene una descripción para lectores de pantalla (`aria-label`).
 
-**Cómo se comprueba:** en la PR se indican los contrastes de las combinaciones de color nuevas y se recorre el cambio con el teclado (Tab, Mayús + Tab, Intro y Espacio) para confirmar que todo funciona y que el foco se ve.
+**Cómo se comprueba:** los seis puntos, uno a uno, en Storybook para los componentes y en su dirección (por ejemplo, `#/antes`) para las pantallas. La PR indica el contraste de cada combinación de color nueva, y el cambio se recorre con el teclado (Tab, Mayús + Tab, Intro y Espacio) para confirmar que todo funciona y que el foco se ve. Antes de dar por terminada una pantalla, se revisa también con la lista completa de criterios AA.
 
 #### 5. Cada componente se construye desde cero, con nuestra tecnología
 
 Los componentes se escriben en React con TypeScript y se estilan con Tailwind usando tokens. No se instalan ni se usan librerías de componentes (MUI, Chakra, Ant Design, shadcn/ui, Radix, Headless UI o similares). Los iconos salen solo de Tabler Icons.
 
-**Cómo se comprueba:** el cambio no añade al proyecto ninguna librería de componentes (se revisa `package.json`) y todos los iconos que usa se importan de Tabler Icons.
+**Cómo se comprueba:** el cambio no añade al proyecto ninguna librería de componentes (se revisa `package.json`). Los archivos de `src/components` solo importan de React, de Tabler Icons y del propio proyecto.
+
+#### Dónde se comprueba cada principio
+
+| Principio | Revisando el código | Mirándolo en Storybook |
+|---|---|---|
+| 1. Todo valor visual sale de un token | **Sí.** Se buscan valores a mano y de fábrica en `src/components` y `src/screens` | No: un valor a mano y un token pueden verse igual |
+| 2. Las pantallas se montan con componentes de Stead DS | **Sí.** Se buscan etiquetas HTML y clases de fondo, borde, radio y sombra en `src/screens` | No: Storybook enseña componentes, no pantallas |
+| 3. La misma idea se llama igual en todos los componentes | **Sí, los tokens.** Se comparan en la lista de tokens | **Sí, las props.** Se comparan en la tabla de la página Docs de cada componente |
+| 4. Todo cumple WCAG 2.2 AA | **Sí, las etiquetas.** Se busca que cada campo tenga la suya y cada botón sin texto, su `aria-label` | **Sí, lo demás.** Contraste, teclado, foco, tamaño y color. Las pantallas se miran en su dirección |
+| 5. Cada componente se construye desde cero, con nuestra tecnología | **Sí.** Se revisan `package.json` y las importaciones de `src/components` | No: no se ve de dónde sale una pieza |
 
 ### Documentación
 
@@ -84,11 +94,11 @@ Un componente no está terminado hasta que está documentado.
 Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abre la PR la copia en la descripción. Quien revisa comprueba que es verdad.
 
 ```markdown
-- [ ] 1. Todos los valores visuales salen de un token: no hay hex, px, valores entre corchetes ni colores de fábrica de Tailwind.
-- [ ] 2. Las pantallas solo usan componentes de Stead DS, y no se ha creado ninguno sin el visto bueno de Ana.
-- [ ] 3. La misma idea se llama igual en todos los componentes, y no hay tokens ni props nuevos que repitan un significado.
-- [ ] 4. Cumple WCAG 2.2 AA: contrastes nuevos indicados y cambio recorrido con el teclado.
-- [ ] 5. No se añade ninguna librería de componentes, y los iconos son de Tabler Icons.
+- [ ] 1. Todos los valores visuales salen de un token: no hay hex, px, valores entre corchetes ni valores de fábrica de Tailwind.
+- [ ] 2. Las pantallas no tienen botones ni campos HTML, ni fondos, bordes, radios o sombras propios. Cada componente nuevo enlaza el visto bueno de Ana.
+- [ ] 3. Cada prop y cada token nuevos están descritos en una frase, y ningún otro nombre significa lo mismo.
+- [ ] 4. Cumple los seis puntos de WCAG 2.2 AA: contrastes nuevos indicados y cambio recorrido con el teclado.
+- [ ] 5. No se añade ninguna librería de componentes, y los componentes solo importan de React, Tabler Icons y el proyecto.
 - [ ] Documentación: cada componente nuevo o cambiado tiene sus historias de Storybook y su fila en docs/componentes.md.
 ```
 
