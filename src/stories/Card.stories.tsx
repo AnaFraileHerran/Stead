@@ -1,0 +1,52 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { IconPill } from '@tabler/icons-react'
+import { Badge, Button, Card } from '../components'
+
+const meta = {
+  title: 'Componentes/Card',
+  component: Card,
+  args: {
+    title: 'Ibuprofeno',
+    description: 'Cada 8 horas',
+    children: 'Próxima toma a las 16:00.',
+  },
+  argTypes: {
+    icon: { control: false },
+    aside: { control: false },
+    footer: { control: false },
+  },
+} satisfies Meta<typeof Card>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Principal: Story = {}
+
+export const Variantes: Story = {
+  render: (args) => (
+    <div className="grid gap-5 sm:grid-cols-3">
+      <Card {...args} variant="outlined" title="Con borde" />
+      <Card {...args} variant="elevated" title="Con sombra" />
+      <Card {...args} variant="subtle" title="Con fondo" />
+    </div>
+  ),
+}
+
+export const EspacioInterior: Story = {
+  render: (args) => (
+    <div className="grid items-start gap-5 sm:grid-cols-3">
+      <Card {...args} padding="sm" title="Pequeño" />
+      <Card {...args} padding="md" title="Mediano" />
+      <Card {...args} padding="lg" title="Grande" />
+    </div>
+  ),
+}
+
+export const Completa: Story = {
+  args: {
+    icon: IconPill,
+    aside: <Badge tone="success">Al día</Badge>,
+    footer: <Button size="sm">Marcar toma</Button>,
+    className: 'max-w-sm',
+  },
+}
