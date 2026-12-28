@@ -4,7 +4,7 @@ Lee este archivo antes de cada tarea en este repositorio.
 
 ## Qué es
 
-**miga** es el design system de Ana Fraile para **migasalud**, la app de salud. El [README](README.md) explica qué incluye y qué está pendiente.
+**Stead DS** es el design system de Ana Fraile para **Stead**, la app de salud y bienestar con clases online de yoga y pilates. El [README](README.md) explica qué incluye y qué está pendiente.
 
 ## Tecnología
 

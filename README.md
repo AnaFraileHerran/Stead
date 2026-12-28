@@ -1,12 +1,12 @@
-# miga
+# Stead DS
 
-**miga** es el design system de **migasalud**, una app de salud. Reúne en un solo sitio las decisiones de diseño y los componentes con los que se construye la app.
+**Stead DS** es el design system de **Stead**, una app de salud y bienestar con clases online de yoga y pilates. Reúne en un solo sitio las decisiones de diseño y los componentes con los que se construye la app.
 
 > **Estado: empezando de cero.** Todavía no hay tokens ni componentes. Este README describe lo que vamos a construir.
 
-## Qué es migasalud
+## Qué es Stead
 
-En migasalud, cada persona entra en su portal y tiene su salud a mano:
+En Stead, cada persona entra en su portal y tiene su salud a mano:
 
 - **Recetas y medicación:** qué tiene recetado y qué tiene que tomar.
 - **Análisis y chequeos:** los que se ha hecho durante el año.
@@ -14,11 +14,13 @@ En migasalud, cada persona entra en su portal y tiene su salud a mano:
 - **Consultas:** puede grabarlas y tomar notas.
 - **Agente de IA:** puede hablar con él sobre cómo se siente.
 - **Objetivos:** cuántas revisiones quiere hacerse al año (vista, dientes, medicina general).
+- **Nutrición:** para cuidar su alimentación.
+- **Yoga y pilates:** clases online.
 - **Panel de datos:** métricas para seguirlo todo.
 
-## Qué es miga
+## Qué es Stead DS
 
-miga es la base común entre diseño y código:
+Stead DS es la base común entre diseño y código:
 
 - **Tokens:** los valores básicos (color, tipografía, espaciado) guardados con nombre, como las variables de Figma.
 - **Componentes:** las piezas reutilizables de la interfaz, como botones, campos o tarjetas.
@@ -31,7 +33,7 @@ miga es la base común entre diseño y código:
 - **Desarrollo:** para montar la app con componentes ya resueltos y documentados.
 - **Agentes de IA que trabajen en el repo:** para que usen las piezas y reglas existentes en lugar de inventar otras.
 
-Quienes usan migasalud no ven miga directamente, pero son quienes más notan si funciona: una app de salud tiene que ser clara, accesible y consistente.
+Quienes usan Stead no ven Stead DS directamente, pero son quienes más notan si funciona: una app de salud tiene que ser clara, accesible y consistente.
 
 ## Qué vamos a construir
 
@@ -43,6 +45,8 @@ Quienes usan migasalud no ven miga directamente, pero son quienes más notan si 
 | Recetas y medicación | Lista de recetas, toma de medicación | Pendiente |
 | Análisis, chequeos y citas | Resultados, historial, próxima cita | Pendiente |
 | Consultas | Grabación y notas | Pendiente |
+| Nutrición | Por definir | Pendiente |
+| Yoga y pilates | Clases online | Pendiente |
 | Agente de IA | Conversación | Pendiente |
 | Objetivos y panel | Progreso de revisiones, métricas y gráficos | Pendiente |
 
