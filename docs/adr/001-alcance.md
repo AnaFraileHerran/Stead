@@ -32,6 +32,10 @@ Antes de seguir creando piezas hace falta decidir qué cubre Stead DS y qué reg
 
 **Queda fuera por ahora:** las gráficas, el modo oscuro, otras marcas y las apps nativas de iOS o Android. Mientras tanto, el panel enseña las métricas con cifras y texto.
 
+**Tecnología:** los componentes se escriben desde cero en React con TypeScript y se estilan con Tailwind usando tokens. No se instala ninguna librería de componentes (MUI, Chakra, Ant Design, shadcn/ui, Radix, Headless UI o similares), y los iconos salen solo de Tabler Icons.
+
+- *Se comprueba:* `package.json` no añade ninguna librería de componentes ni de iconos, y todos los iconos se importan de `@tabler/icons-react`.
+
 ### Principios
 
 Cada principio se puede comprobar: se cumple o no se cumple.
@@ -43,23 +47,32 @@ Cada principio se puede comprobar: se cumple o no se cumple.
    - *Se comprueba:* en `src/screens` no hay botones, campos ni tarjetas hechos a mano, ni trozos copiados de un componente. Antes de crear un componente nuevo, su propuesta tiene mi visto bueno por escrito.
 
 3. **La misma idea se llama igual en todos los componentes.**
-   - *Se comprueba:* al comparar las props de todos los componentes, no hay dos nombres para lo mismo, como hoy `icon` e `iconLeft`.
+   - *Se comprueba:* al comparar las props de todos los componentes, no hay dos nombres para lo mismo, como hoy `icon` e `iconLeft`. Ningún token ni prop nuevo repite un significado que ya existía.
 
-4. **Todo cumple WCAG 2.2 nivel AA.**
-   - *Se comprueba:* el texto tiene un contraste de 4,5:1 o más (3:1 si es grande), y los bordes e iconos necesarios para entender un control, 3:1. Todo se puede usar con el teclado y con el foco visible. Las zonas que se pulsan miden al menos 24 × 24 px o tienen la separación que pide la norma. Ningún estado depende solo del color. El resto de criterios AA se revisa a mano en cada pantalla.
+4. **Todo cumple WCAG 2.2 nivel AA.** Como mínimo, en cada componente y cada pantalla:
+   - El texto tiene un contraste de al menos 4,5:1 con su fondo (3:1 si es grande).
+   - Los bordes de los controles, los iconos con significado y el indicador de foco tienen un contraste de al menos 3:1.
+   - Todo se puede usar solo con el teclado, y el foco se ve siempre.
+   - Las zonas que se pulsan miden al menos 24 × 24 px o tienen la separación que pide la norma.
+   - El color nunca es la única pista: un estado como error, aviso o éxito lleva también texto o icono.
+   - Todo campo tiene su etiqueta, y todo botón sin texto tiene una descripción para lectores de pantalla (`aria-label`).
+   - *Se comprueba:* la PR indica el contraste de las combinaciones de color nuevas, y se recorre el cambio con el teclado (Tab, Mayús + Tab, Intro y Espacio). El resto de criterios AA se revisa a mano en cada pantalla.
 
 5. **Ningún componente está terminado sin su documentación.**
    - *Se comprueba:* tiene historias en Storybook con todas sus variantes, tamaños y estados, y una fila en [`docs/componentes.md`](../componentes.md).
 
-### Cómo se comprueban
+### Lista de comprobación para cada PR
 
-A mano, en cada PR, con esta lista:
+Los principios se comprueban **a mano, en cada PR**. Quien abre la PR copia esta lista en la descripción y marca lo que cumple. Quien revisa comprueba que es verdad. Si un punto no aplica al cambio, se indica.
 
-- [ ] Todos los valores visuales salen de un token.
-- [ ] Las pantallas solo usan componentes de Stead DS, y no se ha creado ninguno sin mi visto bueno.
-- [ ] La misma idea se llama igual en todos los componentes.
-- [ ] Cumple WCAG 2.2 AA.
-- [ ] Cada componente nuevo o cambiado tiene su documentación al día.
+```markdown
+- [ ] 1. Todos los valores visuales salen de un token: no hay hex, px, valores entre corchetes ni colores de fábrica de Tailwind.
+- [ ] 2. Las pantallas solo usan componentes de Stead DS, y no se ha creado ninguno sin el visto bueno de Ana.
+- [ ] 3. La misma idea se llama igual en todos los componentes, y no hay tokens ni props nuevos que repitan un significado.
+- [ ] 4. Cumple WCAG 2.2 AA: contrastes nuevos indicados y cambio recorrido con el teclado.
+- [ ] 5. Cada componente nuevo o cambiado tiene sus historias de Storybook y su fila en docs/componentes.md.
+- [ ] Tecnología: no se añade ninguna librería de componentes, y los iconos son de Tabler Icons.
+```
 
 ## Consecuencias
 
