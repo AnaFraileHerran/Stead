@@ -6,7 +6,9 @@ const meta = {
   title: 'Componentes/Input',
   component: Input,
   args: { label: 'Nombre', placeholder: 'Escribe tu nombre' },
+  // Orden de las opciones en el panel de controles.
   argTypes: {
+    size: { options: ['sm', 'md', 'lg'] },
     icon: { control: false },
   },
 } satisfies Meta<typeof Input>

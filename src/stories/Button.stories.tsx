@@ -6,7 +6,10 @@ const meta = {
   title: 'Componentes/Button',
   component: Button,
   args: { children: 'Pedir cita' },
+  // Orden de las opciones en el panel de controles.
   argTypes: {
+    variant: { options: ['primary', 'secondary', 'ghost', 'danger'] },
+    size: { options: ['sm', 'md', 'lg'] },
     iconLeft: { control: false },
     iconRight: { control: false },
   },

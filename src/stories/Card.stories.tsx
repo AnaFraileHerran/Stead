@@ -10,7 +10,10 @@ const meta = {
     description: 'Cada 8 horas',
     children: 'Próxima toma a las 16:00.',
   },
+  // Orden de las opciones en el panel de controles.
   argTypes: {
+    variant: { options: ['outlined', 'elevated', 'subtle'] },
+    padding: { options: ['sm', 'md', 'lg'] },
     icon: { control: false },
     aside: { control: false },
     footer: { control: false },
