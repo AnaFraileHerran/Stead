@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import tokens from '../../tokens/tokens.json'
+import archivo from '../../tokens/tokens.json'
 
 // Las muestras de la página Fundamentos/Primitivos.
 // Todos los valores se leen de tokens.json: al cambiar el archivo, cambia la página.
@@ -30,8 +30,9 @@ const colorCss = ({ colorSpace, components, alpha = 1 }: Color) =>
 const familia = (nombres: string[]) =>
   nombres.map((n) => (/^[a-z-]+$/i.test(n) ? n : `"${n}"`)).join(', ')
 
+const tokens = archivo.primitive
 const { color, spacing, radius, shadow, breakpoint } = tokens
-const slate = (tono: keyof typeof color.slate) => colorCss(color.slate[tono].$value)
+const slate = (tono: Exclude<keyof typeof color.slate, '$type'>) => colorCss(color.slate[tono].$value)
 const marca = colorCss(color.brand['800'].$value)
 const marcaSuave = colorCss(color.brand['100'].$value)
 const sans = familia(tokens['font-family'].sans.$value)
