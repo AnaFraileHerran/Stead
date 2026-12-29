@@ -6,7 +6,7 @@ Este es el manual para crear o cambiar un token de Stead DS. Todo token nuevo si
 
 Todos los tokens viven en un único archivo, [`tokens.json`](tokens.json), tal como decide el [ADR-001](../docs/adr/001-alcance.md). Nunca se escribe un valor visual directamente en el código.
 
-**Hoy `tokens.json` tiene los niveles `primitive` y `semantic`.** Los tokens `component` de este manual son ejemplos: todavía no existen.
+**Hoy `tokens.json` tiene los tres niveles.** Los componentes todavía no usan sus tokens.
 
 ## 1. Los tres niveles
 
@@ -16,7 +16,7 @@ Los tokens se organizan en tres niveles, como pisos de un edificio. Cada piso **
 |---|---|---|---|
 | **primitive** | La paleta en bruto: todos los valores disponibles, sin decir para qué sirven. | Un valor literal (un color, una medida, un número). | `primitive.color.slate.900` = `oklch(20.8% 0.042 265.755)` |
 | **semantic** | El significado: dice *para qué* se usa un valor («texto principal», «peligro»). | Un alias a un token **primitive**. | `semantic.color.text.neutral.default.default` = `{primitive.color.slate.900}` |
-| **component** | Una decisión propia de un componente concreto, cuando hace falta. | Un alias a un token **semantic**. | `component.button.color.background.primary.default.hover` = `{semantic.color.background.brand.default.hover}` |
+| **component** | Qué usa cada parte de un componente concreto. | Un alias a un token **semantic**. | `component.button.background.brand.default.hover` = `{semantic.color.background.brand.default.hover}` |
 
 Un **alias** es un token que apunta a otro en vez de guardar un valor, como una variable de Figma enlazada a otra variable.
 
@@ -27,7 +27,7 @@ Un **alias** es un token que apunta a otro en vez de guardar un valor, como una 
 - **No se salta ningún nivel.** Un token `component` nunca apunta a un `primitive`.
 - **No se apunta hacia arriba ni de lado.** Un `primitive` no apunta a nada, y un `semantic` no apunta a otro `semantic`.
 - **Los componentes de `src/components` no usan `primitive`** (principio 1 del ADR-001). Usan tokens `semantic` o, si existen, sus tokens `component`.
-- **Los tokens `component` son opcionales.** Solo se crean cuando un componente necesita una decisión que no cubre ningún `semantic`, o cuando conviene poder cambiarlo sin tocar el resto. Si un `semantic` ya sirve, el componente lo usa directamente.
+- **Cada componente de `src/components` tiene sus tokens `component`:** uno por cada parte con color, espaciado, borde, radio, tipografía o sombra, y por cada variante, talla y estado que cambie algo. Si existe el suyo, el componente usa ese y no el `semantic` directamente.
 
 ### Dónde va cada nivel en `tokens.json`
 
@@ -111,16 +111,29 @@ Las listas de valores de la tabla son las únicas que se usan. Si necesitas uno 
 
 ### Nivel component
 
-Se escribe el nombre del componente delante y después la misma fórmula. En el lugar del **role** va la variante del componente, con el nombre que tenga en su prop `variant`, aunque no coincida con el del role:
+El mismo orden que en `semantic`, con el componente delante y sin `category`:
 
 ```text
-component.[componente].[category].[element].[variante].[modifier].[state]
+component.[componente].[parte].[element].[role].[modifier].[state]
 ```
 
-Por ejemplo: `component.button.color.background.primary.default.hover` = `{semantic.color.background.brand.default.hover}`.
+Por ejemplo: `component.button.background.brand.default.hover` = `{semantic.color.background.brand.default.hover}`.
 
-- Si el componente no tiene variantes, como Input, en ese lugar se pone `default`.
+- **`parte`** solo se pone si el componente tiene varias piezas con estilos distintos, como `label`, `field` y `message` en Input: `component.input.message.text.error.default.default`.
+- **`role`** es el del color, no la variante. La variante se explica en la `$description`: el fondo `brand` de Button es el de la variante `primary`, y `error` es el de `danger`.
 - El nombre del componente va en minúsculas y, si tiene varias palabras, separado por guiones (`date-picker`).
+
+Los que no son de color se llaman por la propiedad, y llevan la talla solo si cambia con ella:
+
+| Nombre | Qué es |
+|---|---|
+| `padding`, `padding-x`, `padding-y` | El margen interior: entero, a los lados, o arriba y abajo |
+| `gap` | La separación entre las piezas de dentro |
+| `radius`, `border-width`, `elevation` | Las esquinas, el grosor del borde y la sombra |
+| `focus-offset` | La separación entre el control y su indicador de foco |
+| `font-size`, `line-height`, `font-weight` | El texto |
+
+Por ejemplo: `component.button.padding-x.md` = `{semantic.space.lg}` y `component.button.radius` = `{semantic.radius.full}`.
 
 ## 3. Cómo se nombran los demás tokens semantic
 
@@ -144,7 +157,7 @@ DTCG es el [formato estándar de tokens](https://www.designtokens.org/), que pue
 |---|---|---|
 | `$value` | En cada token | El valor literal si es `primitive`; un alias si es `semantic` o `component`. |
 | `$description` | En cada token | Una frase que dice qué es o para qué se usa. |
-| `$type` | En el grupo | El tipo de valor: `color`, `dimension`, `fontFamily`, `fontWeight`, `shadow`… Lo heredan los tokens de dentro, así que no se repite en cada uno. La excepción es `typography`: cada estilo mezcla medidas y pesos, así que va en cada token. |
+| `$type` | En el grupo | El tipo de valor: `color`, `dimension`, `fontFamily`, `fontWeight`, `shadow`… Lo heredan los tokens de dentro, así que no se repite en cada uno. Si un grupo mezcla tipos, como un estilo de `typography` o las medidas sueltas de un componente, va en cada token. |
 
 Un alias se escribe entre llaves, con la ruta completa del token desde su nivel: `{ruta.del.token}`.
 
@@ -184,15 +197,13 @@ Así se escribe el fondo del botón principal en los tres niveles:
   },
   "component": {
     "button": {
-      "color": {
+      "background": {
         "$type": "color",
-        "background": {
-          "primary": {
+        "brand": {
+          "default": {
             "default": {
-              "default": {
-                "$value": "{semantic.color.background.brand.default.default}",
-                "$description": "Fondo del botón principal."
-              }
+              "$value": "{semantic.color.background.brand.default.default}",
+              "$description": "Fondo del botón primary."
             }
           }
         }
@@ -210,10 +221,10 @@ Antes de abrir la PR, comprueba que:
 
 - [ ] El token está en el nivel que le toca (`primitive`, `semantic` o `component`).
 - [ ] Si es `primitive`, tiene un valor literal. Si es `semantic` o `component`, es un alias al nivel de justo debajo (en las sombras, un alias por pieza), y el token al que apunta existe.
-- [ ] Si es `semantic` o `component` de color, su nombre sigue la fórmula con las cinco piezas, y cada pieza usa un valor de las tablas (o la PR añade el valor nuevo a este manual).
+- [ ] Si es `semantic` o `component` de color, su nombre sigue la fórmula de su nivel, y cada pieza usa un valor de las tablas (o la PR añade el valor nuevo a este manual).
 - [ ] Tiene `$value` y `$description`, y la descripción explica para qué sirve.
-- [ ] Su grupo tiene `$type` (en `typography`, cada token) y coincide con el del token al que apunta.
+- [ ] Su grupo tiene `$type` (o el token, si el grupo mezcla tipos) y coincide con el del token al que apunta.
 - [ ] El alias está escrito como `{ruta.del.token}`, con la ruta completa desde el nivel.
 - [ ] Ningún otro token significa lo mismo (principio 3 del ADR-001).
-- [ ] Si es `component`, hace falta de verdad: ningún `semantic` cubre ya ese caso, o conviene poder cambiarlo por separado.
+- [ ] Si es `component`, corresponde a una parte, variante, talla o estado que ya existe en ese componente.
 - [ ] Si combina texto y fondo, cumple el contraste de WCAG 2.2 AA (4,5:1 para texto; 3:1 para texto grande, bordes de controles, iconos con significado y foco).

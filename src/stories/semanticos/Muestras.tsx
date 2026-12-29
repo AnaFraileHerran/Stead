@@ -2,7 +2,7 @@ import { IconPill } from '@tabler/icons-react'
 import type { CSSProperties, ReactNode } from 'react'
 import archivo from '../../../tokens/tokens.json'
 import { colorCss, css, familia, type Color, type Medida } from '../primitivos/tokens'
-import { color, destino, medida, numero, resolver, semanticos, type Token } from './tokens'
+import { color, deComponente, destino, medida, numero, resolver, semanticos, type Token } from './tokens'
 
 // Las muestras de la página Fundamentos/Semánticos.
 // Todos los valores se leen de tokens.json: al cambiar el archivo, cambia la página.
@@ -263,6 +263,11 @@ export function Bordes() {
   )
 }
 
+type PiezasDeSombra = Record<'offsetX' | 'offsetY' | 'blur' | 'spread' | 'color', string>
+
+const sombraCss = ({ offsetX, offsetY, blur, spread, color: tono }: PiezasDeSombra) =>
+  [...[offsetX, offsetY, blur, spread].map((pieza) => css(resolver<Medida>(pieza))), colorCss(resolver<Color>(tono))].join(' ')
+
 export function Sombras() {
   return (
     <div
@@ -274,8 +279,7 @@ export function Sombras() {
       }}
     >
       {semanticos('elevation').map((token) => {
-        const partes = token.valor as Record<'offsetX' | 'offsetY' | 'blur' | 'spread' | 'color', string>
-        const largo = (parte: 'offsetX' | 'offsetY' | 'blur' | 'spread') => css(resolver<Medida>(partes[parte]))
+        const partes = token.valor as PiezasDeSombra
         return (
           <div key={token.nombre}>
             <div
@@ -283,7 +287,7 @@ export function Sombras() {
                 ...pieza,
                 marginBottom: medida('space.xl'),
                 borderRadius: medida('radius.lg'),
-                boxShadow: `${largo('offsetX')} ${largo('offsetY')} ${largo('blur')} ${largo('spread')} ${colorCss(resolver<Color>(partes.color))}`,
+                boxShadow: sombraCss(partes),
               }}
             />
             <Ficha token={token}>
@@ -296,6 +300,79 @@ export function Sombras() {
           </div>
         )
       })}
+    </div>
+  )
+}
+
+/** Enseña un token de componente según lo que guarda: un color, una medida, un texto o una sombra. */
+function Muestra({ token }: { token: Token }) {
+  const borde = `inset 0 0 0 1px ${color('border.neutral.default.default')}`
+  const cuadro: CSSProperties = { width: 40, height: 40, borderRadius: medida('radius.md'), boxShadow: borde }
+  const apunta = destino(token.valor)
+  const ancho = () => css(resolver<Medida>(token.valor))
+  const linea = color('border.brand.default.default')
+
+  if (apunta.startsWith('color.')) {
+    const relleno = colorCss(resolver<Color>(token.valor))
+    if (apunta.startsWith('color.background.')) return <div style={{ ...cuadro, background: relleno }} />
+    if (apunta.startsWith('color.border.'))
+      return <div style={{ ...cuadro, boxShadow: 'none', border: `${medida('border-width.strong')} solid ${relleno}` }} />
+    // Los colores de texto y de icono se enseñan sobre el fondo que les corresponde.
+    return (
+      <div
+        style={{
+          ...cuadro,
+          display: 'grid',
+          placeItems: 'center',
+          background: color(fondoPara(apunta)),
+          color: relleno,
+          ...estilo('title'),
+        }}
+      >
+        {apunta.startsWith('color.icon.') ? <IconPill size={24} aria-hidden="true" /> : 'Aa'}
+      </div>
+    )
+  }
+  if (apunta.startsWith('space.'))
+    return <div style={{ width: ancho(), height: 24, background: color('background.brand.default.default') }} />
+  if (apunta.startsWith('radius.'))
+    return <div style={{ ...cuadro, borderRadius: ancho(), boxShadow: 'none', border: `${medida('border-width.strong')} solid ${linea}` }} />
+  if (apunta.startsWith('border-width.'))
+    return <div style={{ ...cuadro, borderRadius: 0, boxShadow: 'none', border: `${ancho()} solid ${linea}` }} />
+  if (apunta.startsWith('elevation.'))
+    return (
+      <div style={{ width: 'fit-content', padding: medida('space.sm'), background: color('background.neutral.strong.default') }}>
+        <div
+          style={{
+            ...cuadro,
+            width: 32,
+            height: 32,
+            background: color('background.neutral.default.default'),
+            boxShadow: sombraCss(resolver<PiezasDeSombra>(token.valor)),
+          }}
+        />
+      </div>
+    )
+  if (apunta.endsWith('.font-weight'))
+    return <div style={{ ...estilo('title'), fontWeight: resolver<number>(token.valor) }}>Aa</div>
+  if (apunta.endsWith('.font-size')) return <div style={{ fontSize: ancho(), lineHeight: medida('space.xl') }}>Aa</div>
+  // Interlineado: la banda mide lo mismo que una línea de texto.
+  return (
+    <div style={{ ...estilo('caption'), lineHeight: ancho(), padding: `0 ${medida('space.xs')}`, background: color('background.neutral.strong.default') }}>
+      Aa
+    </div>
+  )
+}
+
+export function DeComponente({ nombre }: { nombre: string }) {
+  return (
+    <div style={{ ...rejilla, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 400px), 1fr))', gap: medida('space.lg') }}>
+      {deComponente(nombre).map((token) => (
+        <div key={token.nombre} style={{ display: 'grid', gridTemplateColumns: '48px 1fr', alignItems: 'start', gap: medida('space.md') }}>
+          <Muestra token={token} />
+          <Ficha token={token} />
+        </div>
+      ))}
     </div>
   )
 }
