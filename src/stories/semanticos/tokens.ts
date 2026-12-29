@@ -9,7 +9,7 @@ export type Token = { nombre: string; valor: unknown; descripcion: string; clase
 
 /** La clase de Tailwind de cada token, leída de la tabla que genera npm run tokens. */
 const clases = new Map(
-  [...tablaDeClases.matchAll(/^\| `([^`]+)` \| (.+) \|$/gm)].map(([, token, clase]) => [token, clase.replaceAll('`', '')]),
+  [...tablaDeClases.matchAll(/^\| `([^`]+)` \| ([^|]+) \|/gm)].map(([, token, clase]) => [token, clase.replaceAll('`', '')]),
 )
 
 /** Busca lo que hay en una ruta, como «primitive.color.brand.800». */

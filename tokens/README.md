@@ -14,7 +14,7 @@ Edita solo `tokens.json` y ejecuta `npm run tokens`. Ese comando actualiza tres 
 |---|---|
 | [`src/styles/tokens.css`](../src/styles/tokens.css) | Guarda cada token como una variable que entiende el navegador |
 | [`src/styles/theme.css`](../src/styles/theme.css) | Da a cada token `semantic` y `component` una clase de Tailwind, como `bg-button-background-brand` |
-| [`docs/tokens.md`](../docs/tokens.md) | La tabla para buscar la clase de cada token |
+| [`docs/tokens.md`](../docs/tokens.md) | La tabla para buscar la clase de cada token y ver a qué apunta |
 
 `npm run tokens --check` comprueba que los tres están al día, sin cambiarlos.
 
