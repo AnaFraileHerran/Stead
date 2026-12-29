@@ -25,7 +25,13 @@ const rejilla: CSSProperties = {
   gap: medida('space.xl'),
 }
 
-/** El nombre del token, a qué primitivo apunta y para qué sirve. */
+const codigo: CSSProperties = {
+  fontFamily: familia(archivo.primitive['font-family'].mono.$value),
+  color: color('text.brand.default.default'),
+  overflowWrap: 'anywhere',
+}
+
+/** El nombre del token, a qué apunta, para qué sirve y su clase de Tailwind. */
 function Ficha({ token, children }: { token: Token; children?: ReactNode }) {
   return (
     <div style={{ minWidth: 0 }}>
@@ -33,6 +39,7 @@ function Ficha({ token, children }: { token: Token; children?: ReactNode }) {
       <div style={{ ...estilo('caption'), color: color('text.neutral.subtle.default') }}>
         <div>{children ?? <>→ {destino(token.valor)}</>}</div>
         <div>{token.descripcion}</div>
+        <div style={codigo}>{token.clases}</div>
       </div>
     </div>
   )
@@ -184,6 +191,7 @@ export function Tipografia() {
           ficha={
             <>
               <div style={{ ...estilo('title') }}>{nombre}</div>
+              <div style={{ ...estilo('caption'), ...codigo }}>{semanticos(`typography.${nombre}`)[0].clases}</div>
               {semanticos(`typography.${nombre}`).map((token) => (
                 <div key={token.nombre} style={{ ...estilo('caption'), overflowWrap: 'anywhere' }}>
                   {token.nombre}{' '}

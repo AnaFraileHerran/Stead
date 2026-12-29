@@ -2,7 +2,7 @@
 
 **Stead DS** es el design system de **Stead**, una app de salud y bienestar con clases online de yoga y pilates. Reúne en un solo sitio las decisiones de diseño y los componentes con los que se construye la app.
 
-> **Estado: en construcción.** Ya están la base del proyecto y los primeros componentes, con colores provisionales. El siguiente bloque son los tokens.
+> **Estado: en construcción.** Ya están la base del proyecto, los tokens y los primeros componentes, que ya usan los tokens.
 
 - **[Ver los componentes en Storybook](https://anafraileherran.github.io/Stead/)**
 - **[Ver el estado de cada componente](docs/componentes.md)**
@@ -43,8 +43,8 @@ Quienes usan Stead no ven Stead DS directamente, pero son quienes más notan si 
 | Bloque | Qué incluye | Estado |
 |---|---|---|
 | Base del proyecto | React con TypeScript, Vite, Tailwind, Tabler Icons y Storybook | Hecho |
-| Tokens | Color, tipografía, espaciado | En curso: primitivos, semánticos y de componente hechos en [`tokens/tokens.json`](tokens/tokens.json). Falta que los componentes los usen |
-| Componentes básicos | Botón, campo de texto, etiqueta, tarjeta | Hecho, con colores provisionales |
+| Tokens | Color, tipografía, espaciado | En curso: hechos en [`tokens/tokens.json`](tokens/tokens.json) y conectados a los componentes. Faltan los de tamaño |
+| Componentes básicos | Botón, campo de texto, etiqueta, tarjeta | Hecho |
 | Recetas y medicación | Lista de recetas, toma de medicación | Pendiente |
 | Análisis, chequeos y citas | Resultados, historial, próxima cita | Pendiente |
 | Consultas | Grabación y notas | Pendiente |
@@ -80,6 +80,8 @@ npm ci
 | `npm run storybook` | Abre Storybook en http://localhost:6006 |
 | `npm run dev` | Abre los componentes, la página Tailwind y las pantallas en http://localhost:3000 |
 | `npm run lint` | Revisa el código y avisa de fallos |
+| `npm run tokens` | Actualiza los estilos y la tabla de clases cuando cambia `tokens.json` |
+| `npm run tokens --check` | Comprueba que están al día, sin cambiarlos |
 | `npm run build` | Compila la página de muestra |
 
 El Storybook público se actualiza solo con cada cambio en `main`.

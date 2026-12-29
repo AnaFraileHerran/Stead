@@ -1,10 +1,16 @@
+import tablaDeClases from '../../../docs/tokens.md?raw'
 import archivo from '../../../tokens/tokens.json'
 import { colorCss, css, type Color, type Medida } from '../primitivos/tokens'
 
 // Lee las capas semantic y component de tokens.json y sigue cada alias hasta su valor.
 
 type Grupo = { [nombre: string]: unknown }
-export type Token = { nombre: string; valor: unknown; descripcion: string }
+export type Token = { nombre: string; valor: unknown; descripcion: string; clases: string }
+
+/** La clase de Tailwind de cada token, leída de la tabla que genera npm run tokens. */
+const clases = new Map(
+  [...tablaDeClases.matchAll(/^\| `([^`]+)` \| (.+) \|$/gm)].map(([, token, clase]) => [token, clase.replaceAll('`', '')]),
+)
 
 /** Busca lo que hay en una ruta, como «primitive.color.brand.800». */
 const buscar = (ruta: string) =>
@@ -23,7 +29,14 @@ export function resolver<T>(alias: unknown): T {
 function listar(nivel: 'semantic' | 'component', ruta: string): Token[] {
   const recorrer = (nodo: Grupo, nombre: string): Token[] =>
     '$value' in nodo
-      ? [{ nombre, valor: nodo.$value, descripcion: String(nodo.$description) }]
+      ? [
+          {
+            nombre,
+            valor: nodo.$value,
+            descripcion: String(nodo.$description),
+            clases: clases.get(`${nivel}.${nombre}`) ?? '',
+          },
+        ]
       : Object.entries(nodo)
           .filter(([parte]) => !parte.startsWith('$'))
           .flatMap(([parte, hijo]) => recorrer(hijo as Grupo, `${nombre}.${parte}`))

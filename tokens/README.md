@@ -6,7 +6,17 @@ Este es el manual para crear o cambiar un token de Stead DS. Todo token nuevo si
 
 Todos los tokens viven en un único archivo, [`tokens.json`](tokens.json), tal como decide el [ADR-001](../docs/adr/001-alcance.md). Nunca se escribe un valor visual directamente en el código.
 
-**Hoy `tokens.json` tiene los tres niveles.** Los componentes todavía no usan sus tokens.
+### Al cambiar un token
+
+Edita solo `tokens.json` y ejecuta `npm run tokens`. Ese comando actualiza tres archivos, que no se editan a mano:
+
+| Archivo | Qué hace |
+|---|---|
+| [`src/styles/tokens.css`](../src/styles/tokens.css) | Guarda cada token como una variable que entiende el navegador |
+| [`src/styles/theme.css`](../src/styles/theme.css) | Da a cada token `semantic` y `component` una clase de Tailwind, como `bg-button-background-brand` |
+| [`docs/tokens.md`](../docs/tokens.md) | La tabla para buscar la clase de cada token |
+
+`npm run tokens --check` comprueba que los tres están al día, sin cambiarlos.
 
 ## 1. Los tres niveles
 
@@ -227,4 +237,5 @@ Antes de abrir la PR, comprueba que:
 - [ ] El alias está escrito como `{ruta.del.token}`, con la ruta completa desde el nivel.
 - [ ] Ningún otro token significa lo mismo (principio 3 del ADR-001).
 - [ ] Si es `component`, corresponde a una parte, variante, talla o estado que ya existe en ese componente.
+- [ ] He ejecutado `npm run tokens` y he subido los archivos generados.
 - [ ] Si combina texto y fondo, cumple el contraste de WCAG 2.2 AA (4,5:1 para texto; 3:1 para texto grande, bordes de controles, iconos con significado y foco).

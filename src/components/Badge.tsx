@@ -2,18 +2,32 @@ import type { Icon } from '@tabler/icons-react'
 import type { ComponentProps } from 'react'
 
 const variants = {
-  neutral: 'border-slate-200 bg-slate-50 text-slate-700',
-  info: 'border-sky-200 bg-sky-50 text-sky-800',
-  success: 'border-green-200 bg-green-50 text-green-800',
-  warning: 'border-amber-200 bg-amber-50 text-amber-900',
-  danger: 'border-red-200 bg-red-50 text-red-900',
+  neutral:
+    'border-badge-border-neutral bg-badge-background-neutral-subtle text-badge-text-neutral',
+  info:
+    'border-badge-border-info bg-badge-background-info-subtle text-badge-text-info',
+  success:
+    'border-badge-border-success bg-badge-background-success-subtle text-badge-text-success',
+  warning:
+    'border-badge-border-warning bg-badge-background-warning-subtle text-badge-text-warning',
+  danger:
+    'border-badge-border-error bg-badge-background-error-subtle text-badge-text-error',
+}
+
+const iconColors = {
+  neutral: 'text-badge-icon-neutral',
+  info: 'text-badge-icon-info',
+  success: 'text-badge-icon-success',
+  warning: 'text-badge-icon-warning',
+  danger: 'text-badge-icon-error',
 }
 
 const sizes = {
-  sm: 'gap-1 px-2 py-0.5 text-xs',
-  md: 'gap-1.5 px-2.5 py-1 text-sm',
+  sm: 'px-badge-padding-x-sm py-badge-padding-y-sm text-badge-font-size-sm leading-badge-line-height-sm',
+  md: 'px-badge-padding-x-md py-badge-padding-y-md text-badge-font-size-md leading-badge-line-height-md',
 }
 
+// El tamaño de los iconos todavía no tiene token.
 const iconSizes = { sm: 14, md: 16 }
 
 export type BadgeProps = ComponentProps<'span'> & {
@@ -34,10 +48,12 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border font-medium whitespace-nowrap ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center gap-badge-gap rounded-badge-radius border-badge-border-width font-badge-font-weight whitespace-nowrap ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
-      {BadgeIcon && <BadgeIcon size={iconSizes[size]} aria-hidden="true" />}
+      {BadgeIcon && (
+        <BadgeIcon size={iconSizes[size]} aria-hidden="true" className={iconColors[variant]} />
+      )}
       {children}
     </span>
   )
