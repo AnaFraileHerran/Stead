@@ -80,6 +80,7 @@ const utilidades = {
   'border-width': ['border', 'border-width'],
   'focus-offset': ['outline-offset', 'outline-offset'],
   elevation: ['shadow', 'shadow'],
+  'font-family': ['font', 'font'],
   'font-size': ['text', 'text'],
   'line-height': ['leading', 'leading'],
   'font-weight': ['font', 'font-weight'],
@@ -108,9 +109,9 @@ function clasesDe({ ruta, tipo }) {
     utilidad = 'outline'
     if (tema === 'border-width') tema = 'outline-width'
   }
-  // La clase es border-width-default, no border-border-width-default.
-  if (capa === 'semantic' && propiedad === 'border-width') {
-    const corto = nombre.replace('border-', '')
+  // La clase es border-width-default, no border-border-width-default. Igual con font-family-default.
+  if (capa === 'semantic' && ['border-width', 'font-family'].includes(propiedad)) {
+    const corto = nombre.replace(/^\w+-/, '')
     return { clases: [`${utilidad}-${corto}`], tema: [[`--${tema}-${corto}`, valor]] }
   }
 

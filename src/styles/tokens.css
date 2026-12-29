@@ -2,6 +2,7 @@
 
 :root {
   /* Primitivos */
+  --primitive-color-white: oklch(1 0 0);
   --primitive-color-brand-50: oklch(0.98 0.013 223.789);
   --primitive-color-brand-100: oklch(0.954 0.03 223.789);
   --primitive-color-brand-200: oklch(0.908 0.054 223.789);
@@ -146,6 +147,7 @@
   --semantic-color-background-neutral-default-disabled: var(--primitive-color-slate-100);
   --semantic-color-background-neutral-subtle-default: var(--primitive-color-slate-100);
   --semantic-color-background-neutral-strong-default: var(--primitive-color-slate-200);
+  --semantic-color-background-neutral-raised-default: var(--primitive-color-white);
   --semantic-color-background-neutral-inverted-default: var(--primitive-color-slate-900);
   --semantic-color-background-brand-default-default: var(--primitive-color-brand-800);
   --semantic-color-background-brand-default-hover: var(--primitive-color-brand-900);
@@ -193,9 +195,13 @@
   --semantic-color-border-neutral-strong-default: var(--primitive-color-slate-500);
   --semantic-color-border-brand-default-default: var(--primitive-color-brand-800);
   --semantic-color-border-info-default-default: var(--primitive-color-blue-700);
+  --semantic-color-border-info-subtle-default: var(--primitive-color-blue-200);
   --semantic-color-border-success-default-default: var(--primitive-color-green-700);
+  --semantic-color-border-success-subtle-default: var(--primitive-color-green-200);
   --semantic-color-border-warning-default-default: var(--primitive-color-orange-700);
+  --semantic-color-border-warning-subtle-default: var(--primitive-color-orange-200);
   --semantic-color-border-error-default-default: var(--primitive-color-red-700);
+  --semantic-color-border-error-subtle-default: var(--primitive-color-red-200);
   --semantic-color-border-focus-default-default: var(--primitive-color-brand-800);
   --semantic-typography-display-font-size: var(--primitive-font-size-4xl);
   --semantic-typography-display-line-height: var(--primitive-line-height-1000);
@@ -215,6 +221,7 @@
   --semantic-typography-caption-font-size: var(--primitive-font-size-xs);
   --semantic-typography-caption-line-height: var(--primitive-line-height-400);
   --semantic-typography-caption-font-weight: var(--primitive-font-weight-400);
+  --semantic-font-family-default: var(--primitive-font-family-sans);
   --semantic-space-none: var(--primitive-spacing-0);
   --semantic-space-2xs: var(--primitive-spacing-050);
   --semantic-space-xs: var(--primitive-spacing-100);
@@ -270,6 +277,7 @@
   --component-button-padding-x-md: var(--semantic-space-lg);
   --component-button-padding-x-lg: var(--semantic-space-xl);
   --component-button-gap: var(--semantic-space-sm);
+  --component-button-font-family: var(--semantic-font-family-default);
   --component-button-font-size-sm: var(--semantic-typography-label-font-size);
   --component-button-font-size-md: var(--semantic-typography-label-font-size);
   --component-button-font-size-lg: var(--semantic-typography-body-font-size);
@@ -278,6 +286,7 @@
   --component-button-line-height-lg: var(--semantic-typography-body-line-height);
   --component-button-font-weight: var(--semantic-typography-label-font-weight);
   --component-input-gap: var(--semantic-space-sm);
+  --component-input-font-family: var(--semantic-font-family-default);
   --component-input-label-text-neutral-default-default: var(--semantic-color-text-neutral-default-default);
   --component-input-label-text-error-default-default: var(--semantic-color-text-error-default-default);
   --component-input-label-font-size: var(--semantic-typography-label-font-size);
@@ -314,15 +323,17 @@
   --component-input-message-font-weight: var(--semantic-typography-body-font-weight);
   --component-card-background-neutral-default-default: var(--semantic-color-background-neutral-default-default);
   --component-card-background-neutral-subtle-default: var(--semantic-color-background-neutral-subtle-default);
+  --component-card-background-neutral-raised-default: var(--semantic-color-background-neutral-raised-default);
   --component-card-text-neutral-default-default: var(--semantic-color-text-neutral-default-default);
   --component-card-border-neutral-default-default: var(--semantic-color-border-neutral-default-default);
   --component-card-border-width: var(--semantic-border-width-default);
   --component-card-radius: var(--semantic-radius-xl);
-  --component-card-elevation: var(--semantic-elevation-sm);
+  --component-card-elevation: var(--semantic-elevation-md);
   --component-card-padding-sm: var(--semantic-space-lg);
   --component-card-padding-md: var(--semantic-space-xl);
   --component-card-padding-lg: var(--semantic-space-2xl);
   --component-card-gap: var(--semantic-space-lg);
+  --component-card-font-family: var(--semantic-font-family-default);
   --component-card-font-size: var(--semantic-typography-body-font-size);
   --component-card-line-height: var(--semantic-typography-body-line-height);
   --component-card-font-weight: var(--semantic-typography-body-font-weight);
@@ -355,10 +366,10 @@
   --component-badge-icon-warning-default-default: var(--semantic-color-icon-warning-default-default);
   --component-badge-icon-error-default-default: var(--semantic-color-icon-error-default-default);
   --component-badge-border-neutral-default-default: var(--semantic-color-border-neutral-default-default);
-  --component-badge-border-info-default-default: var(--semantic-color-border-info-default-default);
-  --component-badge-border-success-default-default: var(--semantic-color-border-success-default-default);
-  --component-badge-border-warning-default-default: var(--semantic-color-border-warning-default-default);
-  --component-badge-border-error-default-default: var(--semantic-color-border-error-default-default);
+  --component-badge-border-info-subtle-default: var(--semantic-color-border-info-subtle-default);
+  --component-badge-border-success-subtle-default: var(--semantic-color-border-success-subtle-default);
+  --component-badge-border-warning-subtle-default: var(--semantic-color-border-warning-subtle-default);
+  --component-badge-border-error-subtle-default: var(--semantic-color-border-error-subtle-default);
   --component-badge-border-width: var(--semantic-border-width-default);
   --component-badge-radius: var(--semantic-radius-full);
   --component-badge-padding-x-sm: var(--semantic-space-sm);
@@ -366,6 +377,7 @@
   --component-badge-padding-y-sm: var(--semantic-space-2xs);
   --component-badge-padding-y-md: var(--semantic-space-xs);
   --component-badge-gap: var(--semantic-space-xs);
+  --component-badge-font-family: var(--semantic-font-family-default);
   --component-badge-font-size-sm: var(--semantic-typography-caption-font-size);
   --component-badge-font-size-md: var(--semantic-typography-label-font-size);
   --component-badge-line-height-sm: var(--semantic-typography-caption-line-height);

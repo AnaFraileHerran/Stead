@@ -20,6 +20,7 @@ Qué clase de Tailwind se escribe para usar cada token.
 | `semantic.color.background.neutral.default.disabled` | `bg-background-neutral-disabled` |
 | `semantic.color.background.neutral.subtle.default` | `bg-background-neutral-subtle` |
 | `semantic.color.background.neutral.strong.default` | `bg-background-neutral-strong` |
+| `semantic.color.background.neutral.raised.default` | `bg-background-neutral-raised` |
 | `semantic.color.background.neutral.inverted.default` | `bg-background-neutral-inverted` |
 | `semantic.color.background.brand.default.default` | `bg-background-brand` |
 | `semantic.color.background.brand.default.hover` | `bg-background-brand-hover` |
@@ -67,9 +68,13 @@ Qué clase de Tailwind se escribe para usar cada token.
 | `semantic.color.border.neutral.strong.default` | `border-border-neutral-strong` |
 | `semantic.color.border.brand.default.default` | `border-border-brand` |
 | `semantic.color.border.info.default.default` | `border-border-info` |
+| `semantic.color.border.info.subtle.default` | `border-border-info-subtle` |
 | `semantic.color.border.success.default.default` | `border-border-success` |
+| `semantic.color.border.success.subtle.default` | `border-border-success-subtle` |
 | `semantic.color.border.warning.default.default` | `border-border-warning` |
+| `semantic.color.border.warning.subtle.default` | `border-border-warning-subtle` |
 | `semantic.color.border.error.default.default` | `border-border-error` |
+| `semantic.color.border.error.subtle.default` | `border-border-error-subtle` |
 | `semantic.color.border.focus.default.default` | `outline-border-focus` |
 | `semantic.typography.display.font-size` | `text-display` |
 | `semantic.typography.display.line-height` | `text-display` |
@@ -89,6 +94,7 @@ Qué clase de Tailwind se escribe para usar cada token.
 | `semantic.typography.caption.font-size` | `text-caption` |
 | `semantic.typography.caption.line-height` | `text-caption` |
 | `semantic.typography.caption.font-weight` | `text-caption` |
+| `semantic.font-family.default` | `font-family-default` |
 | `semantic.space.none` | `p-space-none`, `gap-space-none` |
 | `semantic.space.2xs` | `p-space-2xs`, `gap-space-2xs` |
 | `semantic.space.xs` | `p-space-xs`, `gap-space-xs` |
@@ -149,6 +155,7 @@ Qué clase de Tailwind se escribe para usar cada token.
 | `component.button.padding-x.md` | `px-button-padding-x-md` |
 | `component.button.padding-x.lg` | `px-button-padding-x-lg` |
 | `component.button.gap` | `gap-button-gap` |
+| `component.button.font-family` | `font-button-font-family` |
 | `component.button.font-size.sm` | `text-button-font-size-sm` |
 | `component.button.font-size.md` | `text-button-font-size-md` |
 | `component.button.font-size.lg` | `text-button-font-size-lg` |
@@ -162,6 +169,7 @@ Qué clase de Tailwind se escribe para usar cada token.
 | Token | Clase de Tailwind |
 |---|---|
 | `component.input.gap` | `gap-input-gap` |
+| `component.input.font-family` | `font-input-font-family` |
 | `component.input.label.text.neutral.default.default` | `text-input-label-text-neutral` |
 | `component.input.label.text.error.default.default` | `text-input-label-text-error` |
 | `component.input.label.font-size` | `text-input-label-font-size` |
@@ -203,6 +211,7 @@ Qué clase de Tailwind se escribe para usar cada token.
 |---|---|
 | `component.card.background.neutral.default.default` | `bg-card-background-neutral` |
 | `component.card.background.neutral.subtle.default` | `bg-card-background-neutral-subtle` |
+| `component.card.background.neutral.raised.default` | `bg-card-background-neutral-raised` |
 | `component.card.text.neutral.default.default` | `text-card-text-neutral` |
 | `component.card.border.neutral.default.default` | `border-card-border-neutral` |
 | `component.card.border-width` | `border-card-border-width` |
@@ -212,6 +221,7 @@ Qué clase de Tailwind se escribe para usar cada token.
 | `component.card.padding.md` | `p-card-padding-md` |
 | `component.card.padding.lg` | `p-card-padding-lg` |
 | `component.card.gap` | `gap-card-gap` |
+| `component.card.font-family` | `font-card-font-family` |
 | `component.card.font-size` | `text-card-font-size` |
 | `component.card.line-height` | `leading-card-line-height` |
 | `component.card.font-weight` | `font-card-font-weight` |
@@ -249,10 +259,10 @@ Qué clase de Tailwind se escribe para usar cada token.
 | `component.badge.icon.warning.default.default` | `text-badge-icon-warning` |
 | `component.badge.icon.error.default.default` | `text-badge-icon-error` |
 | `component.badge.border.neutral.default.default` | `border-badge-border-neutral` |
-| `component.badge.border.info.default.default` | `border-badge-border-info` |
-| `component.badge.border.success.default.default` | `border-badge-border-success` |
-| `component.badge.border.warning.default.default` | `border-badge-border-warning` |
-| `component.badge.border.error.default.default` | `border-badge-border-error` |
+| `component.badge.border.info.subtle.default` | `border-badge-border-info-subtle` |
+| `component.badge.border.success.subtle.default` | `border-badge-border-success-subtle` |
+| `component.badge.border.warning.subtle.default` | `border-badge-border-warning-subtle` |
+| `component.badge.border.error.subtle.default` | `border-badge-border-error-subtle` |
 | `component.badge.border-width` | `border-badge-border-width` |
 | `component.badge.radius` | `rounded-badge-radius` |
 | `component.badge.padding-x.sm` | `px-badge-padding-x-sm` |
@@ -260,6 +270,7 @@ Qué clase de Tailwind se escribe para usar cada token.
 | `component.badge.padding-y.sm` | `py-badge-padding-y-sm` |
 | `component.badge.padding-y.md` | `py-badge-padding-y-md` |
 | `component.badge.gap` | `gap-badge-gap` |
+| `component.badge.font-family` | `font-badge-font-family` |
 | `component.badge.font-size.sm` | `text-badge-font-size-sm` |
 | `component.badge.font-size.md` | `text-badge-font-size-md` |
 | `component.badge.line-height.sm` | `leading-badge-line-height-sm` |

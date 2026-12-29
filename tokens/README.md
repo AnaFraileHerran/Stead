@@ -57,7 +57,7 @@ Esta fórmula es solo para los de color. Los demás tipos están en [Cómo se no
 
 ### Nivel primitive
 
-El nombre es la escala y el tono: `primitive.color.[escala].[tono]`. Por ejemplo, `primitive.color.brand.800` o `primitive.color.red.50`. Las escalas van de 50 (el más claro) a 950 (el más oscuro).
+El nombre es la escala y el tono: `primitive.color.[escala].[tono]`. Por ejemplo, `primitive.color.brand.800` o `primitive.color.red.50`. Las escalas van de 50 (el más claro) a 950 (el más oscuro). El blanco es un color suelto, sin tono: `primitive.color.white`.
 
 ### Nivel semantic: la fórmula
 
@@ -72,7 +72,7 @@ Los tokens `semantic` de color se nombran con esta fórmula de cinco piezas, sie
 | **category** | El tipo de token. | `color` |
 | **element** | Qué parte de la interfaz se pinta. | `text`, `icon`, `background`, `border` |
 | **role** | Qué significa. | `neutral`, `brand`, `info`, `success`, `warning`, `error`; en `border`, también `focus` |
-| **modifier** | La intensidad o la variante dentro de ese significado. | `default`, `subtle`, `strong`, `inverted` |
+| **modifier** | La intensidad o la variante dentro de ese significado. | `default`, `subtle`, `strong`, `inverted`; en `background`, también `raised` |
 | **state** | El estado de interacción. | `default`, `hover`, `pressed`, `disabled` |
 
 **Las cinco piezas se escriben siempre.** Si no hay una intensidad o un estado especial, se pone `default`: `color.text.neutral.default.default`. En el formato de tokens, un nombre no puede ser a la vez un token y un grupo, así que sin esta regla no podrían existir a la vez `color.text.neutral` y `color.text.neutral.subtle`.
@@ -94,8 +94,9 @@ Qué significa cada valor:
   - `focus`: el indicador de foco, el borde que señala dónde está el teclado. Solo existe en `border`. Apunta a `brand`.
 - **modifier**
   - `default`: el uso normal.
-  - `subtle`: más suave (por ejemplo, un fondo claro detrás de un aviso o un texto secundario).
+  - `subtle`: más suave (por ejemplo, un fondo claro detrás de un aviso, el borde que lo acompaña o un texto secundario).
   - `strong`: más marcado (por ejemplo, el borde de un campo de texto).
+  - `raised`: una superficie que se levanta de la página con una sombra. Solo existe en `background`.
   - `inverted`: lo contrario de lo normal. En `background` es un fondo oscuro; en `text` e `icon`, el color claro que va encima del fondo intenso de su mismo role.
 - **state**
   - `default`: en reposo.
@@ -141,7 +142,7 @@ Los que no son de color se llaman por la propiedad, y llevan la talla solo si ca
 | `gap` | La separación entre las piezas de dentro |
 | `radius`, `border-width`, `elevation` | Las esquinas, el grosor del borde y la sombra |
 | `focus-offset` | La separación entre el control y su indicador de foco |
-| `font-size`, `line-height`, `font-weight` | El texto |
+| `font-family`, `font-size`, `line-height`, `font-weight` | El texto. La letra se pone una vez por componente |
 
 Por ejemplo: `component.button.padding-x.md` = `{semantic.space.lg}` y `component.button.radius` = `{semantic.radius.full}`.
 
@@ -150,6 +151,7 @@ Por ejemplo: `component.button.padding-x.md` = `{semantic.space.lg}` y `componen
 | Tipo | Nombre | Valores |
 |---|---|---|
 | Tipografía | `typography.[estilo].[propiedad]` | Estilo: `display`, `heading`, `title`, `body`, `label`, `caption`. Propiedad: `font-size`, `line-height`, `font-weight` |
+| Familia tipográfica | `font-family.[uso]` | `default` |
 | Espaciado | `space.[talla]` | `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` |
 | Radio | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
 | Grosor de borde | `border-width.[uso]` | `default`, `strong`, `focus` |
