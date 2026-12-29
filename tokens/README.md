@@ -192,12 +192,16 @@ Así se escribe el fondo del botón principal en los tres niveles:
 
 **Pendiente:** los tokens `primitive` actuales todavía no tienen `$description`.
 
-## 4. Antes de abrir la PR de un token nuevo
+## 4. Lista de comprobación para un token nuevo
 
-- [ ] Está en su nivel: valor (`primitive`), significado (`semantic`) o decisión de un componente (`component`).
-- [ ] Si es `semantic` o `component`, su `$value` es un alias al nivel de justo debajo, y el token al que apunta existe.
-- [ ] Si es de color, su nombre sigue la fórmula de su nivel, con todas las piezas y solo con valores de la tabla.
-- [ ] Si es `component`, ningún `semantic` cubre ya ese caso, o conviene poder cambiarlo por separado.
-- [ ] Tiene `$value` y `$description`, y su grupo tiene `$type`.
+Antes de abrir la PR, comprueba que:
+
+- [ ] El token está en el nivel que le toca (`primitive`, `semantic` o `component`).
+- [ ] Si es `primitive`, tiene un valor literal. Si es `semantic` o `component`, es un alias al nivel de justo debajo, y el token al que apunta existe.
+- [ ] Si es `semantic` o `component` de color, su nombre sigue la fórmula con las cinco piezas, y cada pieza usa un valor de las tablas (o la PR añade el valor nuevo a este manual).
+- [ ] Tiene `$value` y `$description`, y la descripción explica para qué sirve.
+- [ ] Su grupo tiene `$type` y coincide con el del token al que apunta.
+- [ ] El alias está escrito como `{ruta.del.token}`, con la ruta completa desde el nivel.
 - [ ] Ningún otro token significa lo mismo (principio 3 del ADR-001).
-- [ ] Si cambia un color, se ha comprobado su contraste (principio 4 del ADR-001).
+- [ ] Si es `component`, hace falta de verdad: ningún `semantic` cubre ya ese caso, o conviene poder cambiarlo por separado.
+- [ ] Si combina texto y fondo, cumple el contraste de WCAG 2.2 AA (4,5:1 para texto; 3:1 para texto grande, bordes de controles, iconos con significado y foco).
