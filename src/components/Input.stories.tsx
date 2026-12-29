@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconCalendar, IconMail } from '@tabler/icons-react'
-import { Input } from '../components'
+import { Input } from './index'
 
 const meta = {
   title: 'Componentes/Input',

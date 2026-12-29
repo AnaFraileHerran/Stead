@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconPill } from '@tabler/icons-react'
-import { Badge, Button, Card } from '../components'
+import { Badge, Button, Card } from './index'
 
 const meta = {
   title: 'Componentes/Card',

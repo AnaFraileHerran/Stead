@@ -4,7 +4,7 @@ import {
   IconCheck,
   IconInfoCircle,
 } from '@tabler/icons-react'
-import { Badge } from '../components'
+import { Badge } from './index'
 
 const meta = {
   title: 'Componentes/Badge',
