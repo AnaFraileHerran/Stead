@@ -1,36 +1,19 @@
 import type { CSSProperties, ReactNode } from 'react'
-import archivo from '../../tokens/tokens.json'
+import {
+  colorCss,
+  css,
+  enPx,
+  familia,
+  lista,
+  medidas,
+  texto,
+  tokens,
+  type Color,
+} from './tokens'
 
 // Las muestras de la página Fundamentos/Primitivos.
 // Todos los valores se leen de tokens.json: al cambiar el archivo, cambia la página.
 
-type Medida = { value: number; unit: string }
-type Color = { colorSpace: string; components: number[]; alpha?: number; hex: string }
-type Grupo<T> = Record<string, { $value: T }>
-
-/** Lista los tokens de un grupo, sin las propiedades del formato, que empiezan por «$». */
-function lista<T>(grupo: object): [string, T][] {
-  return Object.entries(grupo as Grupo<T>)
-    .filter(([nombre]) => !nombre.startsWith('$'))
-    .map(([nombre, token]) => [nombre, token.$value])
-}
-
-/** Ordena de menor a mayor: el navegador pondría «050» al final. */
-function medidas(grupo: object) {
-  return lista<Medida>(grupo).sort((a, b) => enPx(a[1]) - enPx(b[1]))
-}
-
-const enPx = ({ value, unit }: Medida) => (unit === 'rem' ? value * 16 : value)
-const css = ({ value, unit }: Medida) => `${value}${unit}`
-const texto = (m: Medida) => (m.unit === 'rem' ? `${css(m)} · ${enPx(m)}px` : css(m))
-const colorCss = ({ colorSpace, components, alpha = 1 }: Color) =>
-  colorSpace === 'oklch'
-    ? `oklch(${components.join(' ')} / ${alpha})`
-    : `color(${colorSpace} ${components.join(' ')} / ${alpha})`
-const familia = (nombres: string[]) =>
-  nombres.map((n) => (/^[a-z-]+$/i.test(n) ? n : `"${n}"`)).join(', ')
-
-const tokens = archivo.primitive
 const { color, spacing, radius, shadow, breakpoint } = tokens
 const slate = (tono: Exclude<keyof typeof color.slate, '$type'>) => colorCss(color.slate[tono].$value)
 const marca = colorCss(color.brand['800'].$value)
