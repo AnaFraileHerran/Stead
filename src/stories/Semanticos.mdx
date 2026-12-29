@@ -1,0 +1,97 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import '@fontsource/schibsted-grotesk/400.css'
+import '@fontsource/schibsted-grotesk/500.css'
+import '@fontsource/schibsted-grotesk/600.css'
+import {
+  Bordes,
+  ColoresDeBorde,
+  Espaciado,
+  Fondos,
+  Iconos,
+  Radios,
+  Sombras,
+  Textos,
+  Tipografia,
+} from './semanticos/Muestras'
+
+<Meta title="Fundamentos/Semánticos" />
+
+# Semánticos
+
+Dicen **para qué se usa** cada valor. Ninguno guarda un valor propio: todos apuntan a un [primitivo](?path=/docs/fundamentos-primitivos--docs), como una variable de Figma enlazada a otra.
+
+Debajo de cada muestra están el nombre del token, el primitivo al que apunta (→) y su uso. Delante del nombre va siempre `semantic.`
+
+Esta página lee `tokens/tokens.json`: si cambia el archivo, cambia la página. Los componentes todavía no usan estos tokens.
+
+## Color
+
+El nombre lleva siempre cinco piezas:
+
+```text
+[category].[element].[role].[modifier].[state]
+```
+
+Si no hay una intensidad o un estado especial, se pone `default`.
+
+### Fondo
+
+Cada fondo lleva encima el texto que le corresponde.
+
+<Unstyled>
+  <Fondos />
+</Unstyled>
+
+### Texto
+
+Los `inverted` son para escribir encima del fondo intenso de su mismo color.
+
+<Unstyled>
+  <Textos />
+</Unstyled>
+
+### Icono
+
+<Unstyled>
+  <Iconos />
+</Unstyled>
+
+### Borde
+
+<Unstyled>
+  <ColoresDeBorde />
+</Unstyled>
+
+## Tipografía
+
+Cada estilo reúne tres tokens: tamaño, interlineado y peso.
+
+<Unstyled>
+  <Tipografia />
+</Unstyled>
+
+## Espaciado
+
+<Unstyled>
+  <Espaciado />
+</Unstyled>
+
+## Radio
+
+<Unstyled>
+  <Radios />
+</Unstyled>
+
+## Grosor de borde
+
+<Unstyled>
+  <Bordes />
+</Unstyled>
+
+## Sombra
+
+Cada sombra se monta con piezas de los primitivos.
+
+<Unstyled>
+  <Sombras />
+</Unstyled>
