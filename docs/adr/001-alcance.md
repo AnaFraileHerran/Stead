@@ -120,7 +120,7 @@ Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abr
 ### Lo que nos cuesta
 
 - **El código actual no cumple estos principios.** Según la auditoría, los cuatro componentes incumplen el principio 1, porque usan la paleta de Tailwind y números sueltos, y hay nombres que incumplen el 3. Hay que:
-  1. Definir los tokens de Stead DS en `tokens/tokens.json`: color con nombres según su uso, espaciado, radios, texto, sombras, iconos y tiempos.
+  1. Completar `tokens/tokens.json` con los tokens de Stead DS: primitivos y semánticos de color, espaciado, radios, texto, sombras, iconos y tiempos. Hasta que esté completo, el principio 1 no se puede cumplir del todo.
   2. Migrar Button, Input, Card y Badge a esos tokens.
   3. Unificar el foco, que tiene una separación distinta en Button y en Input, y decidir qué rojo significa peligro: Badge usa otro que Button e Input.
   4. Decidir si se cambian los nombres que no siguen el vocabulario común, como `iconLeft` y `padding`, y cómo hacerlo sin romper lo que ya los usa.
