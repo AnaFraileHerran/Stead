@@ -1,0 +1,301 @@
+import { IconPill } from '@tabler/icons-react'
+import type { CSSProperties, ReactNode } from 'react'
+import archivo from '../../../tokens/tokens.json'
+import { colorCss, css, familia, type Color, type Medida } from '../primitivos/tokens'
+import { color, destino, medida, numero, resolver, semanticos, type Token } from './tokens'
+
+// Las muestras de la página Fundamentos/Semánticos.
+// Todos los valores se leen de tokens.json: al cambiar el archivo, cambia la página.
+
+const estilo = (nombre: string): CSSProperties => ({
+  fontSize: medida(`typography.${nombre}.font-size`),
+  lineHeight: medida(`typography.${nombre}.line-height`),
+  fontWeight: numero(`typography.${nombre}.font-weight`),
+})
+
+const base: CSSProperties = {
+  fontFamily: familia(archivo.primitive['font-family'].sans.$value),
+  color: color('text.neutral.default.default'),
+}
+
+const rejilla: CSSProperties = {
+  ...base,
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
+  gap: medida('space.xl'),
+}
+
+/** El nombre del token, a qué primitivo apunta y para qué sirve. */
+function Ficha({ token, children }: { token: Token; children?: ReactNode }) {
+  return (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ ...estilo('label'), overflowWrap: 'anywhere' }}>{token.nombre}</div>
+      <div style={{ ...estilo('caption'), color: color('text.neutral.subtle.default') }}>
+        <div>{children ?? <>→ {destino(token.valor)}</>}</div>
+        <div>{token.descripcion}</div>
+      </div>
+    </div>
+  )
+}
+
+const caja: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: medida('space.sm'),
+  minHeight: 72,
+  padding: medida('space.lg'),
+  marginBottom: medida('space.sm'),
+  borderRadius: medida('radius.lg'),
+  boxShadow: `inset 0 0 0 1px ${color('border.neutral.default.default')}`,
+}
+
+/** El color de texto que va encima de cada fondo. */
+function textoPara(fondo: string) {
+  const [, , role, modifier, state] = fondo.split('.')
+  if (state === 'disabled') return 'text.neutral.default.disabled'
+  const intenso = role === 'neutral' ? modifier === 'inverted' : modifier === 'default'
+  return `text.${role}.${intenso ? 'inverted' : 'default'}.default`
+}
+
+/** El fondo sobre el que se usa cada color de texto o de icono. */
+function fondoPara(tinta: string) {
+  const [, , role, modifier, state] = tinta.split('.')
+  if (state === 'disabled') return 'background.neutral.default.disabled'
+  if (modifier === 'inverted')
+    return `background.${role}.${role === 'neutral' ? 'inverted' : 'default'}.default`
+  return `background.${role}.${role === 'neutral' ? 'default' : 'subtle'}.default`
+}
+
+const tinta = (token: Token) => colorCss(resolver<Color>(token.valor))
+
+export function Fondos() {
+  return (
+    <div style={rejilla}>
+      {semanticos('color.background').map((token) => (
+        <div key={token.nombre}>
+          <div
+            style={{ ...caja, ...estilo('body'), background: tinta(token), color: color(textoPara(token.nombre)) }}
+          >
+            Ibuprofeno 400 mg
+          </div>
+          <Ficha token={token} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Textos() {
+  return (
+    <div style={rejilla}>
+      {semanticos('color.text').map((token) => (
+        <div key={token.nombre}>
+          <div
+            style={{ ...caja, ...estilo('body'), background: color(fondoPara(token.nombre)), color: tinta(token) }}
+          >
+            Hoy te queda una toma
+          </div>
+          <Ficha token={token}>
+            → {destino(token.valor)}, sobre {fondoPara(token.nombre)}
+          </Ficha>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Iconos() {
+  return (
+    <div style={rejilla}>
+      {semanticos('color.icon').map((token) => (
+        <div key={token.nombre}>
+          <div style={{ ...caja, background: color(fondoPara(token.nombre)), color: tinta(token) }}>
+            <IconPill size={28} aria-hidden="true" />
+          </div>
+          <Ficha token={token}>
+            → {destino(token.valor)}, sobre {fondoPara(token.nombre)}
+          </Ficha>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function ColoresDeBorde() {
+  return (
+    <div style={rejilla}>
+      {semanticos('color.border').map((token) => {
+        const foco = token.nombre.includes('.focus.')
+        const linea = `${medida(foco ? 'border-width.focus' : 'border-width.default')} solid ${tinta(token)}`
+        return (
+          <div key={token.nombre}>
+            <div
+              style={{
+                ...caja,
+                background: color('background.neutral.default.default'),
+                boxShadow: 'none',
+                ...(foco
+                  ? { border: `${medida('border-width.default')} solid ${color('border.neutral.strong.default')}`, outline: linea, outlineOffset: 2 }
+                  : { border: linea }),
+              }}
+            />
+            <Ficha token={token} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function Fila({ ficha, children }: { ficha: ReactNode; children: ReactNode }) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        // En pantallas estrechas, la muestra baja debajo del nombre.
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: medida('space.lg'),
+        padding: `${medida('space.lg')} 0`,
+        borderBottom: `${medida('border-width.default')} solid ${color('border.neutral.default.default')}`,
+      }}
+    >
+      <div style={{ flex: '0 1 320px', minWidth: 0 }}>{ficha}</div>
+      <div style={{ flex: '1 1 280px', minWidth: 0 }}>{children}</div>
+    </div>
+  )
+}
+
+const ejemplos: Record<string, string> = {
+  display: 'Buenas tardes, Lucía',
+  heading: 'Tu medicación de hoy',
+  title: 'Próxima cita',
+  body: 'Tienes cita de medicina general el 12 de enero a las 10:30.',
+  label: 'Marcar toma',
+  caption: 'Actualizado hoy a las 8:15',
+}
+
+export function Tipografia() {
+  return (
+    <div style={base}>
+      {Object.entries(ejemplos).map(([nombre, ejemplo]) => (
+        <Fila
+          key={nombre}
+          ficha={
+            <>
+              <div style={{ ...estilo('title') }}>{nombre}</div>
+              {semanticos(`typography.${nombre}`).map((token) => (
+                <div key={token.nombre} style={{ ...estilo('caption'), overflowWrap: 'anywhere' }}>
+                  {token.nombre}{' '}
+                  <span style={{ color: color('text.neutral.subtle.default') }}>→ {destino(token.valor)}</span>
+                </div>
+              ))}
+            </>
+          }
+        >
+          <div style={estilo(nombre)}>{ejemplo}</div>
+        </Fila>
+      ))}
+    </div>
+  )
+}
+
+export function Espaciado() {
+  return (
+    <div style={base}>
+      {semanticos('space').map((token) => (
+        <Fila key={token.nombre} ficha={<Ficha token={token} />}>
+          <div
+            style={{
+              width: css(resolver<Medida>(token.valor)),
+              height: 24,
+              background: color('background.brand.default.default'),
+            }}
+          />
+        </Fila>
+      ))}
+    </div>
+  )
+}
+
+const pieza: CSSProperties = {
+  width: 112,
+  height: 80,
+  marginBottom: medida('space.md'),
+  background: color('background.neutral.default.default'),
+}
+
+export function Radios() {
+  return (
+    <div style={rejilla}>
+      {semanticos('radius').map((token) => (
+        <div key={token.nombre}>
+          <div
+            style={{
+              ...pieza,
+              background: color('background.brand.subtle.default'),
+              border: `${medida('border-width.strong')} solid ${color('border.brand.default.default')}`,
+              borderRadius: css(resolver<Medida>(token.valor)),
+            }}
+          />
+          <Ficha token={token} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Bordes() {
+  return (
+    <div style={rejilla}>
+      {semanticos('border-width').map((token) => (
+        <div key={token.nombre}>
+          <div
+            style={{
+              ...pieza,
+              border: `${css(resolver<Medida>(token.valor))} solid ${color('border.brand.default.default')}`,
+            }}
+          />
+          <Ficha token={token} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Sombras() {
+  return (
+    <div
+      style={{
+        ...rejilla,
+        padding: medida('space.xl'),
+        background: color('background.neutral.subtle.default'),
+        borderRadius: medida('radius.xl'),
+      }}
+    >
+      {semanticos('elevation').map((token) => {
+        const partes = token.valor as Record<'offsetX' | 'offsetY' | 'blur' | 'spread' | 'color', string>
+        const largo = (parte: 'offsetX' | 'offsetY' | 'blur' | 'spread') => css(resolver<Medida>(partes[parte]))
+        return (
+          <div key={token.nombre}>
+            <div
+              style={{
+                ...pieza,
+                marginBottom: medida('space.xl'),
+                borderRadius: medida('radius.lg'),
+                boxShadow: `${largo('offsetX')} ${largo('offsetY')} ${largo('blur')} ${largo('spread')} ${colorCss(resolver<Color>(partes.color))}`,
+              }}
+            />
+            <Ficha token={token}>
+              {Object.entries(partes).map(([parte, valor]) => (
+                <div key={parte}>
+                  {parte} → {destino(valor)}
+                </div>
+              ))}
+            </Ficha>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
