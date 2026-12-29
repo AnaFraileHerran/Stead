@@ -2,10 +2,13 @@ import { IconAlertCircle, type Icon } from '@tabler/icons-react'
 import { useId, type ComponentProps } from 'react'
 
 const sizes = {
-  sm: 'h-8 text-sm',
-  md: 'h-10 text-sm',
-  lg: 'h-12 text-base',
+  sm: 'h-8 text-input-field-font-size-sm leading-input-field-line-height-sm',
+  md: 'h-10 text-input-field-font-size-md leading-input-field-line-height-md',
+  lg: 'h-12 text-input-field-font-size-lg leading-input-field-line-height-lg',
 }
+
+// La altura (h-8, h-10, h-12) y el tamaño de los iconos todavía no tienen token.
+const iconSizes = { field: 18, message: 16 }
 
 export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
   /** Nombre del campo. Siempre visible. */
@@ -36,31 +39,38 @@ export function Input({
   const message = error || hint
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={inputId} className="text-sm font-medium text-slate-800">
+    <div className={`flex flex-col gap-input-gap ${className}`}>
+      <label
+        htmlFor={inputId}
+        className="text-input-label-font-size leading-input-label-line-height font-input-label-font-weight text-input-label-text-neutral"
+      >
         {label}
         {required && (
-          <span aria-hidden="true" className="text-red-700">
+          <span aria-hidden="true" className="text-input-label-text-error">
             {' '}
             *
           </span>
         )}
       </label>
 
-      <div className="relative">
+      <div
+        className={`flex items-center rounded-input-field-radius border-input-field-border-width-default bg-input-field-background-neutral has-focus-visible:outline-input-field-border-width-focus has-focus-visible:outline-offset-input-field-focus-offset has-focus-visible:outline-input-field-border-focus has-disabled:bg-input-field-background-neutral-disabled ${sizes[size]} ${error ? 'border-input-field-border-error' : 'border-input-field-border-neutral-strong'}`}
+      >
         {LeadingIcon && (
-          <LeadingIcon
-            size={18}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500"
-          />
+          // Es una etiqueta para que, al pulsar el icono, se active el campo.
+          <label
+            htmlFor={inputId}
+            className="flex h-full shrink-0 items-center pr-input-field-gap pl-input-field-padding-x text-input-field-icon-neutral-subtle"
+          >
+            <LeadingIcon size={iconSizes.field} aria-hidden="true" />
+          </label>
         )}
         <input
           id={inputId}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
-          className={`w-full rounded-lg border bg-white pr-3 text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 ${sizes[size]} ${LeadingIcon ? 'pl-10' : 'pl-3'} ${error ? 'border-red-700 focus-visible:outline-red-700' : 'border-slate-500 focus-visible:outline-teal-700'}`}
+          className={`h-full w-full min-w-0 rounded-input-field-radius bg-transparent pr-input-field-padding-x font-input-field-font-weight text-input-field-text-neutral outline-none placeholder:text-input-field-text-neutral-subtle disabled:cursor-not-allowed disabled:text-input-field-text-neutral-disabled ${LeadingIcon ? '' : 'pl-input-field-padding-x'}`}
           {...props}
         />
       </div>
@@ -68,14 +78,13 @@ export function Input({
       {message && (
         <p
           id={messageId}
-          className={`flex items-start gap-1.5 text-sm ${error ? 'text-red-700' : 'text-slate-600'}`}
+          className={`flex items-start gap-input-message-gap text-input-message-font-size leading-input-message-line-height font-input-message-font-weight ${error ? 'text-input-message-text-error' : 'text-input-message-text-neutral-subtle'}`}
         >
           {error && (
-            <IconAlertCircle
-              size={16}
-              aria-hidden="true"
-              className="mt-0.5 shrink-0"
-            />
+            // h-lh mide una línea de texto: así el icono queda centrado con la primera.
+            <span className="flex h-lh shrink-0 items-center text-input-message-icon-error">
+              <IconAlertCircle size={iconSizes.message} aria-hidden="true" />
+            </span>
           )}
           {message}
         </p>

@@ -1,2 +1,9 @@
 /* theme(static) deja disponibles todos los valores de Tailwind, no solo los que ya usa una clase. */
 @import 'tailwindcss' theme(static);
+
+/* Los tokens de Stead DS. Los genera npm run tokens desde tokens/tokens.json. */
+@import './styles/tokens.css';
+@import './styles/theme.css';
+
+/* La tabla de clases es documentación: sin esto, Tailwind crearía las 227 clases aunque no se usen. */
+@source not '../docs';

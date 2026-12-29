@@ -21,11 +21,9 @@ import {
 
 Dicen **para qué se usa** cada valor. Ninguno guarda un valor propio: todos apuntan a un [primitivo](?path=/docs/fundamentos-primitivos--docs), como una variable de Figma enlazada a otra.
 
-Debajo de cada muestra están el nombre del token, el primitivo al que apunta (→) y su uso. Delante del nombre va siempre `semantic.`
+Debajo de cada muestra están el nombre del token, el primitivo al que apunta (→), su uso y su clase de Tailwind, que es lo que se escribe en el código. Delante del nombre va siempre `semantic.`
 
-Esta página lee `tokens/tokens.json`: si cambia el archivo, cambia la página. Los componentes todavía no usan estos tokens.
-
-Al final están los [tokens de componente](#tokens-de-componente).
+Esta página lee `tokens/tokens.json`: si cambia el archivo, cambia la página. Los componentes usan los [tokens de componente](#tokens-de-componente), que están al final.
 
 ## Color
 
@@ -101,7 +99,7 @@ Cada sombra se monta con piezas de los primitivos.
 
 ## Tokens de componente
 
-Dicen **qué parte de cada componente** usa un semántico. Están el nombre del token, el semántico al que apunta (→) y su uso. Delante del nombre va siempre `component.`
+Dicen **qué parte de cada componente** usa un semántico. Están el nombre del token, el semántico al que apunta (→), su uso y su clase de Tailwind. Delante del nombre va siempre `component.`
 
 ### Button
 
