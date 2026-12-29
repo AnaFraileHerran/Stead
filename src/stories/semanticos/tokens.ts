@@ -1,7 +1,7 @@
 import archivo from '../../../tokens/tokens.json'
 import { colorCss, css, type Color, type Medida } from '../primitivos/tokens'
 
-// Lee la capa semantic de tokens.json y sigue cada alias hasta su primitivo.
+// Lee las capas semantic y component de tokens.json y sigue cada alias hasta su valor.
 
 type Grupo = { [nombre: string]: unknown }
 export type Token = { nombre: string; valor: unknown; descripcion: string }
@@ -10,23 +10,28 @@ export type Token = { nombre: string; valor: unknown; descripcion: string }
 const buscar = (ruta: string) =>
   ruta.split('.').reduce<unknown>((grupo, parte) => (grupo as Grupo)[parte], archivo)
 
-/** «{primitive.color.brand.800}» → «color.brand.800». */
-export const destino = (alias: unknown) => String(alias).slice(1, -1).replace('primitive.', '')
+/** «{primitive.color.brand.800}» → «color.brand.800»: el nombre del token al que apunta, sin su nivel. */
+export const destino = (alias: unknown) => String(alias).slice(1, -1).replace(/^\w+\./, '')
 
-/** El valor del primitivo al que apunta un alias. */
-export const resolver = <T>(alias: unknown) =>
-  (buscar(String(alias).slice(1, -1)) as { $value: T }).$value
+/** El valor final de un alias, aunque pase por varios tokens. */
+export function resolver<T>(alias: unknown): T {
+  const { $value } = buscar(String(alias).slice(1, -1)) as { $value: unknown }
+  return typeof $value === 'string' && $value.startsWith('{') ? resolver<T>($value) : ($value as T)
+}
 
-/** Todos los tokens de un grupo semántico, con su nombre completo. */
-export function semanticos(ruta: string): Token[] {
+/** Todos los tokens de un grupo, con su nombre completo menos el nivel. */
+function listar(nivel: 'semantic' | 'component', ruta: string): Token[] {
   const recorrer = (nodo: Grupo, nombre: string): Token[] =>
     '$value' in nodo
       ? [{ nombre, valor: nodo.$value, descripcion: String(nodo.$description) }]
       : Object.entries(nodo)
           .filter(([parte]) => !parte.startsWith('$'))
           .flatMap(([parte, hijo]) => recorrer(hijo as Grupo, `${nombre}.${parte}`))
-  return recorrer(buscar(`semantic.${ruta}`) as Grupo, ruta)
+  return recorrer(buscar(`${nivel}.${ruta}`) as Grupo, ruta)
 }
+
+export const semanticos = (ruta: string) => listar('semantic', ruta)
+export const deComponente = (componente: string) => listar('component', componente)
 
 const alias = (ruta: string) => (buscar(`semantic.${ruta}`) as { $value: unknown }).$value
 

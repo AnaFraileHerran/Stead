@@ -5,6 +5,7 @@ import '@fontsource/schibsted-grotesk/600.css'
 import {
   Bordes,
   ColoresDeBorde,
+  DeComponente,
   Espaciado,
   Fondos,
   Iconos,
@@ -23,6 +24,8 @@ Dicen **para qué se usa** cada valor. Ninguno guarda un valor propio: todos apu
 Debajo de cada muestra están el nombre del token, el primitivo al que apunta (→) y su uso. Delante del nombre va siempre `semantic.`
 
 Esta página lee `tokens/tokens.json`: si cambia el archivo, cambia la página. Los componentes todavía no usan estos tokens.
+
+Al final están los [tokens de componente](#tokens-de-componente).
 
 ## Color
 
@@ -94,4 +97,32 @@ Cada sombra se monta con piezas de los primitivos.
 
 <Unstyled>
   <Sombras />
+</Unstyled>
+
+## Tokens de componente
+
+Dicen **qué parte de cada componente** usa un semántico. Están el nombre del token, el semántico al que apunta (→) y su uso. Delante del nombre va siempre `component.`
+
+### Button
+
+<Unstyled>
+  <DeComponente nombre="button" />
+</Unstyled>
+
+### Input
+
+<Unstyled>
+  <DeComponente nombre="input" />
+</Unstyled>
+
+### Card
+
+<Unstyled>
+  <DeComponente nombre="card" />
+</Unstyled>
+
+### Badge
+
+<Unstyled>
+  <DeComponente nombre="badge" />
 </Unstyled>
