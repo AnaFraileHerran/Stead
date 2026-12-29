@@ -182,6 +182,18 @@ const ejemplos: Record<string, string> = {
   caption: 'Actualizado hoy a las 8:15',
 }
 
+export function Familia() {
+  return (
+    <div style={base}>
+      {semanticos('font-family').map((token) => (
+        <Fila key={token.nombre} ficha={<Ficha token={token} />}>
+          <div style={{ ...estilo('heading'), fontFamily: familia(resolver<string[]>(token.valor)) }}>Ibuprofeno 400 mg</div>
+        </Fila>
+      ))}
+    </div>
+  )
+}
+
 export function Tipografia() {
   return (
     <div style={base}>
@@ -355,12 +367,14 @@ function Muestra({ token }: { token: Token }) {
             ...cuadro,
             width: 32,
             height: 32,
-            background: color('background.neutral.default.default'),
+            background: color('background.neutral.raised.default'),
             boxShadow: sombraCss(resolver<PiezasDeSombra>(token.valor)),
           }}
         />
       </div>
     )
+  if (apunta.startsWith('font-family.'))
+    return <div style={{ ...estilo('title'), fontFamily: familia(resolver<string[]>(token.valor)) }}>Aa</div>
   if (apunta.endsWith('.font-weight'))
     return <div style={{ ...estilo('title'), fontWeight: resolver<number>(token.valor) }}>Aa</div>
   if (apunta.endsWith('.font-size')) return <div style={{ fontSize: ancho(), lineHeight: medida('space.xl') }}>Aa</div>

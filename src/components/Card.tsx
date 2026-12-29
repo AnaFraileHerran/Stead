@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react'
 
 const variants = {
   outlined: 'border-card-border-width border-card-border-neutral bg-card-background-neutral',
-  elevated: 'bg-card-background-neutral shadow-card-elevation',
+  elevated: 'bg-card-background-neutral-raised shadow-card-elevation',
   subtle: 'bg-card-background-neutral-subtle',
 }
 
@@ -41,7 +41,7 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`flex flex-col gap-card-gap rounded-card-radius text-card-font-size leading-card-line-height font-card-font-weight text-card-text-neutral ${variants[variant]} ${paddings[padding]} ${className}`}
+      className={`flex flex-col gap-card-gap rounded-card-radius font-card-font-family text-card-font-size leading-card-line-height font-card-font-weight text-card-text-neutral ${variants[variant]} ${paddings[padding]} ${className}`}
       {...props}
     >
       {(title || description || TitleIcon || aside) && (

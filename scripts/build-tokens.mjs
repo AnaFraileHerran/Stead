@@ -1,7 +1,7 @@
 // Lee tokens/tokens.json y genera tres archivos:
 //   src/styles/tokens.css  una variable CSS por token
 //   src/styles/theme.css   las clases de Tailwind de los tokens semánticos y de componente
-//   docs/tokens.md         la tabla token → clase
+//   docs/tokens.md         la tabla con la clase de cada token y el token al que apunta
 //
 // npm run tokens             escribe los archivos
 // npm run tokens --check     solo comprueba que están al día, sin escribirlos
@@ -80,6 +80,7 @@ const utilidades = {
   'border-width': ['border', 'border-width'],
   'focus-offset': ['outline-offset', 'outline-offset'],
   elevation: ['shadow', 'shadow'],
+  'font-family': ['font', 'font'],
   'font-size': ['text', 'text'],
   'line-height': ['leading', 'leading'],
   'font-weight': ['font', 'font-weight'],
@@ -108,9 +109,9 @@ function clasesDe({ ruta, tipo }) {
     utilidad = 'outline'
     if (tema === 'border-width') tema = 'outline-width'
   }
-  // La clase es border-width-default, no border-border-width-default.
-  if (capa === 'semantic' && propiedad === 'border-width') {
-    const corto = nombre.replace('border-', '')
+  // La clase es border-width-default, no border-border-width-default. Igual con font-family-default.
+  if (capa === 'semantic' && ['border-width', 'font-family'].includes(propiedad)) {
+    const corto = nombre.replace(/^\w+-/, '')
     return { clases: [`${utilidad}-${corto}`], tema: [[`--${tema}-${corto}`, valor]] }
   }
 
@@ -154,11 +155,17 @@ ${lineasDeTema.map(([nombre, valor]) => `  ${nombre}: ${valor};`).join('\n')}
 }
 `
 
+/** El token al que apunta, o los de cada pieza si es una sombra. */
+const apuntaA = (valor) =>
+  typeof valor === 'string'
+    ? `\`${valor.slice(1, -1)}\``
+    : Object.entries(valor).map(([pieza, alias]) => `${pieza}: ${apuntaA(alias)}`).join('<br>')
+
 const tabla = (lista) =>
   [
-    '| Token | Clase de Tailwind |',
-    '|---|---|',
-    ...lista.map(({ ruta, clases }) => `| \`${ruta.join('.')}\` | ${clases.map((c) => `\`${c}\``).join(', ')} |`),
+    '| Token | Clase de Tailwind | Apunta a |',
+    '|---|---|---|',
+    ...lista.map(({ ruta, clases, valor }) => `| \`${ruta.join('.')}\` | ${clases.map((c) => `\`${c}\``).join(', ')} | ${apuntaA(valor)} |`),
   ].join('\n')
 
 const mayuscula = (texto) => texto[0].toUpperCase() + texto.slice(1)
@@ -167,7 +174,7 @@ const tokensMd = `<!-- ${aviso} -->
 
 # Clases de los tokens
 
-Qué clase de Tailwind se escribe para usar cada token.
+Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 
 - **La clase se forma con la utilidad de Tailwind y el nombre del token:** \`bg-\` pinta el fondo, \`text-\` el texto o el icono, \`border-\` el borde, \`outline-\` el foco, \`rounded-\` las esquinas y \`shadow-\` la sombra.
 - **En los colores no se escribe \`default\`.**

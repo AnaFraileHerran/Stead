@@ -39,7 +39,7 @@ export function Input({
   const message = error || hint
 
   return (
-    <div className={`flex flex-col gap-input-gap ${className}`}>
+    <div className={`flex flex-col gap-input-gap font-input-font-family ${className}`}>
       <label
         htmlFor={inputId}
         className="text-input-label-font-size leading-input-label-line-height font-input-label-font-weight text-input-label-text-neutral"

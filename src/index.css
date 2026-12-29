@@ -1,6 +1,11 @@
 /* theme(static) deja disponibles todos los valores de Tailwind, no solo los que ya usa una clase. */
 @import 'tailwindcss' theme(static);
 
+/* Los tres pesos de Schibsted Grotesk que usan los tokens semánticos. */
+@import '@fontsource/schibsted-grotesk/400.css';
+@import '@fontsource/schibsted-grotesk/500.css';
+@import '@fontsource/schibsted-grotesk/600.css';
+
 /* Los tokens de Stead DS. Los genera npm run tokens desde tokens/tokens.json. */
 @import './styles/tokens.css';
 @import './styles/theme.css';

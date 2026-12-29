@@ -5,13 +5,13 @@ const variants = {
   neutral:
     'border-badge-border-neutral bg-badge-background-neutral-subtle text-badge-text-neutral',
   info:
-    'border-badge-border-info bg-badge-background-info-subtle text-badge-text-info',
+    'border-badge-border-info-subtle bg-badge-background-info-subtle text-badge-text-info',
   success:
-    'border-badge-border-success bg-badge-background-success-subtle text-badge-text-success',
+    'border-badge-border-success-subtle bg-badge-background-success-subtle text-badge-text-success',
   warning:
-    'border-badge-border-warning bg-badge-background-warning-subtle text-badge-text-warning',
+    'border-badge-border-warning-subtle bg-badge-background-warning-subtle text-badge-text-warning',
   danger:
-    'border-badge-border-error bg-badge-background-error-subtle text-badge-text-error',
+    'border-badge-border-error-subtle bg-badge-background-error-subtle text-badge-text-error',
 }
 
 const iconColors = {
@@ -48,7 +48,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-badge-gap rounded-badge-radius border-badge-border-width font-badge-font-weight whitespace-nowrap ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center gap-badge-gap rounded-badge-radius border-badge-border-width font-badge-font-family font-badge-font-weight whitespace-nowrap ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
       {BadgeIcon && (

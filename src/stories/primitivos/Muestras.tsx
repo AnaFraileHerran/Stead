@@ -67,7 +67,7 @@ export function Colores() {
           <div key={nombre}>
             <div style={{ fontSize: 18, fontWeight: 600, marginBottom: 12 }}>{nombre}</div>
             <div style={{ ...rejilla(78), gap: css(spacing['200'].$value) }}>
-              {lista<Color>(escala as object).map(([tono, valor]) => (
+              {lista<Color>('$value' in (escala as object) ? { '': escala } : (escala as object)).map(([tono, valor]) => (
                 <div key={tono}>
                   <div
                     style={{
@@ -78,7 +78,7 @@ export function Colores() {
                       boxShadow: `inset 0 0 0 1px ${colorCss(shadow.color['10'].$value)}`,
                     }}
                   />
-                  <Etiqueta nombre={`${nombre}.${tono}`} valor={valor.hex} />
+                  <Etiqueta nombre={tono ? `${nombre}.${tono}` : nombre} valor={valor.hex} />
                 </div>
               ))}
             </div>
