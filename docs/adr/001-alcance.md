@@ -40,9 +40,9 @@ Cada principio se puede comprobar: se cumple o no se cumple.
 
 Son valores visuales el color, el espaciado, los radios, el texto, las sombras, el tamaño de los iconos y los tiempos de las animaciones. El token se llama por su uso, no por su aspecto: por ejemplo, «acción principal» y no «verde azulado».
 
-Todos los tokens se definen en `src/styles/tokens.css`. Los hay de dos tipos: los **primitivos** guardan el valor (un verde concreto) y los **semánticos** dicen para qué se usa (acción principal) y apuntan a un primitivo. Los componentes y las pantallas usan solo los semánticos.
+Todos los tokens se definen en `tokens/tokens.json`. Los hay de dos tipos: los **primitivos** guardan el valor (un verde concreto) y los **semánticos** dicen para qué se usa (acción principal) y apuntan a un primitivo. Los componentes y las pantallas usan solo los semánticos.
 
-**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni valores de fábrica de Tailwind, como `bg-teal-700` o `rounded-lg`. Cada valor visual usa un token semántico de `src/styles/tokens.css`, nunca uno primitivo.
+**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni valores de fábrica de Tailwind, como `bg-teal-700` o `rounded-lg`. Cada valor visual usa un token semántico de `tokens/tokens.json`, nunca uno primitivo.
 
 #### 2. Las pantallas se montan con componentes de Stead DS
 
@@ -56,7 +56,7 @@ Cada componente se usa para lo que dice su página Docs de Storybook, y las pant
 
 Dos props significan lo mismo si se pueden describir con la misma frase, como hoy `icon` e `iconLeft`: «icono antes del texto». Con los tokens pasa igual.
 
-**Cómo se comprueba:** la PR describe en una frase cada prop y cada token nuevos. Se busca esa frase en las tablas de props de Storybook y en `src/styles/tokens.css`: si ya hay un nombre para ella, se usa ese.
+**Cómo se comprueba:** la PR describe en una frase cada prop y cada token nuevos. Se busca esa frase en las tablas de props de Storybook y en `tokens/tokens.json`: si ya hay un nombre para ella, se usa ese.
 
 #### 4. Todo cumple WCAG 2.2 AA
 
@@ -83,7 +83,7 @@ Los componentes se escriben en React con TypeScript y se estilan con Tailwind us
 |---|---|---|
 | 1. Todo valor visual sale de un token | **Sí.** Se buscan valores a mano, valores de fábrica y tokens primitivos en `src/components` y `src/screens` | No: un valor a mano y un token pueden verse igual |
 | 2. Las pantallas se montan con componentes de Stead DS | **Sí.** Se buscan etiquetas HTML, clases de fondo, borde, radio y sombra, y `className` en los componentes de `src/screens` | **Sí, el uso.** Cada componente se usa para lo que dice su página Docs |
-| 3. La misma idea se llama igual en todos los componentes | **Sí, los tokens.** Se comparan en `src/styles/tokens.css` | **Sí, las props.** Se comparan en la tabla de la página Docs de cada componente |
+| 3. La misma idea se llama igual en todos los componentes | **Sí, los tokens.** Se comparan en `tokens/tokens.json` | **Sí, las props.** Se comparan en la tabla de la página Docs de cada componente |
 | 4. Todo cumple WCAG 2.2 AA | **Sí, las etiquetas.** Se busca que cada campo tenga la suya y cada botón sin texto, su `aria-label` | **Sí, lo demás.** Contraste, teclado, foco, tamaño y color. Las pantallas se miran en su dirección |
 | 5. Cada componente se construye desde cero, con nuestra tecnología | **Sí.** Se revisan `package.json` y las importaciones de `src/components` | No: no se ve de dónde sale una pieza |
 
@@ -120,7 +120,7 @@ Estos principios se comprueban **a mano, en cada PR**, con esta lista. Quien abr
 ### Lo que nos cuesta
 
 - **El código actual no cumple estos principios.** Según la auditoría, los cuatro componentes incumplen el principio 1, porque usan la paleta de Tailwind y números sueltos, y hay nombres que incumplen el 3. Hay que:
-  1. Definir los tokens de Stead DS en `src/styles/tokens.css`: color con nombres según su uso, espaciado, radios, texto, sombras, iconos y tiempos.
+  1. Definir los tokens de Stead DS en `tokens/tokens.json`: color con nombres según su uso, espaciado, radios, texto, sombras, iconos y tiempos.
   2. Migrar Button, Input, Card y Badge a esos tokens.
   3. Unificar el foco, que tiene una separación distinta en Button y en Input, y decidir qué rojo significa peligro: Badge usa otro que Button e Input.
   4. Decidir si se cambian los nombres que no siguen el vocabulario común, como `iconLeft` y `padding`, y cómo hacerlo sin romper lo que ya los usa.
