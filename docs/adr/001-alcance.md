@@ -40,9 +40,9 @@ Cada principio se puede comprobar: se cumple o no se cumple.
 
 Son valores visuales el color, el espaciado, los radios, el texto, las sombras, el tamaño de los iconos y los tiempos de las animaciones. El token se llama por su uso, no por su aspecto: por ejemplo, «acción principal» y no «verde azulado».
 
-Todos los tokens se definen en `tokens/tokens.json`. Los hay de dos tipos: los **primitivos** guardan el valor (un verde concreto) y los **semánticos** dicen para qué se usa (acción principal) y apuntan a un primitivo. Los componentes y las pantallas usan solo los semánticos.
+Todos los tokens se definen en `tokens/tokens.json`. Los hay de tres tipos: los **primitivos** guardan el valor (un verde concreto); los **semánticos** dicen para qué se usa (acción principal) y apuntan a un primitivo; y los **de componente**, que son opcionales, guardan una decisión propia de un componente y apuntan a un semántico. Las pantallas usan solo los semánticos. Los componentes usan los semánticos o, si existen, sus propios tokens de componente. El [manual de tokens](../../tokens/README.md) explica cómo se construye cada uno.
 
-**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni valores de fábrica de Tailwind, como `bg-teal-700` o `rounded-lg`. Cada valor visual usa un token semántico de `tokens/tokens.json`, nunca uno primitivo.
+**Cómo se comprueba:** en `src/components` y `src/screens` no hay hex, medidas en `px`, valores entre corchetes, tamaños de icono puestos como número ni valores de fábrica de Tailwind, como `bg-teal-700` o `rounded-lg`. Cada valor visual usa un token semántico de `tokens/tokens.json` o, en un componente, uno de los suyos; nunca uno primitivo.
 
 #### 2. Las pantallas se montan con componentes de Stead DS
 
