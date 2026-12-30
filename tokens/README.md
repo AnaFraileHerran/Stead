@@ -18,6 +18,8 @@ Edita solo `tokens.json` y ejecuta `npm run tokens`. Ese comando actualiza tres 
 
 `npm run tokens --check` comprueba que los tres están al día, sin cambiarlos.
 
+Si has cambiado un color, ejecuta también `npm run contrast`. Mide cada color con los fondos sobre los que puede ir, según las reglas de [`contrast-pairs.json`](contrast-pairs.json), y guarda el resultado en [`docs/contraste.md`](../docs/contraste.md). Un color de texto, icono o borde nuevo entra solo en su regla por su nombre. Un fondo nuevo hay que añadirlo a su grupo, claros o fuertes: si se olvida, el comando avisa.
+
 ## 1. Los tres niveles
 
 Los tokens se organizan en tres niveles, como pisos de un edificio. Cada piso **solo se apoya en el de justo debajo**.
@@ -242,4 +244,5 @@ Antes de abrir la PR, comprueba que:
 - [ ] Ningún otro token significa lo mismo (principio 3 del ADR-001).
 - [ ] Si es `component`, corresponde a una parte, variante, talla o estado que ya existe en ese componente.
 - [ ] He ejecutado `npm run tokens` y he subido los archivos generados.
+- [ ] Si es un color, he ejecutado `npm run contrast` y he subido `docs/contraste.md`.
 - [ ] Si combina texto y fondo, cumple el contraste de WCAG 2.2 AA (4,5:1 para texto; 3:1 para texto grande, bordes de controles, iconos con significado y foco).
