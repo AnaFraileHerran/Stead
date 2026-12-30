@@ -111,7 +111,7 @@
     "intrinsic": [
       "hover",
       "pressed",
-      "focus"
+      "focus-visible"
     ],
     "authored": [
       "loading",
@@ -222,5 +222,7 @@
       "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía.",
       "Un componente nuevo que haga falta en su lugar, como un enlace."
     ]
-  }
+  },
+  "guidelines": [],
+  "content": []
 }

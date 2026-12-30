@@ -135,8 +135,8 @@
           "description": "Estados que aparecen solos cuando alguien interactúa con el componente. Vacío si no es interactivo.",
           "items": {
             "type": "string",
-            "description": "hover: con el ratón encima. pressed: mientras se pulsa. focus: con el foco del teclado.",
-            "enum": ["hover", "pressed", "focus"]
+            "description": "hover: con el ratón encima. pressed: mientras se pulsa. focus: con el foco, venga del teclado o del ratón. focus-visible: con el foco a la vista, como al llegar con Tab. focus-within: con el foco en algo que lleva dentro.",
+            "enum": ["hover", "pressed", "focus", "focus-visible", "focus-within"]
           },
           "uniqueItems": true
         },
@@ -170,7 +170,7 @@
         "properties": {
           "part": {
             "type": "string",
-            "description": "Nombre de la parte, en inglés y en minúsculas. Por ejemplo, icon-box.",
+            "description": "Nombre de la parte, en inglés y en minúsculas. Si tiene tokens propios, se llama igual que en ellos: icon-box, por component.card.icon-box.",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
           },
@@ -332,25 +332,23 @@
     },
     "guidelines": {
       "type": "array",
-      "description": "Opcional. Cómo se usa bien el componente y cómo se combina con otros.",
+      "description": "Opcional. Cómo se usa bien el componente y cómo se combina con otros. Vacío si está pendiente de escribir.",
       "items": {
         "type": "string",
         "description": "Una recomendación, en una o dos frases.",
         "minLength": 1
       },
-      "uniqueItems": true,
-      "minItems": 1
+      "uniqueItems": true
     },
     "content": {
       "type": "array",
-      "description": "Opcional. Cómo se escribe el texto del componente.",
+      "description": "Opcional. Cómo se escribe el texto del componente. Vacío si está pendiente de escribir.",
       "items": {
         "type": "string",
         "description": "Una recomendación de texto. Por ejemplo, «Empieza con un verbo: Pedir cita».",
         "minLength": 1
       },
-      "uniqueItems": true,
-      "minItems": 1
+      "uniqueItems": true
     }
   },
   "additionalProperties": false
