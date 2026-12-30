@@ -1,6 +1,6 @@
 # Accesibilidad en Stead DS
 
-La accesibilidad engloba muchos criterios, que hacen que una interfaz se pueda usar sea cual sea la forma de acceder a ella. Stead DS cubre estos seis: **contraste**, **navegación por teclado**, **nombre accesible**, **lectura con lector de pantalla**, **zona táctil mínima** y **no depender solo del color**. Al final hay una [tabla con los que no cubre esta guía](#qué-no-se-cubre).
+La accesibilidad engloba muchos criterios, que hacen que una interfaz se pueda usar sea cual sea la forma de acceder a ella. Stead DS cubre estos cuatro: **contraste**, **navegación por teclado**, **nombre accesible** y **lectura con lector de pantalla**. Al final hay una [tabla con los que no cubre esta guía](#qué-no-se-cubre).
 
 Cada regla tiene un ejemplo correcto (✅), uno incorrecto (❌) y una lista para comprobarla en cada componente y en cada pantalla.
 
@@ -10,19 +10,31 @@ Cada regla tiene un ejemplo correcto (✅), uno incorrecto (❌) y una lista par
 
 El contraste mide cuánto se distingue un color del que tiene detrás. Va de 1:1 (son el mismo color) a 21:1 (negro sobre blanco). Si es bajo, quien ve poco o mira el móvil al sol no puede leer.
 
-| Qué | Contraste mínimo con su fondo |
+| Qué | Contraste mínimo |
 |---|---|
-| Texto | **4,5:1** |
-| Iconos, bordes de campos y anillo de foco | **3:1** |
+| Texto | **4,5:1** con su fondo |
+| Iconos con significado, bordes de los campos y anillo de foco | **3:1** con lo que tienen al lado |
 
-**✅ Correcto:** «Cada 8 horas», con el color de texto secundario (`semantic.color.text.neutral.subtle.default`) sobre blanco. Tiene 7,58:1.
+El texto grande (24 px, o unos 18,7 px en negrita) puede bajar a 3:1. Lo desactivado y lo puramente decorativo no tienen mínimo.
 
-**❌ Incorrecto:** el mismo texto en un gris más claro, puesto a mano. Tiene 2,63:1: parece más elegante, pero hay quien no podrá leer cada cuánto toma su medicación.
+**✅ Correcto:** «Cada 8 horas» usa el color de texto secundario (`color.text.neutral.subtle.default`) sobre blanco: **7,58:1**. El borde del campo usa `color.border.neutral.strong.default`: **4,76:1**.
+
+```tsx
+<p className="text-text-neutral-subtle">Cada 8 horas</p>
+<input className="border-width-default border-border-neutral-strong" />
+```
+
+**❌ Incorrecto:** «Cada 8 horas» en `slate.400` se queda en **2,63:1**: parece más elegante, pero hay quien no podrá leer cada cuánto toma su medicación. Un campo con el borde en `slate.200`, que es el borde decorativo de las tarjetas, se queda en **1,23:1** y casi no se ve dónde está.
+
+```tsx
+<p className="text-slate-400">Cada 8 horas</p>
+<input className="border border-slate-200" />
+```
 
 **Checklist**
 
-- [ ] Todo el texto llega a 4,5:1 con su fondo, también el texto de ejemplo de los campos y los mensajes de error.
-- [ ] Los iconos llegan a 3:1.
+- [ ] El texto llega a 4,5:1 con su fondo (3:1 si es grande), también el texto de ejemplo de los campos y los mensajes de error.
+- [ ] Los iconos con significado llegan a 3:1.
 - [ ] El borde de los campos llega a 3:1.
 - [ ] El anillo de foco llega a 3:1.
 - [ ] Se ha medido en todos los estados: normal, al pasar el ratón, al pulsar y con error.
@@ -96,40 +108,14 @@ Quien usa un lector de pantalla no ve los tamaños ni la composición. Se orient
 - [ ] Los iconos e imágenes decorativos están ocultos.
 - [ ] Se ha escuchado la pantalla con un lector (VoiceOver, en Mac) y se entiende sin mirarla.
 
-## 5. Zona táctil mínima
-
-Todo lo que se pulsa mide al menos **24 × 24 px**. Cuenta la zona que responde al toque, no solo el dibujo: un icono de 16 px vale si el botón que lo rodea llega a 24. Si es más pequeña, quien tiene poca precisión en las manos falla o pulsa lo de al lado.
-
-**✅ Correcto:** el botón pequeño de «Marcar toma». Mide 32 px de alto.
-
-**❌ Incorrecto:** una papelera de 16 px que solo responde si se acierta justo en el dibujo. Junto a «Marcar toma», es fácil borrar la receta sin querer.
-
-**Checklist**
-
-- [ ] Todo lo que se pulsa mide al menos 24 px de ancho y 24 px de alto.
-- [ ] En los botones que son solo un icono se ha medido el botón, no el icono.
-- [ ] Se ha comprobado también en el móvil.
-
-## 6. No depender solo del color
-
-El color nunca es la única pista. Un error, un aviso o un estado se indica también con un **texto** o un **icono**. Hay personas que no distinguen el rojo del verde, y un lector de pantalla no lee los colores.
-
-**✅ Correcto:** una etiqueta que dice «Olvidada», además de ser roja. En gris se entiende igual.
-
-**❌ Incorrecto:** un punto verde si la toma está hecha y uno rojo si se ha olvidado. Quien no distingue esos colores ve dos puntos iguales.
-
-**Checklist**
-
-- [ ] Cada estado se entiende por su texto o su icono.
-- [ ] Un campo con error tiene un mensaje, no solo el borde rojo.
-- [ ] La pantalla se entiende en blanco y negro.
-
 ## Qué no se cubre
 
-Estos criterios también son accesibilidad, pero no están entre las seis reglas de esta guía. Eso no quita lo que pide el [ADR-001](adr/001-alcance.md): todo cumple WCAG 2.2 AA.
+Estos criterios también son accesibilidad, pero no están entre las cuatro reglas de esta guía. Eso no quita lo que pide el [ADR-001](adr/001-alcance.md): todo cumple WCAG 2.2 AA, y la zona táctil mínima y no depender solo del color se siguen comprobando en cada PR.
 
 | Criterio | Qué es |
 |---|---|
+| **Zona táctil mínima** | Lo que se pulsa mide al menos 24 × 24 px, para acertar con el dedo |
+| **No depender solo del color** | Un error o un estado se indica también con un texto o un icono |
 | **Texto ampliable al 200 %** | Nada se corta ni se tapa al ampliar el texto al doble |
 | **Pantallas estrechas sin scroll horizontal** | En el móvil se lee todo sin mover la pantalla hacia los lados |
 | **Movimiento reducido** | Las animaciones se paran si la persona lo ha pedido en su dispositivo |
