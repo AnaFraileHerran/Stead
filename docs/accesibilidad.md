@@ -13,9 +13,9 @@ El contraste mide cuánto se distingue un color del que tiene detrás. Va de 1:1
 | Texto | **4,5:1** |
 | Iconos, bordes de campos y anillo de foco | **3:1** |
 
-**✅ Correcto:** «Cada 8 horas», en gris `slate.600` sobre blanco. Tiene 7,58:1.
+**✅ Correcto:** «Cada 8 horas», con el color de texto secundario (`semantic.color.text.neutral.subtle.default`) sobre blanco. Tiene 7,58:1.
 
-**❌ Incorrecto:** el mismo texto en `slate.400`. Tiene 2,63:1: parece más elegante, pero hay quien no podrá leer cada cuánto toma su medicación.
+**❌ Incorrecto:** el mismo texto en un gris más claro, puesto a mano. Tiene 2,63:1: parece más elegante, pero hay quien no podrá leer cada cuánto toma su medicación.
 
 **Checklist**
 
