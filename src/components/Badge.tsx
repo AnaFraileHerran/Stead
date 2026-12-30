@@ -10,7 +10,7 @@ const variants = {
     'border-badge-border-success-subtle bg-badge-background-success-subtle text-badge-text-success',
   warning:
     'border-badge-border-warning-subtle bg-badge-background-warning-subtle text-badge-text-warning',
-  danger:
+  error:
     'border-badge-border-error-subtle bg-badge-background-error-subtle text-badge-text-error',
 }
 
@@ -19,7 +19,7 @@ const iconColors = {
   info: 'text-badge-icon-info',
   success: 'text-badge-icon-success',
   warning: 'text-badge-icon-warning',
-  danger: 'text-badge-icon-error',
+  error: 'text-badge-icon-error',
 }
 
 const sizes = {
@@ -32,17 +32,17 @@ const iconSizes = { sm: 'size-badge-icon-size-sm', md: 'size-badge-icon-size-md'
 export type BadgeProps = ComponentProps<'span'> & {
   /** Texto de la etiqueta. Es obligatorio: el icono solo no lo lee el lector de pantalla. */
   children: ReactNode
-  /** Variante según lo que comunica: información, éxito, aviso o peligro. */
+  /** Variante según lo que comunica: información, éxito, aviso o error. */
   variant?: keyof typeof variants
   size?: keyof typeof sizes
   /** Icono de Tabler antes del texto. Es decorativo: el texto ya dice lo que significa. */
-  icon?: Icon
+  iconStart?: Icon
 }
 
 export function Badge({
   variant = 'neutral',
   size = 'sm',
-  icon: BadgeIcon,
+  iconStart: BadgeIcon,
   className = '',
   children,
   ...props

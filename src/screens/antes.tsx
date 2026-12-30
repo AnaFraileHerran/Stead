@@ -113,7 +113,7 @@ export default function Antes() {
           <Button
             variant="ghost"
             size="sm"
-            iconLeft={IconPlus}
+            iconStart={IconPlus}
             onClick={startOver}
           >
             Nueva conversación
@@ -131,8 +131,8 @@ export default function Antes() {
           <div className="flex min-h-full items-center justify-center">
             <Card
               variant="subtle"
-              padding="md"
-              icon={IconMessageChatbot}
+              size="md"
+              iconStart={IconMessageChatbot}
               title="Todavía no hay mensajes"
               description="Puedes contarme cómo te encuentras, preguntarme por tu medicación o por tus próximas citas."
               className="max-w-md"
@@ -143,7 +143,7 @@ export default function Antes() {
                   <Button
                     key={suggestion}
                     variant="secondary"
-                    iconLeft={icon}
+                    iconStart={icon}
                     onClick={() => send(suggestion, reply)}
                   >
                     {suggestion}
@@ -161,7 +161,7 @@ export default function Antes() {
               >
                 <Card
                   variant={from === 'user' ? 'subtle' : 'outlined'}
-                  padding="sm"
+                  size="sm"
                 >
                   <p className="wrap-anywhere">
                     <span className="sr-only">
@@ -173,8 +173,8 @@ export default function Antes() {
                 {card && (
                   <Card
                     variant="elevated"
-                    padding="sm"
-                    icon={card.icon}
+                    size="sm"
+                    iconStart={card.icon}
                     title={card.title}
                     description={card.description}
                   />
@@ -200,7 +200,7 @@ export default function Antes() {
           value={text}
           onChange={(event) => setText(event.target.value)}
         />
-        <Button type="submit" size="lg" iconLeft={IconSend} disabled={!text.trim()}>
+        <Button type="submit" size="lg" iconStart={IconSend} disabled={!text.trim()}>
           Enviar
         </Button>
       </form>

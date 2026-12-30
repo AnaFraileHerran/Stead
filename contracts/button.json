@@ -7,7 +7,7 @@
   "neverUseFor": [
     "Ir a otra pantalla o a otra web: eso es un enlace, y Stead DS aún no tiene ese componente. Hay que proponerlo.",
     "Mostrar un estado que no se puede pulsar: para eso está Badge.",
-    "La variante danger, en acciones que no borran ni anulan nada: se usa primary o secondary."
+    "La variante error, en acciones que no borran ni anulan nada: se usa primary o secondary."
   ],
   "props": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "name": "variant",
-      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "type": "'primary' | 'secondary' | 'ghost' | 'error'",
       "default": "primary",
       "required": false,
       "description": "Importancia de la acción.",
@@ -43,7 +43,7 @@
       "inherited": false
     },
     {
-      "name": "iconLeft",
+      "name": "iconStart",
       "type": "Icon",
       "default": null,
       "required": false,
@@ -51,7 +51,7 @@
       "inherited": false
     },
     {
-      "name": "iconRight",
+      "name": "iconEnd",
       "type": "Icon",
       "default": null,
       "required": false,
@@ -59,7 +59,7 @@
       "inherited": false
     },
     {
-      "name": "loading",
+      "name": "isLoading",
       "type": "boolean",
       "default": false,
       "required": false,
@@ -126,10 +126,10 @@
       "description": "La píldora que se pulsa. Lleva el fondo, el borde y el anillo de foco."
     },
     {
-      "part": "icon-left",
+      "part": "icon-start",
       "element": "svg",
       "optional": true,
-      "description": "Icono antes del texto, con iconLeft. Mientras carga es el indicador de carga, aunque no haya iconLeft."
+      "description": "Icono antes del texto, con iconStart. Mientras carga es el indicador de carga, aunque no haya iconStart."
     },
     {
       "part": "text",
@@ -138,10 +138,10 @@
       "description": "Lo que dice el botón. Solo falta si es un botón de solo icono."
     },
     {
-      "part": "icon-right",
+      "part": "icon-end",
       "element": "svg",
       "optional": true,
-      "description": "Icono después del texto, con iconRight."
+      "description": "Icono después del texto, con iconEnd."
     }
   ],
   "tokens": [

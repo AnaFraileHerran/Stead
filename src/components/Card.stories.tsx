@@ -14,9 +14,9 @@ const meta = {
   // Orden de las opciones en el panel de controles.
   argTypes: {
     variant: { options: ['outlined', 'elevated', 'subtle'] },
-    padding: { options: ['sm', 'md', 'lg'] },
+    size: { options: ['sm', 'md', 'lg'] },
     headingLevel: { control: 'select', options: [2, 3, 4, 5, 6] },
-    icon: { control: false },
+    iconStart: { control: false },
     aside: { control: false },
     footer: { control: false },
   },
@@ -37,12 +37,12 @@ export const Variantes: Story = {
   ),
 }
 
-export const Padding: Story = {
+export const Tamaños: Story = {
   render: (args) => (
     <div className="grid items-start gap-5 sm:grid-cols-3">
-      <Card {...args} padding="sm" title="Pequeño" />
-      <Card {...args} padding="md" title="Mediano" />
-      <Card {...args} padding="lg" title="Grande" />
+      <Card {...args} size="sm" title="Pequeño" />
+      <Card {...args} size="md" title="Mediano" />
+      <Card {...args} size="lg" title="Grande" />
     </div>
   ),
 }
@@ -59,7 +59,7 @@ export const NivelDelTitulo: Story = {
 
 export const ConIcono: Story = {
   name: 'Con icono',
-  args: { icon: IconPill, className: 'max-w-sm' },
+  args: { iconStart: IconPill, className: 'max-w-sm' },
 }
 
 export const ConPie: Story = {
@@ -81,7 +81,7 @@ export const SinCabecera: Story = {
 
 export const Completa: Story = {
   args: {
-    icon: IconPill,
+    iconStart: IconPill,
     aside: <Badge variant="success">Al día</Badge>,
     footer: <Button size="sm">Marcar toma</Button>,
     className: 'max-w-sm',
@@ -91,7 +91,7 @@ export const Completa: Story = {
 export const Estrecha: Story = {
   args: {
     title: 'Paracetamol',
-    icon: IconPill,
+    iconStart: IconPill,
     aside: <Badge variant="warning">Caduca pronto</Badge>,
     className: 'max-w-60',
   },
@@ -106,7 +106,7 @@ export const Estrecha: Story = {
  */
 export const Teclado: Story = {
   args: {
-    icon: IconPill,
+    iconStart: IconPill,
     aside: <Badge variant="success">Al día</Badge>,
     footer: (
       <>

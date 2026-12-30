@@ -13,21 +13,24 @@ type SinOtroNombre = { 'aria-label'?: never; 'aria-labelledby'?: never }
 export type InputProps = Omit<ComponentProps<'input'>, 'size' | 'aria-label' | 'aria-labelledby'> & SinOtroNombre & {
   /** Nombre del campo. Siempre visible, y es el que lee el lector de pantalla. */
   label: string
-  /** Ayuda debajo del campo. Se oculta si hay error. */
+  /** Ayuda debajo del campo. Se oculta si hay mensaje de error. */
   hint?: string
-  /** Mensaje de error. Si existe, el campo se marca en rojo. */
-  error?: string
+  /** Marca el campo como no válido, con el borde rojo. Si hay `errorMessage`, no hace falta. */
+  invalid?: boolean
+  /** Texto que explica el error y cómo arreglarlo. Si existe, el campo se marca como no válido. */
+  errorMessage?: string
   size?: keyof typeof sizes
   /** Icono de Tabler dentro del campo, a la izquierda. */
-  icon?: Icon
+  iconStart?: Icon
 }
 
 export function Input({
   label,
   hint,
-  error,
+  invalid = false,
+  errorMessage,
   size = 'md',
-  icon: LeadingIcon,
+  iconStart: LeadingIcon,
   id,
   required,
   className = '',
@@ -36,7 +39,8 @@ export function Input({
   const generatedId = useId()
   const inputId = id ?? generatedId
   const messageId = `${inputId}-message`
-  const message = error || hint
+  const isInvalid = invalid || Boolean(errorMessage)
+  const message = errorMessage || hint
 
   return (
     <div className={`flex flex-col gap-input-gap font-input-font-family ${className}`}>
@@ -54,7 +58,7 @@ export function Input({
       </label>
 
       <div
-        className={`flex items-center rounded-input-field-radius border-input-field-border-width-default bg-input-field-background-neutral has-focus-visible:outline-input-field-border-width-focus has-focus-visible:outline-offset-input-field-focus-offset has-focus-visible:outline-input-field-border-focus has-focus-visible:shadow-input-field-elevation-focus has-disabled:bg-input-field-background-neutral-disabled ${sizes[size]} ${error ? 'border-input-field-border-error' : 'border-input-field-border-neutral-strong'}`}
+        className={`flex items-center rounded-input-field-radius border-input-field-border-width-default bg-input-field-background-neutral has-focus-visible:outline-input-field-border-width-focus has-focus-visible:outline-offset-input-field-focus-offset has-focus-visible:outline-input-field-border-focus has-focus-visible:shadow-input-field-elevation-focus has-disabled:bg-input-field-background-neutral-disabled ${sizes[size]} ${isInvalid ? 'border-input-field-border-error' : 'border-input-field-border-neutral-strong'}`}
       >
         {LeadingIcon && (
           // Es un adorno: el nombre del campo es solo su label. Al pulsarlo se activa el campo.
@@ -69,7 +73,7 @@ export function Input({
         <input
           id={inputId}
           required={required}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={isInvalid || undefined}
           aria-describedby={message ? messageId : undefined}
           className={`h-full w-full min-w-0 rounded-input-field-radius bg-transparent pr-input-field-padding-x font-input-field-font-weight text-input-field-text-neutral outline-none placeholder:text-input-field-text-neutral-subtle disabled:cursor-not-allowed disabled:text-input-field-text-neutral-disabled ${LeadingIcon ? '' : 'pl-input-field-padding-x'}`}
           {...props}
@@ -79,9 +83,9 @@ export function Input({
       {message && (
         <p
           id={messageId}
-          className={`flex items-start gap-input-message-gap text-input-message-font-size leading-input-message-line-height font-input-message-font-weight ${error ? 'text-input-message-text-error' : 'text-input-message-text-neutral-subtle'}`}
+          className={`flex items-start gap-input-message-gap text-input-message-font-size leading-input-message-line-height font-input-message-font-weight ${errorMessage ? 'text-input-message-text-error' : 'text-input-message-text-neutral-subtle'}`}
         >
-          {error && (
+          {errorMessage && (
             // h-lh mide una línea de texto: así el icono queda centrado con la primera.
             <span className="flex h-lh shrink-0 items-center text-input-message-icon-error">
               <IconAlertCircle aria-hidden="true" className="size-input-message-icon-size" />

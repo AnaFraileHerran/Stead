@@ -12,7 +12,7 @@ Se usa siempre el nombre de la columna «Correcto». Los de «Prohibido» signif
 | `size` | `padding`, `scale`, `dimension` | La talla: `sm`, `md` o `lg`. |
 | `isLoading` | `loading`, `busy`, `pending` | `true` mientras se espera una respuesta. |
 | `disabled` | `isDisabled`, `inactive` | Se llama como en HTML, sin `is`. |
-| `invalid` | `isInvalid`, `hasError`, `error` | `true` si el dato no es válido. Solo marca el campo: el texto va en `errorMessage`. |
+| `invalid` | `isInvalid`, `hasError`, `error` | `true` si el dato no es válido. Solo marca el campo: el texto va en `errorMessage`, que ya lo marca por sí solo. |
 | `errorMessage` | `error`, `errorText`, `helperText` | El texto que explica el error y cómo arreglarlo. |
 | `onClick` | `onPress`, `onTap`, `handleClick` | Lo que pasa al pulsar. |
 | `onSubmit` | `onSend`, `onSave`, `handleSubmit` | Lo que pasa al enviar un formulario. |
@@ -21,6 +21,12 @@ Se usa siempre el nombre de la columna «Correcto». Los de «Prohibido» signif
 | `children` | `text`, `content`, `buttonText` | Lo que va dentro del componente, como el texto de un botón. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `icon` | El icono delante del texto. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight` | El icono detrás del texto. |
+| `fullWidth` | `isFullWidth`, `block` | `true` para ocupar todo el ancho disponible. |
+| `hint` | `helpText`, `helperText` | La ayuda debajo de un campo. |
+| `description` | `subtitle`, `subheading` | El texto corto debajo de un título. |
+| `headingLevel` | `level`, `titleLevel` | El nivel de encabezado de un título: de 2 a 6. |
+| `aside` | `trailing`, `extra` | Un hueco al lado del título, para una pieza pequeña como un Badge. |
+| `footer` | `actions`, `bottom` | Un hueco al final, para las acciones. |
 
 ## 2. Valores de variant
 

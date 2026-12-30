@@ -13,9 +13,9 @@ const meta = {
   args: { children: 'Pendiente' },
   // Orden de las opciones en el panel de controles.
   argTypes: {
-    variant: { options: ['neutral', 'info', 'success', 'warning', 'danger'] },
+    variant: { options: ['neutral', 'info', 'success', 'warning', 'error'] },
     size: { options: ['sm', 'md'] },
-    icon: { control: false },
+    iconStart: { control: false },
   },
 } satisfies Meta<typeof Badge>
 
@@ -31,7 +31,7 @@ export const Variantes: Story = {
       <Badge variant="info">Nuevo</Badge>
       <Badge variant="success">Tomada</Badge>
       <Badge variant="warning">Caduca pronto</Badge>
-      <Badge variant="danger">Olvidada</Badge>
+      <Badge variant="error">Olvidada</Badge>
     </div>
   ),
 }
@@ -49,13 +49,13 @@ export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge variant="info" icon={IconInfoCircle}>
+      <Badge variant="info" iconStart={IconInfoCircle}>
         Nuevo
       </Badge>
-      <Badge variant="success" icon={IconCheck}>
+      <Badge variant="success" iconStart={IconCheck}>
         Tomada
       </Badge>
-      <Badge variant="warning" icon={IconAlertTriangle}>
+      <Badge variant="warning" iconStart={IconAlertTriangle}>
         Caduca pronto
       </Badge>
     </div>
@@ -68,7 +68,7 @@ export const ConIcono: Story = {
  * El resultado está en la pestaña «Interactions».
  */
 export const Teclado: Story = {
-  args: { variant: 'success', icon: IconCheck, children: 'Tomada' },
+  args: { variant: 'success', iconStart: IconCheck, children: 'Tomada' },
   play: async ({ canvasElement, step }) => {
     await step('No es interactivo: Tab no para en él', () => recorrerConTab(canvasElement, []))
   },
