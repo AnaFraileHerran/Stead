@@ -10,19 +10,31 @@ Cada regla tiene un ejemplo correcto (✅), uno incorrecto (❌) y una lista par
 
 El contraste mide cuánto se distingue un color del que tiene detrás. Va de 1:1 (son el mismo color) a 21:1 (negro sobre blanco). Si es bajo, quien ve poco o mira el móvil al sol no puede leer.
 
-| Qué | Contraste mínimo con su fondo |
+| Qué | Contraste mínimo |
 |---|---|
-| Texto | **4,5:1** |
-| Iconos, bordes de campos y anillo de foco | **3:1** |
+| Texto | **4,5:1** con su fondo |
+| Iconos con significado, bordes de los campos y anillo de foco | **3:1** con lo que tienen al lado |
 
-**✅ Correcto:** «Cada 8 horas», con el color de texto secundario (`semantic.color.text.neutral.subtle.default`) sobre blanco. Tiene 7,58:1.
+El texto grande (24 px, o unos 18,7 px en negrita) puede bajar a 3:1. Lo desactivado y lo puramente decorativo no tienen mínimo.
 
-**❌ Incorrecto:** el mismo texto en un gris más claro, puesto a mano. Tiene 2,63:1: parece más elegante, pero hay quien no podrá leer cada cuánto toma su medicación.
+**✅ Correcto:** «Cada 8 horas» usa el color de texto secundario (`color.text.neutral.subtle.default`) sobre blanco: **7,58:1**. El borde del campo usa `color.border.neutral.strong.default`: **4,76:1**.
+
+```tsx
+<p className="text-text-neutral-subtle">Cada 8 horas</p>
+<input className="border-width-default border-border-neutral-strong" />
+```
+
+**❌ Incorrecto:** «Cada 8 horas» en `slate.400` se queda en **2,63:1**: parece más elegante, pero hay quien no podrá leer cada cuánto toma su medicación. Un campo con el borde en `slate.200`, que es el borde decorativo de las tarjetas, se queda en **1,23:1** y casi no se ve dónde está.
+
+```tsx
+<p className="text-slate-400">Cada 8 horas</p>
+<input className="border border-slate-200" />
+```
 
 **Checklist**
 
-- [ ] Todo el texto llega a 4,5:1 con su fondo, también el texto de ejemplo de los campos y los mensajes de error.
-- [ ] Los iconos llegan a 3:1.
+- [ ] El texto llega a 4,5:1 con su fondo (3:1 si es grande), también el texto de ejemplo de los campos y los mensajes de error.
+- [ ] Los iconos con significado llegan a 3:1.
 - [ ] El borde de los campos llega a 3:1.
 - [ ] El anillo de foco llega a 3:1.
 - [ ] Se ha medido en todos los estados: normal, al pasar el ratón, al pulsar y con error.
