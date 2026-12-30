@@ -1,0 +1,73 @@
+{
+  "description": "Reglas de contraste por grupos. npm run contrast genera todas las parejas, las mide y guarda el resultado en docs/contraste.md. Un * vale por una sola pieza del nombre: color.background.brand.default.* son ese fondo y todos sus estados.",
+  "groups": {
+    "claros": {
+      "description": "Fondos que llevan encima texto normal.",
+      "backgrounds": [
+        "color.background.neutral.default.*",
+        "color.background.neutral.subtle.*",
+        "color.background.neutral.strong.*",
+        "color.background.neutral.raised.*",
+        "color.background.brand.subtle.*",
+        "color.background.info.subtle.*",
+        "color.background.success.subtle.*",
+        "color.background.warning.subtle.*",
+        "color.background.error.subtle.*"
+      ]
+    },
+    "fuertes": {
+      "description": "Fondos que llevan encima texto inverted.",
+      "backgrounds": [
+        "color.background.neutral.inverted.*",
+        "color.background.brand.default.*",
+        "color.background.info.default.*",
+        "color.background.success.default.*",
+        "color.background.warning.default.*",
+        "color.background.error.default.*"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "name": "Texto normal sobre fondos claros",
+      "kind": "text",
+      "minimum": 4.5,
+      "foreground": "color.text.*.*.*",
+      "except": ["color.text.*.inverted.*"],
+      "on": "claros"
+    },
+    {
+      "name": "Texto inverted sobre fondos fuertes",
+      "kind": "text",
+      "minimum": 4.5,
+      "foreground": "color.text.*.inverted.*",
+      "except": [],
+      "on": "fuertes"
+    },
+    {
+      "name": "Bordes sobre fondos claros",
+      "kind": "ui",
+      "minimum": 3,
+      "foreground": "color.border.*.*.*",
+      "except": ["color.border.neutral.default.*", "color.border.*.subtle.*"],
+      "exceptReason": "Son decorativos: separan o acompañan, pero no señalan un control.",
+      "on": "claros"
+    },
+    {
+      "name": "Iconos normales sobre fondos claros",
+      "kind": "ui",
+      "minimum": 3,
+      "foreground": "color.icon.*.*.*",
+      "except": ["color.icon.*.inverted.*"],
+      "on": "claros"
+    },
+    {
+      "name": "Iconos inverted sobre fondos fuertes",
+      "kind": "ui",
+      "minimum": 3,
+      "foreground": "color.icon.*.inverted.*",
+      "except": [],
+      "on": "fuertes"
+    }
+  ]
+}

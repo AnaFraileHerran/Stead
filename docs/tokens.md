@@ -37,7 +37,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `semantic.color.background.error.default.pressed` | `bg-background-error-pressed` | `primitive.color.red.900` |
 | `semantic.color.background.error.subtle.default` | `bg-background-error-subtle` | `primitive.color.red.50` |
 | `semantic.color.text.neutral.default.default` | `text-text-neutral` | `primitive.color.slate.900` |
-| `semantic.color.text.neutral.default.disabled` | `text-text-neutral-disabled` | `primitive.color.slate.500` |
+| `semantic.color.text.neutral.default.disabled` | `text-text-neutral-disabled` | `primitive.color.slate.600` |
 | `semantic.color.text.neutral.subtle.default` | `text-text-neutral-subtle` | `primitive.color.slate.600` |
 | `semantic.color.text.neutral.inverted.default` | `text-text-neutral-inverted` | `primitive.color.slate.50` |
 | `semantic.color.text.brand.default.default` | `text-text-brand` | `primitive.color.brand.800` |

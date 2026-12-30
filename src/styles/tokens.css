@@ -165,7 +165,7 @@
   --semantic-color-background-error-default-pressed: var(--primitive-color-red-900);
   --semantic-color-background-error-subtle-default: var(--primitive-color-red-50);
   --semantic-color-text-neutral-default-default: var(--primitive-color-slate-900);
-  --semantic-color-text-neutral-default-disabled: var(--primitive-color-slate-500);
+  --semantic-color-text-neutral-default-disabled: var(--primitive-color-slate-600);
   --semantic-color-text-neutral-subtle-default: var(--primitive-color-slate-600);
   --semantic-color-text-neutral-inverted-default: var(--primitive-color-slate-50);
   --semantic-color-text-brand-default-default: var(--primitive-color-brand-800);
