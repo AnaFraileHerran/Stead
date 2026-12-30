@@ -32,3 +32,4 @@ Las decisiones del design system se guardan en `docs/adr/`, cada una en un ADR (
 | ADR | Qué decide | Estado |
 |---|---|---|
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en Stead DS (web en React, una sola marca, WCAG 2.2 AA) y los cinco principios que se comprueban en cada PR. | Aceptado |
+| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Los nombres salen de `docs/prop-map.md`, se elige el que un agente usaría por defecto, los atributos de HTML no se renombran y los nombres nuevos los decide Ana. | Aceptado |
