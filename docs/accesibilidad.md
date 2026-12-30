@@ -1,6 +1,6 @@
 # Accesibilidad en Stead DS
 
-La accesibilidad engloba muchos criterios, que hacen que una interfaz se pueda usar sea cual sea la forma de acceder a ella. Stead DS cubre estos seis: **contraste**, **navegación por teclado**, **nombre accesible**, **lectura con lector de pantalla**, **zona táctil mínima** y **no depender solo del color**. Al final hay una [tabla con los que no cubre esta guía](#qué-no-se-cubre).
+La accesibilidad engloba muchos criterios, que hacen que una interfaz se pueda usar sea cual sea la forma de acceder a ella. Stead DS cubre estos cinco: **contraste**, **navegación por teclado**, **nombre accesible**, **lectura con lector de pantalla** y **no depender solo del color**. Al final hay una [tabla con los que no cubre esta guía](#qué-no-se-cubre).
 
 Cada regla tiene un ejemplo correcto (✅), uno incorrecto (❌) y una lista para comprobarla en cada componente y en cada pantalla.
 
@@ -96,21 +96,7 @@ Quien usa un lector de pantalla no ve los tamaños ni la composición. Se orient
 - [ ] Los iconos e imágenes decorativos están ocultos.
 - [ ] Se ha escuchado la pantalla con un lector (VoiceOver, en Mac) y se entiende sin mirarla.
 
-## 5. Zona táctil mínima
-
-Todo lo que se pulsa mide al menos **24 × 24 px**. Cuenta la zona que responde al toque, no solo el dibujo: un icono de 16 px vale si el botón que lo rodea llega a 24. Si es más pequeña, quien tiene poca precisión en las manos falla o pulsa lo de al lado.
-
-**✅ Correcto:** el botón pequeño de «Marcar toma». Mide 32 px de alto.
-
-**❌ Incorrecto:** una papelera de 16 px que solo responde si se acierta justo en el dibujo. Junto a «Marcar toma», es fácil borrar la receta sin querer.
-
-**Checklist**
-
-- [ ] Todo lo que se pulsa mide al menos 24 px de ancho y 24 px de alto.
-- [ ] En los botones que son solo un icono se ha medido el botón, no el icono.
-- [ ] Se ha comprobado también en el móvil.
-
-## 6. No depender solo del color
+## 5. No depender solo del color
 
 El color nunca es la única pista. Un error, un aviso o un estado se indica también con un **texto** o un **icono**. Hay personas que no distinguen el rojo del verde, y un lector de pantalla no lee los colores.
 
@@ -126,10 +112,11 @@ El color nunca es la única pista. Un error, un aviso o un estado se indica tamb
 
 ## Qué no se cubre
 
-Estos criterios también son accesibilidad, pero no están entre las seis reglas de esta guía. Eso no quita lo que pide el [ADR-001](adr/001-alcance.md): todo cumple WCAG 2.2 AA.
+Estos criterios también son accesibilidad, pero no están entre las cinco reglas de esta guía. Eso no quita lo que pide el [ADR-001](adr/001-alcance.md): todo cumple WCAG 2.2 AA, y la zona táctil mínima se sigue comprobando en cada PR.
 
 | Criterio | Qué es |
 |---|---|
+| **Zona táctil mínima** | Lo que se pulsa mide al menos 24 × 24 px, para acertar con el dedo |
 | **Texto ampliable al 200 %** | Nada se corta ni se tapa al ampliar el texto al doble |
 | **Pantallas estrechas sin scroll horizontal** | En el móvil se lee todo sin mover la pantalla hacia los lados |
 | **Movimiento reducido** | Las animaciones se paran si la persona lo ha pedido en su dispositivo |
