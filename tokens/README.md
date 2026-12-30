@@ -91,7 +91,7 @@ Qué significa cada valor:
   - `warning`: avisos que piden atención. Apunta a `orange`.
   - `success`: algo ha ido bien o está al día. Apunta a `green`.
   - `info`: información útil que no pide hacer nada, como una cita confirmada. Apunta a `blue`.
-  - `focus`: el indicador de foco, el borde que señala dónde está el teclado. Solo existe en `border`. Apunta a `brand`.
+  - `focus`: el anillo de color del indicador de foco, que señala dónde está el teclado. El anillo blanco de fuera es `elevation.focus`. Solo existe en `border`. Apunta a `brand`.
 - **modifier**
   - `default`: el uso normal.
   - `subtle`: más suave (por ejemplo, un fondo claro detrás de un aviso, el borde que lo acompaña o un texto secundario).
@@ -157,7 +157,7 @@ Por ejemplo: `component.button.padding-x.md` = `{semantic.space.lg}` y `componen
 | Tamaño | `size.[uso].[talla]` | Uso: `control` (solo la altura), `icon`, `icon-box`. Talla: `sm`, `md`, `lg` |
 | Radio | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
 | Grosor de borde | `border-width.[uso]` | `default`, `strong`, `focus` |
-| Sombra | `elevation.[talla]` | `sm`, `md`, `lg` |
+| Sombra | `elevation.[talla]` | `sm`, `md`, `lg` y `focus`, el anillo blanco exterior del foco |
 
 - **`line-height` siempre es un alias a la escala `line-height`,** nunca una proporción como 1,5.
 - **Cada sombra se monta con piezas:** su `$value` reúne un alias por cada parte (`offsetX`, `offsetY`, `blur`, `spread` y `color`). El formato obliga a poner las cinco.

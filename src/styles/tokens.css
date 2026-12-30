@@ -125,6 +125,7 @@
   --primitive-shadow-offset-100: 1px;
   --primitive-shadow-offset-200: 2px;
   --primitive-shadow-offset-400: 4px;
+  --primitive-shadow-offset-600: 6px;
   --primitive-shadow-offset-800: 8px;
   --primitive-shadow-blur-100: 1px;
   --primitive-shadow-blur-200: 2px;
@@ -202,7 +203,7 @@
   --semantic-color-border-warning-subtle-default: var(--primitive-color-orange-200);
   --semantic-color-border-error-default-default: var(--primitive-color-red-700);
   --semantic-color-border-error-subtle-default: var(--primitive-color-red-200);
-  --semantic-color-border-focus-default-default: var(--primitive-color-brand-800);
+  --semantic-color-border-focus-default-default: var(--primitive-color-brand-900);
   --semantic-typography-display-font-size: var(--primitive-font-size-4xl);
   --semantic-typography-display-line-height: var(--primitive-line-height-1000);
   --semantic-typography-display-font-weight: var(--primitive-font-weight-500);
@@ -251,6 +252,7 @@
   --semantic-elevation-sm: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-100) var(--primitive-shadow-blur-200) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-5);
   --semantic-elevation-md: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-400) var(--primitive-shadow-blur-800) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
   --semantic-elevation-lg: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-800) var(--primitive-shadow-blur-1600) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
+  --semantic-elevation-focus: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-600) var(--primitive-color-white);
 
   /* De componente */
   --component-button-background-brand-default-default: var(--semantic-color-background-brand-default-default);
@@ -279,6 +281,7 @@
   --component-button-border-width-default: var(--semantic-border-width-default);
   --component-button-border-width-focus: var(--semantic-border-width-focus);
   --component-button-focus-offset: var(--semantic-space-2xs);
+  --component-button-elevation-focus: var(--semantic-elevation-focus);
   --component-button-radius: var(--semantic-radius-full);
   --component-button-padding-x-sm: var(--semantic-space-md);
   --component-button-padding-x-md: var(--semantic-space-lg);
@@ -317,6 +320,7 @@
   --component-input-field-border-width-default: var(--semantic-border-width-default);
   --component-input-field-border-width-focus: var(--semantic-border-width-focus);
   --component-input-field-focus-offset: var(--semantic-space-2xs);
+  --component-input-field-elevation-focus: var(--semantic-elevation-focus);
   --component-input-field-radius: var(--semantic-radius-md);
   --component-input-field-padding-x: var(--semantic-space-md);
   --component-input-field-height-sm: var(--semantic-size-control-sm);
