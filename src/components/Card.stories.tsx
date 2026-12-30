@@ -15,6 +15,7 @@ const meta = {
   argTypes: {
     variant: { options: ['outlined', 'elevated', 'subtle'] },
     padding: { options: ['sm', 'md', 'lg'] },
+    headingLevel: { control: 'select', options: [2, 3, 4, 5, 6] },
     icon: { control: false },
     aside: { control: false },
     footer: { control: false },
@@ -44,6 +45,16 @@ export const Padding: Story = {
       <Card {...args} padding="lg" title="Grande" />
     </div>
   ),
+}
+
+/**
+ * El título es un h3 si no se dice otra cosa. Si la tarjeta va justo debajo del título de la pantalla (h1),
+ * lleva `headingLevel={2}` para no saltarse un nivel. Se ve igual: solo cambia lo que oye quien usa un
+ * lector de pantalla.
+ */
+export const NivelDelTitulo: Story = {
+  name: 'Nivel del título',
+  args: { headingLevel: 2, className: 'max-w-sm' },
 }
 
 export const ConIcono: Story = {

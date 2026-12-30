@@ -18,8 +18,13 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
   /** Espacio interior. */
   padding?: keyof typeof paddings
   title?: string
+  /**
+   * Nivel de encabezado del título (2 es h2). Se elige por el orden de la pantalla: uno más que el
+   * encabezado que tiene encima. El tamaño de la letra no cambia.
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6
   description?: string
-  /** Icono de Tabler junto al título. */
+  /** Icono de Tabler junto al título. Es decorativo: lo que signifique tiene que estar también en el texto. */
   icon?: Icon
   /** Elemento arriba a la derecha, por ejemplo un Badge. */
   aside?: ReactNode
@@ -31,6 +36,7 @@ export function Card({
   variant = 'outlined',
   padding = 'md',
   title,
+  headingLevel = 3,
   description,
   icon: TitleIcon,
   aside,
@@ -39,6 +45,8 @@ export function Card({
   children,
   ...props
 }: CardProps) {
+  const Title = `h${headingLevel}` as const
+
   return (
     <div
       className={`flex flex-col gap-card-gap rounded-card-radius font-card-font-family text-card-font-size leading-card-line-height font-card-font-weight text-card-text-neutral ${variants[variant]} ${paddings[padding]} ${className}`}
@@ -55,9 +63,9 @@ export function Card({
           <div className="flex min-w-0 flex-1 flex-wrap items-start gap-card-header-gap">
             <div className="max-w-full flex-1 wrap-break-word">
               {title && (
-                <h3 className="text-card-title-font-size leading-card-title-line-height font-card-title-font-weight text-card-title-text-neutral">
+                <Title className="text-card-title-font-size leading-card-title-line-height font-card-title-font-weight text-card-title-text-neutral">
                   {title}
-                </h3>
+                </Title>
               )}
               {description && (
                 <p className="text-card-description-font-size leading-card-description-line-height font-card-description-font-weight text-card-description-text-neutral-subtle">
