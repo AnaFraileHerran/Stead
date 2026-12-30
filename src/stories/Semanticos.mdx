@@ -34,6 +34,8 @@ El nombre lleva siempre cinco piezas:
 
 Si no hay una intensidad o un estado especial, se pone `default`.
 
+Cada color enseña su **contraste**, calculado a partir de los tokens: el texto debe llegar a 4,5:1 con su fondo, y los iconos y los bordes que hacen falta para usar algo, a 3:1. Lo desactivado y lo decorativo no tienen mínimo. La cifra vale solo para la pareja de colores de la muestra.
+
 ### Fondo
 
 Cada fondo lleva encima el texto que le corresponde.
@@ -57,6 +59,8 @@ Los `inverted` son para escribir encima del fondo intenso de su mismo color.
 </Unstyled>
 
 ### Borde
+
+El contraste se mide con `background.neutral.default.default`, el fondo de la muestra. Los `subtle` y el `neutral.default` son decorativos: no sirven para señalar un campo.
 
 <Unstyled>
   <ColoresDeBorde />

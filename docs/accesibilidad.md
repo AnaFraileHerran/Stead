@@ -38,6 +38,8 @@ El texto grande (24 px, o unos 18,7 px en negrita) puede bajar a 3:1. Lo desacti
 - [ ] El borde de los campos llega a 3:1.
 - [ ] El anillo de foco llega a 3:1.
 - [ ] Se ha medido en todos los estados: normal, al pasar el ratón, al pulsar y con error.
+- [ ] Los colores salen de los tokens semánticos. La página *Fundamentos/Semánticos* de Storybook enseña el contraste de cada uno.
+- [ ] Si se combina un color con un fondo que no aparece en *Fundamentos/Semánticos*, se ha medido con un comprobador de contraste.
 
 ## 2. Navegación por teclado
 

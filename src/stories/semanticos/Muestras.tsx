@@ -2,7 +2,7 @@ import { IconPill } from '@tabler/icons-react'
 import type { CSSProperties, ReactNode } from 'react'
 import archivo from '../../../tokens/tokens.json'
 import { colorCss, css, familia, type Color, type Medida } from '../primitivos/tokens'
-import { color, deComponente, destino, medida, numero, resolver, semanticos, type Token } from './tokens'
+import { color, contraste, deComponente, destino, medida, numero, resolver, semanticos, valorDeColor, type Token } from './tokens'
 
 // Las muestras de la página Fundamentos/Semánticos.
 // Todos los valores se leen de tokens.json: al cambiar el archivo, cambia la página.
@@ -31,8 +31,8 @@ const codigo: CSSProperties = {
   overflowWrap: 'anywhere',
 }
 
-/** El nombre del token, a qué apunta, para qué sirve y su clase de Tailwind. */
-function Ficha({ token, children }: { token: Token; children?: ReactNode }) {
+/** El nombre del token, a qué apunta, para qué sirve, su clase de Tailwind y, si es un color, su contraste. */
+function Ficha({ token, medicion, children }: { token: Token; medicion?: ReactNode; children?: ReactNode }) {
   return (
     <div style={{ minWidth: 0 }}>
       <div style={{ ...estilo('label'), overflowWrap: 'anywhere' }}>{token.nombre}</div>
@@ -40,10 +40,25 @@ function Ficha({ token, children }: { token: Token; children?: ReactNode }) {
         <div>{children ?? <>→ {destino(token.valor)}</>}</div>
         <div>{token.descripcion}</div>
         <div style={codigo}>{token.clases}</div>
+        {medicion}
       </div>
     </div>
   )
 }
+
+/** El contraste de dos colores y si llega al mínimo de docs/accesibilidad.md. «exento» dice por qué no tiene mínimo. */
+function Contraste({ uno, otro, minimo, exento }: { uno: Color; otro: Color; minimo: 4.5 | 3; exento?: string }) {
+  const valor = contraste(uno, otro)
+  const cifra = `${valor.toFixed(2).replace('.', ',')}:1`
+  return (
+    <div style={{ color: color('text.neutral.default.default') }}>
+      Contraste {cifra}{' '}
+      {exento ? `(sin mínimo: ${exento})` : `${valor >= minimo ? '✅' : '❌ no llega,'} mínimo ${String(minimo).replace('.', ',')}:1`}
+    </div>
+  )
+}
+
+const desactivado = (nombre: string) => (nombre.endsWith('.disabled') ? 'desactivado' : undefined)
 
 const caja: CSSProperties = {
   display: 'flex',
@@ -85,7 +100,17 @@ export function Fondos() {
           >
             Ibuprofeno 400 mg
           </div>
-          <Ficha token={token} />
+          <Ficha
+            token={token}
+            medicion={
+              <Contraste
+                uno={valorDeColor(textoPara(token.nombre))}
+                otro={resolver<Color>(token.valor)}
+                minimo={4.5}
+                exento={desactivado(token.nombre)}
+              />
+            }
+          />
         </div>
       ))}
     </div>
@@ -102,7 +127,17 @@ export function Textos() {
           >
             Hoy te queda una toma
           </div>
-          <Ficha token={token}>
+          <Ficha
+            token={token}
+            medicion={
+              <Contraste
+                uno={resolver<Color>(token.valor)}
+                otro={valorDeColor(fondoPara(token.nombre))}
+                minimo={4.5}
+                exento={desactivado(token.nombre)}
+              />
+            }
+          >
             → {destino(token.valor)}, sobre {fondoPara(token.nombre)}
           </Ficha>
         </div>
@@ -119,7 +154,17 @@ export function Iconos() {
           <div style={{ ...caja, background: color(fondoPara(token.nombre)), color: tinta(token) }}>
             <IconPill size={28} aria-hidden="true" />
           </div>
-          <Ficha token={token}>
+          <Ficha
+            token={token}
+            medicion={
+              <Contraste
+                uno={resolver<Color>(token.valor)}
+                otro={valorDeColor(fondoPara(token.nombre))}
+                minimo={3}
+                exento={desactivado(token.nombre)}
+              />
+            }
+          >
             → {destino(token.valor)}, sobre {fondoPara(token.nombre)}
           </Ficha>
         </div>
@@ -133,6 +178,8 @@ export function ColoresDeBorde() {
     <div style={rejilla}>
       {semanticos('color.border').map((token) => {
         const foco = token.nombre.includes('.focus.')
+        const [, , role, modifier] = token.nombre.split('.')
+        const decorativo = modifier === 'subtle' || (role === 'neutral' && modifier === 'default')
         const linea = `${medida(foco ? 'border-width.focus' : 'border-width.default')} solid ${tinta(token)}`
         return (
           <div key={token.nombre}>
@@ -146,7 +193,17 @@ export function ColoresDeBorde() {
                   : { border: linea }),
               }}
             />
-            <Ficha token={token} />
+            <Ficha
+              token={token}
+              medicion={
+                <Contraste
+                  uno={resolver<Color>(token.valor)}
+                  otro={valorDeColor('background.neutral.default.default')}
+                  minimo={3}
+                  exento={decorativo ? 'decorativo' : undefined}
+                />
+              }
+            />
           </div>
         )
       })}
