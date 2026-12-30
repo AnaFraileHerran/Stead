@@ -42,14 +42,27 @@ Cada componente usa solo los valores que tienen sentido para él: en un botón, 
 
 ## 3. Excepciones
 
-**Los atributos de HTML no se renombran.** Se llaman como en HTML, aunque otro nombre parezca más claro: `type`, `name`, `title`, `id`, `value`, `placeholder`, `required` y los que empiezan por `aria-`, como `aria-label`.
+### Los atributos de HTML no se renombran
 
-**Dos props se llaman como un atributo de HTML, pero significan otra cosa.** En esos componentes sustituyen al de HTML:
+Si una prop es un atributo o un evento de HTML, conserva su nombre y su significado. No se cambia (`isDisabled` en lugar de `disabled`) ni se usa ese nombre para otra cosa.
 
-- `size` es siempre la talla. En HTML es el ancho de un campo.
+| Atributos de HTML | Notas |
+|---|---|
+| `type`, `name`, `value`, `defaultValue`, `placeholder`, `id`, `title`, `href`, `target`, `rel`, `form` | Se pasan tal cual al elemento de HTML. |
+| `disabled`, `required`, `readOnly`, `checked`, `autoFocus` | Son de sí o no. Se escriben así, sin `is` delante. |
+| `autoComplete`, `inputMode`, `min`, `max`, `step`, `maxLength`, `pattern` | Los de los campos de formulario. |
+| `onClick`, `onChange`, `onSubmit`, `onFocus`, `onBlur`, `onKeyDown` | Los eventos: lo que pasa al pulsar, escribir, enviar… |
+| `aria-*`, `role`, `tabIndex` | Los de accesibilidad. Por ejemplo, `aria-label` en un botón de solo icono. |
+| `className` | Se acepta, pero las pantallas no la usan para cambiar el aspecto de un componente (principio 2 del ADR-001). |
+
+**Las dos excepciones a esta regla.** Estos nombres significan otra cosa en Stead DS y sustituyen al atributo de HTML:
+
+- `size`, en Input, es la talla (`sm`, `md` o `lg`), como en el resto de componentes. En HTML es el ancho del campo.
 - `title`, en Card, es el título a la vista. En HTML es el texto que sale al dejar el ratón encima.
 
-**En Figma, un icono que se puede quitar lleva dos propiedades:**
+### Los iconos en Figma
+
+Un icono que se puede quitar lleva dos propiedades:
 
 | Propiedad en Figma | Tipo | Qué hace |
 |---|---|---|
