@@ -86,11 +86,11 @@ const resultados = rules.map((regla) => {
 const cifra = (numero) => `${String(numero).replace('.', ',')}:1`
 const tabla = (parejas) =>
   [
-    '| Color | Fondo | Contraste | Mínimo | |',
-    '|---|---|---|---|---|',
+    '| Color | Fondo | Primitivos | Contraste | Mínimo | |',
+    '|---|---|---|---|---|---|',
     ...parejas.map(
       ({ color, fondo, valor, minimo, pasa }) =>
-        `| \`${color.nombre}\` (${color.apunta}) | \`${fondo.nombre}\` (${fondo.apunta}) | ${cifra(valor.toFixed(2))} | ${cifra(minimo)} | ${pasa ? '✅' : '❌'} |`,
+        `| \`${color.nombre}\` | \`${fondo.nombre}\` | \`${color.apunta}\` sobre \`${fondo.apunta}\` | ${cifra(valor.toFixed(2))} | ${cifra(minimo)} | ${pasa ? '✅' : '❌'} |`,
     ),
   ].join('\n')
 
