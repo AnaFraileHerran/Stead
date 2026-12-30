@@ -232,6 +232,13 @@
   --semantic-space-2xl: var(--primitive-spacing-800);
   --semantic-space-3xl: var(--primitive-spacing-1200);
   --semantic-space-4xl: var(--primitive-spacing-1600);
+  --semantic-size-control-sm: var(--primitive-spacing-800);
+  --semantic-size-control-md: var(--primitive-spacing-1000);
+  --semantic-size-control-lg: var(--primitive-spacing-1200);
+  --semantic-size-icon-sm: var(--primitive-spacing-400);
+  --semantic-size-icon-md: var(--primitive-spacing-500);
+  --semantic-size-icon-lg: var(--primitive-spacing-600);
+  --semantic-size-icon-box-md: var(--primitive-spacing-1000);
   --semantic-radius-none: var(--primitive-radius-0);
   --semantic-radius-sm: var(--primitive-radius-100);
   --semantic-radius-md: var(--primitive-radius-200);
@@ -276,6 +283,12 @@
   --component-button-padding-x-sm: var(--semantic-space-md);
   --component-button-padding-x-md: var(--semantic-space-lg);
   --component-button-padding-x-lg: var(--semantic-space-xl);
+  --component-button-height-sm: var(--semantic-size-control-sm);
+  --component-button-height-md: var(--semantic-size-control-md);
+  --component-button-height-lg: var(--semantic-size-control-lg);
+  --component-button-icon-size-sm: var(--semantic-size-icon-sm);
+  --component-button-icon-size-md: var(--semantic-size-icon-md);
+  --component-button-icon-size-lg: var(--semantic-size-icon-md);
   --component-button-gap: var(--semantic-space-sm);
   --component-button-font-family: var(--semantic-font-family-default);
   --component-button-font-size-sm: var(--semantic-typography-label-font-size);
@@ -306,6 +319,10 @@
   --component-input-field-focus-offset: var(--semantic-space-2xs);
   --component-input-field-radius: var(--semantic-radius-md);
   --component-input-field-padding-x: var(--semantic-space-md);
+  --component-input-field-height-sm: var(--semantic-size-control-sm);
+  --component-input-field-height-md: var(--semantic-size-control-md);
+  --component-input-field-height-lg: var(--semantic-size-control-lg);
+  --component-input-field-icon-size: var(--semantic-size-icon-md);
   --component-input-field-gap: var(--semantic-space-sm);
   --component-input-field-font-size-sm: var(--semantic-typography-label-font-size);
   --component-input-field-font-size-md: var(--semantic-typography-label-font-size);
@@ -318,6 +335,7 @@
   --component-input-message-text-error-default-default: var(--semantic-color-text-error-default-default);
   --component-input-message-icon-error-default-default: var(--semantic-color-icon-error-default-default);
   --component-input-message-gap: var(--semantic-space-sm);
+  --component-input-message-icon-size: var(--semantic-size-icon-sm);
   --component-input-message-font-size: var(--semantic-typography-label-font-size);
   --component-input-message-line-height: var(--semantic-typography-label-line-height);
   --component-input-message-font-weight: var(--semantic-typography-body-font-weight);
@@ -349,6 +367,8 @@
   --component-card-icon-box-background-brand-subtle-default: var(--semantic-color-background-brand-subtle-default);
   --component-card-icon-box-icon-brand-default-default: var(--semantic-color-icon-brand-default-default);
   --component-card-icon-box-radius: var(--semantic-radius-md);
+  --component-card-icon-box-size: var(--semantic-size-icon-box-md);
+  --component-card-icon-box-icon-size: var(--semantic-size-icon-lg);
   --component-card-footer-gap: var(--semantic-space-sm);
   --component-badge-background-neutral-subtle-default: var(--semantic-color-background-neutral-subtle-default);
   --component-badge-background-info-subtle-default: var(--semantic-color-background-info-subtle-default);
@@ -376,6 +396,8 @@
   --component-badge-padding-x-md: var(--semantic-space-md);
   --component-badge-padding-y-sm: var(--semantic-space-2xs);
   --component-badge-padding-y-md: var(--semantic-space-xs);
+  --component-badge-icon-size-sm: var(--semantic-size-icon-sm);
+  --component-badge-icon-size-md: var(--semantic-size-icon-sm);
   --component-badge-gap: var(--semantic-space-xs);
   --component-badge-font-family: var(--semantic-font-family-default);
   --component-badge-font-size-sm: var(--semantic-typography-caption-font-size);

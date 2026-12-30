@@ -1,17 +1,15 @@
 # Estado de los componentes
 
-| Componente | Storybook | Solo tokens |
-|---|---|---|
-| Badge | ✅ | 🟡 Falta el tamaño de los iconos |
-| Button | ✅ | 🟡 Faltan la altura y el tamaño de los iconos |
-| Card | ✅ | 🟡 Falta el tamaño del icono y de su recuadro |
-| Input | ✅ | 🟡 Faltan la altura y el tamaño de los iconos |
+Una fila por componente de `src/components/`. Cuando crees un componente nuevo, añade aquí su fila.
 
-**Storybook**
+- **Storybook:** el componente tiene su página en Storybook.
+- **Solo tokens:** todos sus valores visuales salen de sus tokens de componente (`component.*` en `tokens/tokens.json`), sin colores de la paleta ni medidas de las escalas de Tailwind. Es el principio 1 del ADR-001. ✅ si se cumple del todo; ❌ si aún queda algún valor sin token, y la columna siguiente dice cuál.
 
-- ✅ Tiene historia en Storybook.
+| Componente | Storybook | Solo tokens | Lo que aún no tiene token |
+|---|---|---|---|
+| Badge | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
+| Button | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
+| Card | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
+| Input | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
 
-**Solo tokens**
-
-- ✅ Todos sus valores visuales salen de un token.
-- 🟡 Los colores, el espaciado, los bordes, los radios, el texto y las sombras salen de un token. Falta lo que se indica, porque todavía no hay tokens para tamaños.
+Todo lo demás (colores, espacios, alturas, tamaños de icono, bordes, radios, texto y sombras) ya usa las clases de sus tokens de componente. La tabla de clases está en [tokens.md](https://github.com/AnaFraileHerran/Stead/blob/main/docs/tokens.md).

@@ -46,10 +46,9 @@ export function Card({
     >
       {(title || description || TitleIcon || aside) && (
         <div className="flex items-start gap-card-header-gap">
-          {/* El tamaño del icono y el de su recuadro (size-10) todavía no tienen token. */}
           {TitleIcon && (
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-card-icon-box-radius bg-card-icon-box-background-brand-subtle text-card-icon-box-icon-brand">
-              <TitleIcon size={22} aria-hidden="true" />
+            <span className="flex size-card-icon-box-size shrink-0 items-center justify-center rounded-card-icon-box-radius bg-card-icon-box-background-brand-subtle text-card-icon-box-icon-brand">
+              <TitleIcon aria-hidden="true" className="size-card-icon-box-icon-size" />
             </span>
           )}
           <div className="min-w-0 flex-1">

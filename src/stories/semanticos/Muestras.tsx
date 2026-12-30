@@ -238,6 +238,35 @@ export function Espaciado() {
   )
 }
 
+/** Un icono, un recuadro o la altura de un control, a tamaño real. */
+function MuestraDeTamano({ nombre, lado }: { nombre: string; lado: string }) {
+  if (nombre.startsWith('size.icon.'))
+    return <IconPill style={{ width: lado, height: lado }} color={color('icon.brand.default.default')} aria-hidden="true" />
+  return (
+    <div
+      style={{
+        width: nombre.startsWith('size.control.') ? '100%' : lado,
+        maxWidth: 160,
+        height: lado,
+        borderRadius: medida('radius.md'),
+        background: color('background.brand.default.default'),
+      }}
+    />
+  )
+}
+
+export function Tamanos() {
+  return (
+    <div style={base}>
+      {semanticos('size').map((token) => (
+        <Fila key={token.nombre} ficha={<Ficha token={token} />}>
+          <MuestraDeTamano nombre={token.nombre} lado={css(resolver<Medida>(token.valor))} />
+        </Fila>
+      ))}
+    </div>
+  )
+}
+
 const pieza: CSSProperties = {
   width: 112,
   height: 80,
@@ -355,6 +384,7 @@ function Muestra({ token }: { token: Token }) {
   }
   if (apunta.startsWith('space.'))
     return <div style={{ width: ancho(), height: 24, background: color('background.brand.default.default') }} />
+  if (apunta.startsWith('size.')) return <MuestraDeTamano nombre={apunta} lado={ancho()} />
   if (apunta.startsWith('radius.'))
     return <div style={{ ...cuadro, borderRadius: ancho(), boxShadow: 'none', border: `${medida('border-width.strong')} solid ${linea}` }} />
   if (apunta.startsWith('border-width.'))

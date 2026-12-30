@@ -27,8 +27,7 @@ const sizes = {
   md: 'px-badge-padding-x-md py-badge-padding-y-md text-badge-font-size-md leading-badge-line-height-md',
 }
 
-// El tamaño de los iconos todavía no tiene token.
-const iconSizes = { sm: 14, md: 16 }
+const iconSizes = { sm: 'size-badge-icon-size-sm', md: 'size-badge-icon-size-md' }
 
 export type BadgeProps = ComponentProps<'span'> & {
   /** Variante según lo que comunica: información, éxito, aviso o peligro. */
@@ -52,7 +51,7 @@ export function Badge({
       {...props}
     >
       {BadgeIcon && (
-        <BadgeIcon size={iconSizes[size]} aria-hidden="true" className={iconColors[variant]} />
+        <BadgeIcon aria-hidden="true" className={`shrink-0 ${iconSizes[size]} ${iconColors[variant]}`} />
       )}
       {children}
     </span>

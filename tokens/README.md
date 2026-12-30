@@ -140,6 +140,7 @@ Los que no son de color se llaman por la propiedad, y llevan la talla solo si ca
 |---|---|
 | `padding`, `padding-x`, `padding-y` | El margen interior: entero, a los lados, o arriba y abajo |
 | `gap` | La separación entre las piezas de dentro |
+| `height`, `icon-size`, `size` | La altura, el tamaño del icono y el de una pieza cuadrada, como el recuadro del icono |
 | `radius`, `border-width`, `elevation` | Las esquinas, el grosor del borde y la sombra |
 | `focus-offset` | La separación entre el control y su indicador de foco |
 | `font-family`, `font-size`, `line-height`, `font-weight` | El texto. La letra se pone una vez por componente |
@@ -153,6 +154,7 @@ Por ejemplo: `component.button.padding-x.md` = `{semantic.space.lg}` y `componen
 | Tipografía | `typography.[estilo].[propiedad]` | Estilo: `display`, `heading`, `title`, `body`, `label`, `caption`. Propiedad: `font-size`, `line-height`, `font-weight` |
 | Familia tipográfica | `font-family.[uso]` | `default` |
 | Espaciado | `space.[talla]` | `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` |
+| Tamaño | `size.[uso].[talla]` | Uso: `control` (solo la altura), `icon`, `icon-box`. Talla: `sm`, `md`, `lg` |
 | Radio | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
 | Grosor de borde | `border-width.[uso]` | `default`, `strong`, `focus` |
 | Sombra | `elevation.[talla]` | `sm`, `md`, `lg` |

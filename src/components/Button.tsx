@@ -20,13 +20,16 @@ const iconColors = {
 }
 
 const sizes = {
-  sm: 'h-8 px-button-padding-x-sm text-button-font-size-sm leading-button-line-height-sm',
-  md: 'h-10 px-button-padding-x-md text-button-font-size-md leading-button-line-height-md',
-  lg: 'h-12 px-button-padding-x-lg text-button-font-size-lg leading-button-line-height-lg',
+  sm: 'h-button-height-sm px-button-padding-x-sm text-button-font-size-sm leading-button-line-height-sm',
+  md: 'h-button-height-md px-button-padding-x-md text-button-font-size-md leading-button-line-height-md',
+  lg: 'h-button-height-lg px-button-padding-x-lg text-button-font-size-lg leading-button-line-height-lg',
 }
 
-// La altura (h-8, h-10, h-12) y el tamaño de los iconos todavía no tienen token.
-const iconSizes = { sm: 16, md: 18, lg: 20 }
+const iconSizes = {
+  sm: 'size-button-icon-size-sm',
+  md: 'size-button-icon-size-md',
+  lg: 'size-button-icon-size-lg',
+}
 
 export type ButtonProps = ComponentProps<'button'> & {
   /** Importancia de la acción. */
@@ -56,7 +59,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const IconLeft = loading ? IconLoader2 : iconLeft
-  const iconColor = `${iconColors[variant]} group-disabled/button:text-button-icon-neutral-disabled`
+  const iconClass = `shrink-0 ${iconSizes[size]} ${iconColors[variant]} group-disabled/button:text-button-icon-neutral-disabled`
 
   return (
     <button
@@ -68,14 +71,13 @@ export function Button({
     >
       {IconLeft && (
         <IconLeft
-          size={iconSizes[size]}
           aria-hidden="true"
-          className={`${iconColor} ${loading ? 'animate-spin motion-reduce:animate-none' : ''}`}
+          className={`${iconClass} ${loading ? 'animate-spin motion-reduce:animate-none' : ''}`}
         />
       )}
       {children}
       {IconRight && (
-        <IconRight size={iconSizes[size]} aria-hidden="true" className={iconColor} />
+        <IconRight aria-hidden="true" className={iconClass} />
       )}
     </button>
   )
