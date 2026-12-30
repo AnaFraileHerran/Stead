@@ -37,7 +37,7 @@ export function ComponentShowcase() {
           <Button>Pedir cita</Button>
           <Button variant="secondary">Ver análisis</Button>
           <Button variant="ghost">Cancelar</Button>
-          <Button variant="danger">Borrar receta</Button>
+          <Button variant="error">Borrar receta</Button>
         </Row>
         <Row>
           <Button size="sm">Pequeño</Button>
@@ -45,11 +45,11 @@ export function ComponentShowcase() {
           <Button size="lg">Grande</Button>
         </Row>
         <Row>
-          <Button iconLeft={IconPlus}>Añadir toma</Button>
-          <Button variant="secondary" iconRight={IconArrowRight}>
+          <Button iconStart={IconPlus}>Añadir toma</Button>
+          <Button variant="secondary" iconEnd={IconArrowRight}>
             Siguiente
           </Button>
-          <Button loading>Guardando</Button>
+          <Button isLoading>Guardando</Button>
           <Button disabled>Desactivado</Button>
         </Row>
       </Example>
@@ -60,15 +60,15 @@ export function ComponentShowcase() {
           <Input
             label="Correo"
             type="email"
-            icon={IconMail}
+            iconStart={IconMail}
             placeholder="nombre@ejemplo.com"
             hint="Te avisaremos de tus citas aquí."
           />
           <Input
             label="Fecha de la cita"
-            icon={IconCalendar}
+            iconStart={IconCalendar}
             defaultValue="32/01/2027"
-            error="Esta fecha no existe. Revisa el día."
+            errorMessage="Esta fecha no existe. Revisa el día."
           />
           <Input label="Número de historia" defaultValue="000123" disabled />
         </div>
@@ -77,17 +77,17 @@ export function ComponentShowcase() {
       <Example title="Badge">
         <Row>
           <Badge>Pendiente</Badge>
-          <Badge variant="info" icon={IconInfoCircle}>
+          <Badge variant="info" iconStart={IconInfoCircle}>
             Nuevo
           </Badge>
-          <Badge variant="success" icon={IconCheck}>
+          <Badge variant="success" iconStart={IconCheck}>
             Tomada
           </Badge>
-          <Badge variant="warning" icon={IconAlertTriangle}>
+          <Badge variant="warning" iconStart={IconAlertTriangle}>
             Caduca pronto
           </Badge>
-          <Badge variant="danger">Olvidada</Badge>
-          <Badge size="md" variant="success" icon={IconCheck}>
+          <Badge variant="error">Olvidada</Badge>
+          <Badge size="md" variant="success" iconStart={IconCheck}>
             Tamaño mediano
           </Badge>
         </Row>
@@ -98,7 +98,7 @@ export function ComponentShowcase() {
           <Card
             title="Ibuprofeno"
             description="Cada 8 horas"
-            icon={IconPill}
+            iconStart={IconPill}
             aside={<Badge variant="success">Al día</Badge>}
             footer={<Button size="sm">Marcar toma</Button>}
           >
@@ -108,7 +108,7 @@ export function ComponentShowcase() {
             variant="elevated"
             title="Yoga suave"
             description="30 min, online"
-            icon={IconYoga}
+            iconStart={IconYoga}
             footer={
               <Button size="sm" variant="secondary">
                 Reservar
@@ -121,7 +121,7 @@ export function ComponentShowcase() {
             variant="subtle"
             title="Dentista"
             description="Revisión anual"
-            icon={IconCalendar}
+            iconStart={IconCalendar}
             footer={
               <Button size="sm" variant="ghost">
                 Ver cita

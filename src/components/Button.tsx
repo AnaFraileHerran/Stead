@@ -8,7 +8,7 @@ const variants = {
     'border-button-border-width-default border-button-border-neutral-strong bg-button-background-neutral text-button-text-neutral hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed aria-disabled:border-button-border-neutral-strong-disabled aria-disabled:bg-button-background-neutral-disabled',
   ghost:
     'text-button-text-brand hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed',
-  danger:
+  error:
     'bg-button-background-error text-button-text-error-inverted hover:bg-button-background-error-hover active:bg-button-background-error-pressed aria-disabled:bg-button-background-neutral-disabled',
 }
 
@@ -16,7 +16,7 @@ const iconColors = {
   primary: 'text-button-icon-brand-inverted',
   secondary: 'text-button-icon-neutral',
   ghost: 'text-button-icon-brand',
-  danger: 'text-button-icon-error-inverted',
+  error: 'text-button-icon-error-inverted',
 }
 
 const sizes = {
@@ -41,11 +41,11 @@ export type ButtonProps = Omit<ComponentProps<'button'>, 'children' | 'aria-labe
   variant?: keyof typeof variants
   size?: keyof typeof sizes
   /** Icono de Tabler antes del texto. Si el botón es solo este icono, lleva también `aria-label`. */
-  iconLeft?: Icon
+  iconStart?: Icon
   /** Icono de Tabler después del texto. */
-  iconRight?: Icon
+  iconEnd?: Icon
   /** Muestra un indicador de carga y bloquea el botón, que conserva el foco del teclado. */
-  loading?: boolean
+  isLoading?: boolean
   /** Ocupa todo el ancho disponible. */
   fullWidth?: boolean
 }
@@ -53,9 +53,9 @@ export type ButtonProps = Omit<ComponentProps<'button'>, 'children' | 'aria-labe
 export function Button({
   variant = 'primary',
   size = 'md',
-  iconLeft,
-  iconRight: IconRight,
-  loading = false,
+  iconStart,
+  iconEnd: IconEnd,
+  isLoading = false,
   fullWidth = false,
   disabled,
   type = 'button',
@@ -64,7 +64,7 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const IconLeft = loading ? IconLoader2 : iconLeft
+  const IconStart = isLoading ? IconLoader2 : iconStart
   const iconClass = `shrink-0 ${iconSizes[size]} ${iconColors[variant]} group-aria-disabled/button:text-button-icon-neutral-disabled`
 
   return (
@@ -72,21 +72,21 @@ export function Button({
       type={type}
       disabled={disabled}
       // Mientras carga no se usa «disabled», que le quitaría el foco a quien lo acaba de pulsar con el teclado.
-      aria-disabled={disabled || loading || undefined}
-      aria-busy={loading || undefined}
+      aria-disabled={disabled || isLoading || undefined}
+      aria-busy={isLoading || undefined}
       className={`group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-button-gap rounded-button-radius font-button-font-family font-button-font-weight whitespace-nowrap transition-colors focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus aria-disabled:pointer-events-none aria-disabled:text-button-text-neutral-disabled ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
-      onClick={loading ? (evento) => evento.preventDefault() : onClick}
+      onClick={isLoading ? (evento) => evento.preventDefault() : onClick}
       {...props}
     >
-      {IconLeft && (
-        <IconLeft
+      {IconStart && (
+        <IconStart
           aria-hidden="true"
-          className={`${iconClass} ${loading ? 'animate-spin motion-reduce:animate-none' : ''}`}
+          className={`${iconClass} ${isLoading ? 'animate-spin motion-reduce:animate-none' : ''}`}
         />
       )}
       {children}
-      {IconRight && (
-        <IconRight aria-hidden="true" className={iconClass} />
+      {IconEnd && (
+        <IconEnd aria-hidden="true" className={iconClass} />
       )}
     </button>
   )

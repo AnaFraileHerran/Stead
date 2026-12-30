@@ -19,10 +19,10 @@ const meta = {
   },
   // Orden de las opciones en el panel de controles.
   argTypes: {
-    variant: { options: ['primary', 'secondary', 'ghost', 'danger'] },
+    variant: { options: ['primary', 'secondary', 'ghost', 'error'] },
     size: { options: ['sm', 'md', 'lg'] },
-    iconLeft: { control: false },
-    iconRight: { control: false },
+    iconStart: { control: false },
+    iconEnd: { control: false },
   },
 } satisfies Meta<typeof Button>
 
@@ -37,7 +37,7 @@ export const Variantes: Story = {
       <Button variant="primary">Pedir cita</Button>
       <Button variant="secondary">Ver análisis</Button>
       <Button variant="ghost">Cancelar</Button>
-      <Button variant="danger">Borrar receta</Button>
+      <Button variant="error">Borrar receta</Button>
     </div>
   ),
 }
@@ -56,8 +56,8 @@ export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button iconLeft={IconPlus}>Añadir toma</Button>
-      <Button iconRight={IconArrowRight}>Siguiente</Button>
+      <Button iconStart={IconPlus}>Añadir toma</Button>
+      <Button iconEnd={IconArrowRight}>Siguiente</Button>
     </div>
   ),
 }
@@ -65,14 +65,14 @@ export const ConIcono: Story = {
 /** Sin texto a la vista, el nombre va en `aria-label` y dice qué hace el botón, no qué se ve. */
 export const SoloIcono: Story = {
   name: 'Solo icono',
-  args: { children: undefined, variant: 'secondary', iconLeft: IconTrash, 'aria-label': 'Borrar receta' },
+  args: { children: undefined, variant: 'secondary', iconStart: IconTrash, 'aria-label': 'Borrar receta' },
 }
 
 export const Estados: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button>Normal</Button>
-      <Button loading>Cargando</Button>
+      <Button isLoading>Cargando</Button>
       <Button disabled>Desactivado</Button>
     </div>
   ),
@@ -88,7 +88,7 @@ function BotonQueCarga({ onClick }: Pick<ButtonProps, 'onClick'>) {
   const [cargando, setCargando] = useState(false)
   return (
     <Button
-      loading={cargando}
+      isLoading={cargando}
       onClick={(evento) => {
         onClick?.(evento)
         setCargando(true)
@@ -115,7 +115,7 @@ export const Teclado: Story = {
       <Button onClick={onClick}>Pedir cita</Button>
       <Button variant="secondary">Ver análisis</Button>
       <Button variant="ghost">Cancelar</Button>
-      <Button variant="danger">Borrar receta</Button>
+      <Button variant="error">Borrar receta</Button>
       <Button disabled>Desactivado</Button>
       <BotonQueCarga onClick={onClick} />
     </div>

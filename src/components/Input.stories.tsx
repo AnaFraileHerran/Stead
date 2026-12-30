@@ -11,7 +11,7 @@ const meta = {
   // Orden de las opciones en el panel de controles.
   argTypes: {
     size: { options: ['sm', 'md', 'lg'] },
-    icon: { control: false },
+    iconStart: { control: false },
     // No se pueden usar: el nombre del campo es su label.
     'aria-label': { table: { disable: true } },
     'aria-labelledby': { table: { disable: true } },
@@ -46,7 +46,13 @@ export const Estados: Story = {
       <Input
         label="Con error"
         defaultValue="32/01/2027"
-        error="Esta fecha no existe. Revisa el día."
+        errorMessage="Esta fecha no existe. Revisa el día."
+      />
+      <Input
+        label="No válido, con ayuda"
+        defaultValue="32/01/2027"
+        invalid
+        hint="Escribe una fecha que exista, como 31/01/2027."
       />
       <Input label="Desactivado" defaultValue="000123" disabled />
     </div>
@@ -57,10 +63,10 @@ export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
     <div className="grid max-w-sm gap-5">
-      <Input label="Correo" icon={IconMail} placeholder="nombre@ejemplo.com" />
+      <Input label="Correo" iconStart={IconMail} placeholder="nombre@ejemplo.com" />
       <Input
         label="Fecha de la cita"
-        icon={IconCalendar}
+        iconStart={IconCalendar}
         placeholder="dd/mm/aaaa"
       />
     </div>
@@ -79,8 +85,8 @@ export const Teclado: Story = {
   render: () => (
     <div className="grid max-w-sm gap-5">
       <Input label="Nombre" placeholder="Escribe tu nombre" />
-      <Input label="Correo" icon={IconMail} placeholder="nombre@ejemplo.com" />
-      <Input label="Fecha" defaultValue="32/01/2027" error="Esta fecha no existe. Revisa el día." />
+      <Input label="Correo" iconStart={IconMail} placeholder="nombre@ejemplo.com" />
+      <Input label="Fecha" defaultValue="32/01/2027" errorMessage="Esta fecha no existe. Revisa el día." />
       <Input label="Número de historia" defaultValue="000123" disabled />
     </div>
   ),

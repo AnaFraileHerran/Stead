@@ -51,15 +51,15 @@
       "inherited": false
     },
     {
-      "name": "padding",
+      "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "default": "md",
       "required": false,
-      "description": "Espacio interior.",
+      "description": "Talla de la tarjeta: cambia el espacio interior.",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "Icon",
       "default": null,
       "required": false,
@@ -112,7 +112,7 @@
       "part": "icon-box",
       "element": "span",
       "optional": true,
-      "description": "La caja de color con el icono dentro, con icon."
+      "description": "La caja de color con el icono dentro, con iconStart."
     },
     {
       "part": "title",
@@ -194,12 +194,12 @@
   },
   "governance": {
     "mayExtendLocally": [
-      "Elegir la variante, el espacio interior, los textos y el icono de Tabler con sus props.",
+      "Elegir la variante, la talla, los textos y el icono de Tabler con sus props.",
       "Decidir qué componentes de Stead DS van en children, aside y footer.",
       "Colocarlo en la pantalla con una caja de maquetación, sin pasarle className."
     ],
     "mustEscalateToDS": [
-      "Una variante o un espacio interior nuevos.",
+      "Una variante o una talla nuevas.",
       "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía.",
       "Que la tarjeta entera se pueda pulsar."
     ]

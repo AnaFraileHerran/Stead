@@ -133,7 +133,7 @@ component.[componente].[parte].[element].[role].[modifier].[state]
 Por ejemplo: `component.button.background.brand.default.hover` = `{semantic.color.background.brand.default.hover}`.
 
 - **`parte`** solo se pone si el componente tiene varias piezas con estilos distintos, como `label`, `field` y `message` en Input: `component.input.message.text.error.default.default`.
-- **`role`** es el del color, no la variante. La variante se explica en la `$description`: el fondo `brand` de Button es el de la variante `primary`, y `error` es el de `danger`.
+- **`role`** es el del color, no la variante. La variante se explica en la `$description`: el fondo `brand` de Button es el de la variante `primary`, y el fondo `error` es el de la variante `error`.
 - El nombre del componente va en minúsculas y, si tiene varias palabras, separado por guiones (`date-picker`).
 
 Los que no son de color se llaman por la propiedad, y llevan la talla solo si cambia con ella:

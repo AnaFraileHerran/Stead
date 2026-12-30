@@ -7,7 +7,7 @@ const variants = {
   subtle: 'bg-card-background-neutral-subtle',
 }
 
-const paddings = {
+const sizes = {
   sm: 'p-card-padding-sm',
   md: 'p-card-padding-md',
   lg: 'p-card-padding-lg',
@@ -15,8 +15,8 @@ const paddings = {
 
 export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
   variant?: keyof typeof variants
-  /** Espacio interior. */
-  padding?: keyof typeof paddings
+  /** Talla de la tarjeta: cambia el espacio interior. */
+  size?: keyof typeof sizes
   title?: string
   /**
    * Nivel de encabezado del título (2 es h2). Se elige por el orden de la pantalla: uno más que el
@@ -25,7 +25,7 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
   headingLevel?: 2 | 3 | 4 | 5 | 6
   description?: string
   /** Icono de Tabler junto al título. Es decorativo: lo que signifique tiene que estar también en el texto. */
-  icon?: Icon
+  iconStart?: Icon
   /** Elemento arriba a la derecha, por ejemplo un Badge. */
   aside?: ReactNode
   /** Zona inferior, por ejemplo para botones. */
@@ -34,11 +34,11 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
 
 export function Card({
   variant = 'outlined',
-  padding = 'md',
+  size = 'md',
   title,
   headingLevel = 3,
   description,
-  icon: TitleIcon,
+  iconStart: TitleIcon,
   aside,
   footer,
   className = '',
@@ -49,7 +49,7 @@ export function Card({
 
   return (
     <div
-      className={`flex flex-col gap-card-gap rounded-card-radius font-card-font-family text-card-font-size leading-card-line-height font-card-font-weight text-card-text-neutral ${variants[variant]} ${paddings[padding]} ${className}`}
+      className={`flex flex-col gap-card-gap rounded-card-radius font-card-font-family text-card-font-size leading-card-line-height font-card-font-weight text-card-text-neutral ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
       {(title || description || TitleIcon || aside) && (

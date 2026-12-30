@@ -23,15 +23,23 @@
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Ayuda debajo del campo. Se oculta si hay error.",
+      "description": "Ayuda debajo del campo. Se oculta si hay mensaje de error.",
       "inherited": false
     },
     {
-      "name": "error",
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Marca el campo como no válido, con el borde rojo. Si hay errorMessage, no hace falta.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Mensaje de error. Si existe, el campo se marca en rojo.",
+      "description": "Texto que explica el error y cómo arreglarlo. Si existe, el campo se marca como no válido.",
       "inherited": false
     },
     {
@@ -43,7 +51,7 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "Icon",
       "default": null,
       "required": false,
@@ -128,7 +136,7 @@
       "focus-visible"
     ],
     "authored": [
-      "error",
+      "invalid",
       "required",
       "disabled"
     ]
@@ -162,7 +170,7 @@
       "part": "field-icon",
       "element": "svg",
       "optional": true,
-      "description": "Icono dentro del campo, a la izquierda, con icon."
+      "description": "Icono dentro del campo, a la izquierda, con iconStart."
     },
     {
       "part": "input",
@@ -236,8 +244,8 @@
     ],
     "notes": [
       "Su nombre es siempre el label a la vista. No admite aria-label ni aria-labelledby.",
-      "El error y la ayuda están unidos al campo con aria-describedby, y con error lleva aria-invalid. No le pases otro aria-describedby: sustituiría a ese y el mensaje dejaría de leerse.",
-      "El error no depende solo del color rojo: lleva un icono y un texto que dice cómo arreglarlo.",
+      "El error y la ayuda están unidos al campo con aria-describedby, y un campo no válido lleva aria-invalid. No le pases otro aria-describedby: sustituiría a ese y el mensaje dejaría de leerse.",
+      "Un campo no válido no puede depender solo del borde rojo: errorMessage añade un icono y un texto que dice cómo arreglarlo. Si se usa invalid sin mensaje, la explicación tiene que estar cerca, por escrito.",
       "Sus iconos son decorativos y están ocultos al lector de pantalla.",
       "El foco se ve con el anillo doble en la caja del campo: por dentro el token de foco y por fuera uno blanco.",
       "Sus colores pasan en docs/contraste.md, también el texto de ejemplo y el desactivado.",
