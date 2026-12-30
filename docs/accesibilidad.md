@@ -1,6 +1,6 @@
 # Accesibilidad en Stead DS
 
-La accesibilidad engloba muchos criterios, que hacen que una interfaz se pueda usar sea cual sea la forma de acceder a ella. Stead DS cubre estos cinco: **contraste**, **navegación por teclado**, **nombre accesible**, **lectura con lector de pantalla** y **no depender solo del color**. Al final hay una [tabla con los que no cubre esta guía](#qué-no-se-cubre).
+La accesibilidad engloba muchos criterios, que hacen que una interfaz se pueda usar sea cual sea la forma de acceder a ella. Stead DS cubre estos cuatro: **contraste**, **navegación por teclado**, **nombre accesible** y **lectura con lector de pantalla**. Al final hay una [tabla con los que no cubre esta guía](#qué-no-se-cubre).
 
 Cada regla tiene un ejemplo correcto (✅), uno incorrecto (❌) y una lista para comprobarla en cada componente y en cada pantalla.
 
@@ -96,27 +96,14 @@ Quien usa un lector de pantalla no ve los tamaños ni la composición. Se orient
 - [ ] Los iconos e imágenes decorativos están ocultos.
 - [ ] Se ha escuchado la pantalla con un lector (VoiceOver, en Mac) y se entiende sin mirarla.
 
-## 5. No depender solo del color
-
-El color nunca es la única pista. Un error, un aviso o un estado se indica también con un **texto** o un **icono**. Hay personas que no distinguen el rojo del verde, y un lector de pantalla no lee los colores.
-
-**✅ Correcto:** una etiqueta que dice «Olvidada», además de ser roja. En gris se entiende igual.
-
-**❌ Incorrecto:** un punto verde si la toma está hecha y uno rojo si se ha olvidado. Quien no distingue esos colores ve dos puntos iguales.
-
-**Checklist**
-
-- [ ] Cada estado se entiende por su texto o su icono.
-- [ ] Un campo con error tiene un mensaje, no solo el borde rojo.
-- [ ] La pantalla se entiende en blanco y negro.
-
 ## Qué no se cubre
 
-Estos criterios también son accesibilidad, pero no están entre las cinco reglas de esta guía. Eso no quita lo que pide el [ADR-001](adr/001-alcance.md): todo cumple WCAG 2.2 AA, y la zona táctil mínima se sigue comprobando en cada PR.
+Estos criterios también son accesibilidad, pero no están entre las cuatro reglas de esta guía. Eso no quita lo que pide el [ADR-001](adr/001-alcance.md): todo cumple WCAG 2.2 AA, y la zona táctil mínima y no depender solo del color se siguen comprobando en cada PR.
 
 | Criterio | Qué es |
 |---|---|
 | **Zona táctil mínima** | Lo que se pulsa mide al menos 24 × 24 px, para acertar con el dedo |
+| **No depender solo del color** | Un error o un estado se indica también con un texto o un icono |
 | **Texto ampliable al 200 %** | Nada se corta ni se tapa al ampliar el texto al doble |
 | **Pantallas estrechas sin scroll horizontal** | En el móvil se lee todo sin mover la pantalla hacia los lados |
 | **Movimiento reducido** | Las animaciones se paran si la persona lo ha pedido en su dispositivo |
