@@ -116,14 +116,14 @@ Estos criterios también son accesibilidad, pero no están entre las cuatro regl
 
 | Criterio | Qué es |
 |---|---|
-| **Zona táctil mínima** | Lo que se pulsa mide al menos 24 × 24 px, para acertar con el dedo |
-| **No depender solo del color** | Un error o un estado se indica también con un texto o un icono |
-| **Texto ampliable al 200 %** | Nada se corta ni se tapa al ampliar el texto al doble |
-| **Pantallas estrechas sin scroll horizontal** | En el móvil se lee todo sin mover la pantalla hacia los lados |
-| **Movimiento reducido** | Las animaciones se paran si la persona lo ha pedido en su dispositivo |
-| **Tiempo suficiente** | Nada desaparece ni caduca antes de que dé tiempo a leerlo o usarlo |
-| **Subtítulos y transcripciones** | Los vídeos y audios tienen su versión en texto |
-| **Idioma de la página** | La página indica en qué idioma está, para que el lector la pronuncie bien |
-| **Lenguaje sencillo** | Los textos se entienden a la primera |
-| **Sin destellos** | Nada parpadea más de tres veces por segundo |
-| **Ayuda con los errores** | Los formularios dicen qué ha fallado y cómo corregirlo |
+| **Zona táctil mínima** | Lo que se pulsa mide al menos 24 × 24 px o tiene espacio libre alrededor. Así se acierta con el dedo, también si tiembla la mano |
+| **No depender solo del color** | Un error, un aviso o un estado se indica también con un texto o un icono, como la etiqueta «Olvidada». Hay personas que no distinguen algunos colores |
+| **Texto ampliable al 200 %** | Al ampliar el texto al doble se puede leer y usar todo: nada se corta ni tapa a otra cosa, como el nombre de un medicamento |
+| **Pantallas estrechas sin scroll horizontal** | A 320 px de ancho, como en un móvil pequeño o con la pantalla muy ampliada, el contenido se recoloca y no hay que moverse hacia los lados |
+| **Movimiento reducido** | Si la persona ha pedido menos movimiento en su dispositivo, las animaciones se quitan o se suavizan. A algunas personas el movimiento les marea |
+| **Tiempo suficiente** | Si algo caduca, como la sesión mientras se rellena un formulario, se avisa antes y se puede pedir más tiempo |
+| **Subtítulos y transcripciones** | Los vídeos, como una clase de yoga, tienen subtítulos, y los audios, su transcripción en texto |
+| **Idioma de la página** | La página indica en qué idioma está (`lang="es"`), para que el lector de pantalla la pronuncie bien |
+| **Lenguaje sencillo** | Las frases son cortas, las palabras son conocidas y los términos médicos se explican |
+| **Sin destellos** | Nada parpadea más de tres veces por segundo, porque puede provocar crisis epilépticas |
+| **Ayuda con los errores** | Se dice qué ha fallado y cómo arreglarlo. Lo importante, como borrar una receta, se confirma antes o se puede deshacer |
