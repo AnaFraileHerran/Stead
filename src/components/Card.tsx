@@ -51,19 +51,22 @@ export function Card({
               <TitleIcon aria-hidden="true" className="size-card-icon-box-icon-size" />
             </span>
           )}
-          <div className="min-w-0 flex-1">
-            {title && (
-              <h3 className="text-card-title-font-size leading-card-title-line-height font-card-title-font-weight text-card-title-text-neutral">
-                {title}
-              </h3>
-            )}
-            {description && (
-              <p className="text-card-description-font-size leading-card-description-line-height font-card-description-font-weight text-card-description-text-neutral-subtle">
-                {description}
-              </p>
-            )}
+          {/* Si la palabra más larga del título no cabe junto a «aside», «aside» baja a la línea siguiente. */}
+          <div className="flex min-w-0 flex-1 flex-wrap items-start gap-card-header-gap">
+            <div className="max-w-full flex-1 wrap-break-word">
+              {title && (
+                <h3 className="text-card-title-font-size leading-card-title-line-height font-card-title-font-weight text-card-title-text-neutral">
+                  {title}
+                </h3>
+              )}
+              {description && (
+                <p className="text-card-description-font-size leading-card-description-line-height font-card-description-font-weight text-card-description-text-neutral-subtle">
+                  {description}
+                </p>
+              )}
+            </div>
+            {aside && <div className="shrink-0">{aside}</div>}
           </div>
-          {aside && <div className="shrink-0">{aside}</div>}
         </div>
       )}
       {children}

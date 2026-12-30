@@ -75,3 +75,12 @@ export const Completa: Story = {
     className: 'max-w-sm',
   },
 }
+
+export const Estrecha: Story = {
+  args: {
+    title: 'Paracetamol',
+    icon: IconPill,
+    aside: <Badge variant="warning">Caduca pronto</Badge>,
+    className: 'max-w-60',
+  },
+}
