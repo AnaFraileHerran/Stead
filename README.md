@@ -43,7 +43,7 @@ Quienes usan Stead no ven Stead DS directamente, pero son quienes más notan si 
 | Bloque | Qué incluye | Estado |
 |---|---|---|
 | Base del proyecto | React con TypeScript, Vite, Tailwind, Tabler Icons y Storybook | Hecho |
-| Tokens | Color, tipografía, espaciado | En curso: hechos en [`tokens/tokens.json`](tokens/tokens.json) y conectados a los componentes. Faltan los de tamaño |
+| Tokens | Color, tipografía, espaciado | En curso: hechos en [`tokens/tokens.json`](tokens/tokens.json) y conectados a los componentes. Falta el grosor del trazo de los iconos |
 | Componentes básicos | Botón, campo de texto, etiqueta, tarjeta | Hecho |
 | Recetas y medicación | Lista de recetas, toma de medicación | Pendiente |
 | Análisis, chequeos y citas | Resultados, historial, próxima cita | Pendiente |

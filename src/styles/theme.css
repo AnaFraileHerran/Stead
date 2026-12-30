@@ -93,6 +93,13 @@
   --spacing-space-2xl: var(--semantic-space-2xl);
   --spacing-space-3xl: var(--semantic-space-3xl);
   --spacing-space-4xl: var(--semantic-space-4xl);
+  --height-size-control-sm: var(--semantic-size-control-sm);
+  --height-size-control-md: var(--semantic-size-control-md);
+  --height-size-control-lg: var(--semantic-size-control-lg);
+  --size-icon-sm: var(--semantic-size-icon-sm);
+  --size-icon-md: var(--semantic-size-icon-md);
+  --size-icon-lg: var(--semantic-size-icon-lg);
+  --size-icon-box-md: var(--semantic-size-icon-box-md);
   --radius-radius-none: var(--semantic-radius-none);
   --radius-radius-sm: var(--semantic-radius-sm);
   --radius-radius-md: var(--semantic-radius-md);
@@ -135,6 +142,12 @@
   --spacing-button-padding-x-sm: var(--component-button-padding-x-sm);
   --spacing-button-padding-x-md: var(--component-button-padding-x-md);
   --spacing-button-padding-x-lg: var(--component-button-padding-x-lg);
+  --height-button-height-sm: var(--component-button-height-sm);
+  --height-button-height-md: var(--component-button-height-md);
+  --height-button-height-lg: var(--component-button-height-lg);
+  --size-button-icon-size-sm: var(--component-button-icon-size-sm);
+  --size-button-icon-size-md: var(--component-button-icon-size-md);
+  --size-button-icon-size-lg: var(--component-button-icon-size-lg);
   --spacing-button-gap: var(--component-button-gap);
   --font-button-font-family: var(--component-button-font-family);
   --text-button-font-size-sm: var(--component-button-font-size-sm);
@@ -165,6 +178,10 @@
   --outline-offset-input-field-focus-offset: var(--component-input-field-focus-offset);
   --radius-input-field-radius: var(--component-input-field-radius);
   --spacing-input-field-padding-x: var(--component-input-field-padding-x);
+  --height-input-field-height-sm: var(--component-input-field-height-sm);
+  --height-input-field-height-md: var(--component-input-field-height-md);
+  --height-input-field-height-lg: var(--component-input-field-height-lg);
+  --size-input-field-icon-size: var(--component-input-field-icon-size);
   --spacing-input-field-gap: var(--component-input-field-gap);
   --text-input-field-font-size-sm: var(--component-input-field-font-size-sm);
   --text-input-field-font-size-md: var(--component-input-field-font-size-md);
@@ -177,6 +194,7 @@
   --color-input-message-text-error: var(--component-input-message-text-error-default-default);
   --color-input-message-icon-error: var(--component-input-message-icon-error-default-default);
   --spacing-input-message-gap: var(--component-input-message-gap);
+  --size-input-message-icon-size: var(--component-input-message-icon-size);
   --text-input-message-font-size: var(--component-input-message-font-size);
   --leading-input-message-line-height: var(--component-input-message-line-height);
   --font-weight-input-message-font-weight: var(--component-input-message-font-weight);
@@ -208,6 +226,8 @@
   --color-card-icon-box-background-brand-subtle: var(--component-card-icon-box-background-brand-subtle-default);
   --color-card-icon-box-icon-brand: var(--component-card-icon-box-icon-brand-default-default);
   --radius-card-icon-box-radius: var(--component-card-icon-box-radius);
+  --size-card-icon-box-size: var(--component-card-icon-box-size);
+  --size-card-icon-box-icon-size: var(--component-card-icon-box-icon-size);
   --spacing-card-footer-gap: var(--component-card-footer-gap);
   --color-badge-background-neutral-subtle: var(--component-badge-background-neutral-subtle-default);
   --color-badge-background-info-subtle: var(--component-badge-background-info-subtle-default);
@@ -235,6 +255,8 @@
   --spacing-badge-padding-x-md: var(--component-badge-padding-x-md);
   --spacing-badge-padding-y-sm: var(--component-badge-padding-y-sm);
   --spacing-badge-padding-y-md: var(--component-badge-padding-y-md);
+  --size-badge-icon-size-sm: var(--component-badge-icon-size-sm);
+  --size-badge-icon-size-md: var(--component-badge-icon-size-md);
   --spacing-badge-gap: var(--component-badge-gap);
   --font-badge-font-family: var(--component-badge-font-family);
   --text-badge-font-size-sm: var(--component-badge-font-size-sm);

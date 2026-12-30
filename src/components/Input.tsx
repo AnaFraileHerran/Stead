@@ -2,13 +2,10 @@ import { IconAlertCircle, type Icon } from '@tabler/icons-react'
 import { useId, type ComponentProps } from 'react'
 
 const sizes = {
-  sm: 'h-8 text-input-field-font-size-sm leading-input-field-line-height-sm',
-  md: 'h-10 text-input-field-font-size-md leading-input-field-line-height-md',
-  lg: 'h-12 text-input-field-font-size-lg leading-input-field-line-height-lg',
+  sm: 'h-input-field-height-sm text-input-field-font-size-sm leading-input-field-line-height-sm',
+  md: 'h-input-field-height-md text-input-field-font-size-md leading-input-field-line-height-md',
+  lg: 'h-input-field-height-lg text-input-field-font-size-lg leading-input-field-line-height-lg',
 }
-
-// La altura (h-8, h-10, h-12) y el tamaño de los iconos todavía no tienen token.
-const iconSizes = { field: 18, message: 16 }
 
 export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
   /** Nombre del campo. Siempre visible. */
@@ -62,7 +59,7 @@ export function Input({
             htmlFor={inputId}
             className="flex h-full shrink-0 items-center pr-input-field-gap pl-input-field-padding-x text-input-field-icon-neutral-subtle"
           >
-            <LeadingIcon size={iconSizes.field} aria-hidden="true" />
+            <LeadingIcon aria-hidden="true" className="size-input-field-icon-size" />
           </label>
         )}
         <input
@@ -83,7 +80,7 @@ export function Input({
           {error && (
             // h-lh mide una línea de texto: así el icono queda centrado con la primera.
             <span className="flex h-lh shrink-0 items-center text-input-message-icon-error">
-              <IconAlertCircle size={iconSizes.message} aria-hidden="true" />
+              <IconAlertCircle aria-hidden="true" className="size-input-message-icon-size" />
             </span>
           )}
           {message}

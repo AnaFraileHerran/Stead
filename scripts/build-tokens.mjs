@@ -76,6 +76,9 @@ const utilidades = {
   'padding-x': ['px', 'spacing'],
   'padding-y': ['py', 'spacing'],
   gap: ['gap', 'spacing'],
+  height: ['h', 'height'],
+  'icon-size': ['size', 'size'],
+  size: ['size', 'size'],
   radius: ['rounded', 'radius'],
   'border-width': ['border', 'border-width'],
   'focus-offset': ['outline-offset', 'outline-offset'],
@@ -100,7 +103,7 @@ function clasesDe({ ruta, tipo }) {
 
   // En los colores, «default» no se escribe en la clase: bg-background-brand.
   const cortas = capa === 'semantic' && tipo === 'color' ? partes.slice(1) : partes
-  const propiedad = cortas.findLast((parte) => parte in utilidades)
+  const propiedad = capa === 'semantic' ? cortas[0] : cortas.findLast((parte) => parte in utilidades)
   const nombre = (tipo === 'color' ? cortas.filter((parte) => parte !== 'default') : cortas).join('-')
   let [utilidad, tema] = utilidades[propiedad]
 
@@ -109,8 +112,11 @@ function clasesDe({ ruta, tipo }) {
     utilidad = 'outline'
     if (tema === 'border-width') tema = 'outline-width'
   }
-  // La clase es border-width-default, no border-border-width-default. Igual con font-family-default.
-  if (capa === 'semantic' && ['border-width', 'font-family'].includes(propiedad)) {
+  // Los controles solo fijan la altura: el ancho depende de su contenido.
+  if (cortas[0] === 'size' && cortas[1] === 'control') [utilidad, tema] = utilidades.height
+
+  // La clase es border-width-default, no border-border-width-default. Igual con font-family-default y size-icon-md.
+  else if (capa === 'semantic' && ['border-width', 'font-family', 'size'].includes(propiedad)) {
     const corto = nombre.replace(/^\w+-/, '')
     return { clases: [`${utilidad}-${corto}`], tema: [[`--${tema}-${corto}`, valor]] }
   }
@@ -176,7 +182,7 @@ const tokensMd = `<!-- ${aviso} -->
 
 Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 
-- **La clase se forma con la utilidad de Tailwind y el nombre del token:** \`bg-\` pinta el fondo, \`text-\` el texto o el icono, \`border-\` el borde, \`outline-\` el foco, \`rounded-\` las esquinas y \`shadow-\` la sombra.
+- **La clase se forma con la utilidad de Tailwind y el nombre del token:** \`bg-\` pinta el fondo, \`text-\` el texto o el icono, \`border-\` el borde, \`outline-\` el foco, \`rounded-\` las esquinas, \`h-\` la altura, \`size-\` el tamaño de un icono y \`shadow-\` la sombra.
 - **En los colores no se escribe \`default\`.**
 - **Los estilos de texto reúnen tres tokens en una clase:** \`text-heading\` pone el tamaño, el interlineado y el peso.
 - **Para un solo lado se cambia solo la utilidad:** \`pl-\` (izquierda) o \`pr-\` (derecha) en vez de \`px-\`, con el mismo nombre detrás.

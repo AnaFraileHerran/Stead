@@ -4,7 +4,7 @@
 
 Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 
-- **La clase se forma con la utilidad de Tailwind y el nombre del token:** `bg-` pinta el fondo, `text-` el texto o el icono, `border-` el borde, `outline-` el foco, `rounded-` las esquinas y `shadow-` la sombra.
+- **La clase se forma con la utilidad de Tailwind y el nombre del token:** `bg-` pinta el fondo, `text-` el texto o el icono, `border-` el borde, `outline-` el foco, `rounded-` las esquinas, `h-` la altura, `size-` el tamaño de un icono y `shadow-` la sombra.
 - **En los colores no se escribe `default`.**
 - **Los estilos de texto reúnen tres tokens en una clase:** `text-heading` pone el tamaño, el interlineado y el peso.
 - **Para un solo lado se cambia solo la utilidad:** `pl-` (izquierda) o `pr-` (derecha) en vez de `px-`, con el mismo nombre detrás.
@@ -105,6 +105,13 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `semantic.space.2xl` | `p-space-2xl`, `gap-space-2xl` | `primitive.spacing.800` |
 | `semantic.space.3xl` | `p-space-3xl`, `gap-space-3xl` | `primitive.spacing.1200` |
 | `semantic.space.4xl` | `p-space-4xl`, `gap-space-4xl` | `primitive.spacing.1600` |
+| `semantic.size.control.sm` | `h-size-control-sm` | `primitive.spacing.800` |
+| `semantic.size.control.md` | `h-size-control-md` | `primitive.spacing.1000` |
+| `semantic.size.control.lg` | `h-size-control-lg` | `primitive.spacing.1200` |
+| `semantic.size.icon.sm` | `size-icon-sm` | `primitive.spacing.400` |
+| `semantic.size.icon.md` | `size-icon-md` | `primitive.spacing.500` |
+| `semantic.size.icon.lg` | `size-icon-lg` | `primitive.spacing.600` |
+| `semantic.size.icon-box.md` | `size-icon-box-md` | `primitive.spacing.1000` |
 | `semantic.radius.none` | `rounded-radius-none` | `primitive.radius.0` |
 | `semantic.radius.sm` | `rounded-radius-sm` | `primitive.radius.100` |
 | `semantic.radius.md` | `rounded-radius-md` | `primitive.radius.200` |
@@ -154,6 +161,12 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.button.padding-x.sm` | `px-button-padding-x-sm` | `semantic.space.md` |
 | `component.button.padding-x.md` | `px-button-padding-x-md` | `semantic.space.lg` |
 | `component.button.padding-x.lg` | `px-button-padding-x-lg` | `semantic.space.xl` |
+| `component.button.height.sm` | `h-button-height-sm` | `semantic.size.control.sm` |
+| `component.button.height.md` | `h-button-height-md` | `semantic.size.control.md` |
+| `component.button.height.lg` | `h-button-height-lg` | `semantic.size.control.lg` |
+| `component.button.icon-size.sm` | `size-button-icon-size-sm` | `semantic.size.icon.sm` |
+| `component.button.icon-size.md` | `size-button-icon-size-md` | `semantic.size.icon.md` |
+| `component.button.icon-size.lg` | `size-button-icon-size-lg` | `semantic.size.icon.md` |
 | `component.button.gap` | `gap-button-gap` | `semantic.space.sm` |
 | `component.button.font-family` | `font-button-font-family` | `semantic.font-family.default` |
 | `component.button.font-size.sm` | `text-button-font-size-sm` | `semantic.typography.label.font-size` |
@@ -189,6 +202,10 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.input.field.focus-offset` | `outline-offset-input-field-focus-offset` | `semantic.space.2xs` |
 | `component.input.field.radius` | `rounded-input-field-radius` | `semantic.radius.md` |
 | `component.input.field.padding-x` | `px-input-field-padding-x` | `semantic.space.md` |
+| `component.input.field.height.sm` | `h-input-field-height-sm` | `semantic.size.control.sm` |
+| `component.input.field.height.md` | `h-input-field-height-md` | `semantic.size.control.md` |
+| `component.input.field.height.lg` | `h-input-field-height-lg` | `semantic.size.control.lg` |
+| `component.input.field.icon-size` | `size-input-field-icon-size` | `semantic.size.icon.md` |
 | `component.input.field.gap` | `gap-input-field-gap` | `semantic.space.sm` |
 | `component.input.field.font-size.sm` | `text-input-field-font-size-sm` | `semantic.typography.label.font-size` |
 | `component.input.field.font-size.md` | `text-input-field-font-size-md` | `semantic.typography.label.font-size` |
@@ -201,6 +218,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.input.message.text.error.default.default` | `text-input-message-text-error` | `semantic.color.text.error.default.default` |
 | `component.input.message.icon.error.default.default` | `text-input-message-icon-error` | `semantic.color.icon.error.default.default` |
 | `component.input.message.gap` | `gap-input-message-gap` | `semantic.space.sm` |
+| `component.input.message.icon-size` | `size-input-message-icon-size` | `semantic.size.icon.sm` |
 | `component.input.message.font-size` | `text-input-message-font-size` | `semantic.typography.label.font-size` |
 | `component.input.message.line-height` | `leading-input-message-line-height` | `semantic.typography.label.line-height` |
 | `component.input.message.font-weight` | `font-input-message-font-weight` | `semantic.typography.body.font-weight` |
@@ -237,6 +255,8 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.card.icon-box.background.brand.subtle.default` | `bg-card-icon-box-background-brand-subtle` | `semantic.color.background.brand.subtle.default` |
 | `component.card.icon-box.icon.brand.default.default` | `text-card-icon-box-icon-brand` | `semantic.color.icon.brand.default.default` |
 | `component.card.icon-box.radius` | `rounded-card-icon-box-radius` | `semantic.radius.md` |
+| `component.card.icon-box.size` | `size-card-icon-box-size` | `semantic.size.icon-box.md` |
+| `component.card.icon-box.icon-size` | `size-card-icon-box-icon-size` | `semantic.size.icon.lg` |
 | `component.card.footer.gap` | `gap-card-footer-gap` | `semantic.space.sm` |
 
 ### Badge
@@ -269,6 +289,8 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.badge.padding-x.md` | `px-badge-padding-x-md` | `semantic.space.md` |
 | `component.badge.padding-y.sm` | `py-badge-padding-y-sm` | `semantic.space.2xs` |
 | `component.badge.padding-y.md` | `py-badge-padding-y-md` | `semantic.space.xs` |
+| `component.badge.icon-size.sm` | `size-badge-icon-size-sm` | `semantic.size.icon.sm` |
+| `component.badge.icon-size.md` | `size-badge-icon-size-md` | `semantic.size.icon.sm` |
 | `component.badge.gap` | `gap-badge-gap` | `semantic.space.xs` |
 | `component.badge.font-family` | `font-badge-font-family` | `semantic.font-family.default` |
 | `component.badge.font-size.sm` | `text-badge-font-size-sm` | `semantic.typography.caption.font-size` |
