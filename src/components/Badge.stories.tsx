@@ -4,6 +4,7 @@ import {
   IconCheck,
   IconInfoCircle,
 } from '@tabler/icons-react'
+import { recorrerConTab } from '../stories/teclado/recorrer'
 import { Badge } from './index'
 
 const meta = {
@@ -59,4 +60,11 @@ export const ConIcono: Story = {
       </Badge>
     </div>
   ),
+}
+
+export const Teclado: Story = {
+  args: { variant: 'success', icon: IconCheck, children: 'Tomada' },
+  play: async ({ canvasElement, step }) => {
+    await step('No es interactivo: Tab no para en él', () => recorrerConTab(canvasElement, []))
+  },
 }

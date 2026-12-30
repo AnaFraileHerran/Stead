@@ -3,13 +3,13 @@ import type { ComponentProps } from 'react'
 
 const variants = {
   primary:
-    'bg-button-background-brand text-button-text-brand-inverted hover:bg-button-background-brand-hover active:bg-button-background-brand-pressed disabled:bg-button-background-neutral-disabled',
+    'bg-button-background-brand text-button-text-brand-inverted hover:bg-button-background-brand-hover active:bg-button-background-brand-pressed aria-disabled:bg-button-background-neutral-disabled',
   secondary:
-    'border-button-border-width-default border-button-border-neutral-strong bg-button-background-neutral text-button-text-neutral hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed disabled:border-button-border-neutral-strong-disabled disabled:bg-button-background-neutral-disabled',
+    'border-button-border-width-default border-button-border-neutral-strong bg-button-background-neutral text-button-text-neutral hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed aria-disabled:border-button-border-neutral-strong-disabled aria-disabled:bg-button-background-neutral-disabled',
   ghost:
     'text-button-text-brand hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed',
   danger:
-    'bg-button-background-error text-button-text-error-inverted hover:bg-button-background-error-hover active:bg-button-background-error-pressed disabled:bg-button-background-neutral-disabled',
+    'bg-button-background-error text-button-text-error-inverted hover:bg-button-background-error-hover active:bg-button-background-error-pressed aria-disabled:bg-button-background-neutral-disabled',
 }
 
 const iconColors = {
@@ -39,7 +39,7 @@ export type ButtonProps = ComponentProps<'button'> & {
   iconLeft?: Icon
   /** Icono de Tabler después del texto. */
   iconRight?: Icon
-  /** Muestra un indicador de carga y bloquea el botón. */
+  /** Muestra un indicador de carga y bloquea el botón, que conserva el foco del teclado. */
   loading?: boolean
   /** Ocupa todo el ancho disponible. */
   fullWidth?: boolean
@@ -54,19 +54,23 @@ export function Button({
   fullWidth = false,
   disabled,
   type = 'button',
+  onClick,
   className = '',
   children,
   ...props
 }: ButtonProps) {
   const IconLeft = loading ? IconLoader2 : iconLeft
-  const iconClass = `shrink-0 ${iconSizes[size]} ${iconColors[variant]} group-disabled/button:text-button-icon-neutral-disabled`
+  const iconClass = `shrink-0 ${iconSizes[size]} ${iconColors[variant]} group-aria-disabled/button:text-button-icon-neutral-disabled`
 
   return (
     <button
       type={type}
-      disabled={disabled || loading}
+      disabled={disabled}
+      // Mientras carga no se usa «disabled», que le quitaría el foco a quien lo acaba de pulsar con el teclado.
+      aria-disabled={disabled || loading || undefined}
       aria-busy={loading || undefined}
-      className={`group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-button-gap rounded-button-radius font-button-font-family font-button-font-weight whitespace-nowrap transition-colors focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus disabled:pointer-events-none disabled:text-button-text-neutral-disabled ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-button-gap rounded-button-radius font-button-font-family font-button-font-weight whitespace-nowrap transition-colors focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus aria-disabled:pointer-events-none aria-disabled:text-button-text-neutral-disabled ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      onClick={loading ? (evento) => evento.preventDefault() : onClick}
       {...props}
     >
       {IconLeft && (
