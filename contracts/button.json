@@ -1,0 +1,226 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Button",
+  "file": "src/components/Button.tsx",
+  "import": "import { Button } from '../components'",
+  "purpose": "Lanza una acción, como «Pedir cita» o «Marcar toma». Su variante dice la importancia de la acción.",
+  "neverUseFor": [
+    "Ir a otra pantalla o a otra web: eso es un enlace, y Stead DS aún no tiene ese componente. Hay que proponerlo.",
+    "Mostrar un estado que no se puede pulsar: para eso está Badge.",
+    "La variante danger, en acciones que no borran ni anulan nada: se usa primary o secondary."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Texto del botón. Es obligatorio, salvo que el botón sea solo un icono y lleve aria-label.",
+      "inherited": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre que lee el lector de pantalla. Es obligatorio si el botón no tiene texto.",
+      "inherited": true
+    },
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "default": "primary",
+      "required": false,
+      "description": "Importancia de la acción.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño del botón: cambia el alto, el texto, el icono y el espacio a los lados.",
+      "inherited": false
+    },
+    {
+      "name": "iconLeft",
+      "type": "Icon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler antes del texto. Mientras carga, lo sustituye el indicador de carga.",
+      "inherited": false
+    },
+    {
+      "name": "iconRight",
+      "type": "Icon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler después del texto.",
+      "inherited": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Muestra un indicador de carga y bloquea el botón, que conserva el foco del teclado.",
+      "inherited": false
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Ocupa todo el ancho disponible.",
+      "inherited": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactiva el botón: no se puede pulsar y Tab se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "default": "button",
+      "required": false,
+      "description": "Qué hace dentro de un formulario. Para enviarlo, submit.",
+      "inherited": true
+    },
+    {
+      "name": "onClick",
+      "type": "(event: MouseEvent) => void",
+      "default": null,
+      "required": false,
+      "description": "Lo que pasa al pulsarlo. Mientras carga no se ejecuta.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra. Las pantallas no la usan: para colocar el componente, se mete en una caja de maquetación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      "hover",
+      "pressed",
+      "focus"
+    ],
+    "authored": [
+      "loading",
+      "disabled"
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "button",
+      "optional": false,
+      "description": "La píldora que se pulsa. Lleva el fondo, el borde y el anillo de foco."
+    },
+    {
+      "part": "icon-left",
+      "element": "svg",
+      "optional": true,
+      "description": "Icono antes del texto, con iconLeft. Mientras carga es el indicador de carga, aunque no haya iconLeft."
+    },
+    {
+      "part": "text",
+      "element": "texto",
+      "optional": true,
+      "description": "Lo que dice el botón. Solo falta si es un botón de solo icono."
+    },
+    {
+      "part": "icon-right",
+      "element": "svg",
+      "optional": true,
+      "description": "Icono después del texto, con iconRight."
+    }
+  ],
+  "tokens": [
+    "component.button.background.brand.default.default",
+    "component.button.background.brand.default.hover",
+    "component.button.background.brand.default.pressed",
+    "component.button.background.neutral.default.default",
+    "component.button.background.neutral.default.hover",
+    "component.button.background.neutral.default.pressed",
+    "component.button.background.neutral.default.disabled",
+    "component.button.background.error.default.default",
+    "component.button.background.error.default.hover",
+    "component.button.background.error.default.pressed",
+    "component.button.text.brand.default.default",
+    "component.button.text.brand.inverted.default",
+    "component.button.text.neutral.default.default",
+    "component.button.text.neutral.default.disabled",
+    "component.button.text.error.inverted.default",
+    "component.button.icon.brand.default.default",
+    "component.button.icon.brand.inverted.default",
+    "component.button.icon.neutral.default.default",
+    "component.button.icon.neutral.default.disabled",
+    "component.button.icon.error.inverted.default",
+    "component.button.border.neutral.strong.default",
+    "component.button.border.neutral.strong.disabled",
+    "component.button.border.focus.default.default",
+    "component.button.border-width.default",
+    "component.button.border-width.focus",
+    "component.button.focus-offset",
+    "component.button.elevation.focus",
+    "component.button.radius",
+    "component.button.padding-x.sm",
+    "component.button.padding-x.md",
+    "component.button.padding-x.lg",
+    "component.button.height.sm",
+    "component.button.height.md",
+    "component.button.height.lg",
+    "component.button.icon-size.sm",
+    "component.button.icon-size.md",
+    "component.button.icon-size.lg",
+    "component.button.gap",
+    "component.button.font-family",
+    "component.button.font-size.sm",
+    "component.button.font-size.md",
+    "component.button.font-size.lg",
+    "component.button.line-height.sm",
+    "component.button.line-height.md",
+    "component.button.line-height.lg",
+    "component.button.font-weight"
+  ],
+  "a11y": {
+    "role": "button",
+    "keyboard": [
+      "Tab: lleva el foco al botón, también mientras carga. Se salta el desactivado.",
+      "Mayús + Tab: vuelve al anterior.",
+      "Enter: pulsa el botón. Mientras carga no hace nada.",
+      "Espacio: pulsa el botón. Mientras carga no hace nada."
+    ],
+    "notes": [
+      "Si es solo un icono, lleva aria-label. Dice qué hace («Borrar receta»), no qué se ve («Papelera»).",
+      "Sus iconos son decorativos y están ocultos al lector de pantalla: lo que signifiquen tiene que estar en el texto o en el aria-label.",
+      "El foco se ve con el anillo doble: por dentro el token de foco y por fuera uno blanco.",
+      "Mientras carga lleva aria-busy y aria-disabled, y conserva el foco.",
+      "Sus colores pasan en docs/contraste.md, también el texto y el icono desactivados. El borde desactivado no se mide: WCAG no lo exige. La variante ghost no tiene fondo propio: va siempre sobre un fondo claro.",
+      "El panel de accesibilidad de Storybook no marca ningún fallo en sus historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir la variante, el tamaño, el texto y los iconos de Tabler con sus props.",
+      "Colocarlo en la pantalla con una caja de maquetación, sin pasarle className."
+    ],
+    "mustEscalateToDS": [
+      "Una variante, un tamaño o un estado nuevos.",
+      "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía.",
+      "Un componente nuevo que haga falta en su lugar, como un enlace."
+    ]
+  }
+}

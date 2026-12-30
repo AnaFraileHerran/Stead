@@ -1,0 +1,207 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Card",
+  "file": "src/components/Card.tsx",
+  "import": "import { Card } from '../components'",
+  "purpose": "Agrupa la información y las acciones de una sola cosa, como un medicamento o una cita.",
+  "neverUseFor": [
+    "Hacer que se pulse la tarjeta entera: no es interactiva y no se llega a ella con el teclado. La acción va en un Button, en footer.",
+    "La cabecera de una pantalla: Stead DS aún no tiene ese componente. Hay que proponerlo.",
+    "Los mensajes de una conversación: Stead DS aún no tiene ese componente. Hay que proponerlo."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "El contenido de la tarjeta, debajo de la cabecera.",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Título de la tarjeta. Es un encabezado. Sustituye al title de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "required": false,
+      "description": "Nivel de encabezado del título (2 es h2). No cambia cómo se ve.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto corto debajo del título.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'outlined' | 'elevated' | 'subtle'",
+      "default": "outlined",
+      "required": false,
+      "description": "Cómo se separa del fondo: con borde, con sombra o con un fondo suave.",
+      "inherited": false
+    },
+    {
+      "name": "padding",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Espacio interior.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "Icon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler junto al título. Es decorativo.",
+      "inherited": false
+    },
+    {
+      "name": "aside",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Elemento arriba a la derecha, por ejemplo un Badge. Si no cabe, baja a la línea siguiente.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Zona inferior, por ejemplo para botones.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra. Las pantallas no la usan: para colocar el componente, se mete en una caja de maquetación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "La caja de la tarjeta. Lleva el fondo, el borde o la sombra."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": true,
+      "description": "Agrupa el icono, el título, la descripción y aside. Aparece si hay alguno."
+    },
+    {
+      "part": "icon-box",
+      "element": "span",
+      "optional": true,
+      "description": "La caja de color con el icono dentro, con icon."
+    },
+    {
+      "part": "title",
+      "element": "h3",
+      "optional": true,
+      "description": "El título. headingLevel lo cambia de h2 a h6."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "El texto corto debajo del título."
+    },
+    {
+      "part": "aside",
+      "element": "div",
+      "optional": true,
+      "description": "El hueco de arriba a la derecha."
+    },
+    {
+      "part": "content",
+      "element": "contenido libre",
+      "optional": true,
+      "description": "Lo que se mete dentro de la tarjeta, con children."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "El hueco de abajo, para las acciones."
+    }
+  ],
+  "tokens": [
+    "component.card.background.neutral.default.default",
+    "component.card.background.neutral.subtle.default",
+    "component.card.background.neutral.raised.default",
+    "component.card.text.neutral.default.default",
+    "component.card.border.neutral.default.default",
+    "component.card.border-width",
+    "component.card.radius",
+    "component.card.elevation",
+    "component.card.padding.sm",
+    "component.card.padding.md",
+    "component.card.padding.lg",
+    "component.card.gap",
+    "component.card.font-family",
+    "component.card.font-size",
+    "component.card.line-height",
+    "component.card.font-weight",
+    "component.card.header.gap",
+    "component.card.title.text.neutral.default.default",
+    "component.card.title.font-size",
+    "component.card.title.line-height",
+    "component.card.title.font-weight",
+    "component.card.description.text.neutral.subtle.default",
+    "component.card.description.font-size",
+    "component.card.description.line-height",
+    "component.card.description.font-weight",
+    "component.card.icon-box.background.brand.subtle.default",
+    "component.card.icon-box.icon.brand.default.default",
+    "component.card.icon-box.radius",
+    "component.card.icon-box.size",
+    "component.card.icon-box.icon-size",
+    "component.card.footer.gap"
+  ],
+  "a11y": {
+    "role": "generic",
+    "keyboard": [],
+    "notes": [
+      "No es interactiva: Tab para solo en lo que lleva dentro, como los botones de footer, en el orden en que se ve.",
+      "El título es un encabezado. headingLevel se elige por el orden de la pantalla: uno más que el encabezado que tiene encima.",
+      "El icono es decorativo y está oculto al lector de pantalla: lo que signifique tiene que estar también en el texto.",
+      "Sus colores de texto e icono pasan en docs/contraste.md. El borde no se mide, porque es decorativo.",
+      "El panel de accesibilidad de Storybook no marca ningún fallo en sus historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir la variante, el espacio interior, los textos y el icono de Tabler con sus props.",
+      "Decidir qué componentes de Stead DS van en children, aside y footer.",
+      "Colocarlo en la pantalla con una caja de maquetación, sin pasarle className."
+    ],
+    "mustEscalateToDS": [
+      "Una variante o un espacio interior nuevos.",
+      "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía.",
+      "Que la tarjeta entera se pueda pulsar."
+    ]
+  }
+}
