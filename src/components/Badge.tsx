@@ -1,5 +1,5 @@
 import type { Icon } from '@tabler/icons-react'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 const variants = {
   neutral:
@@ -30,10 +30,12 @@ const sizes = {
 const iconSizes = { sm: 'size-badge-icon-size-sm', md: 'size-badge-icon-size-md' }
 
 export type BadgeProps = ComponentProps<'span'> & {
+  /** Texto de la etiqueta. Es obligatorio: el icono solo no lo lee el lector de pantalla. */
+  children: ReactNode
   /** Variante según lo que comunica: información, éxito, aviso o peligro. */
   variant?: keyof typeof variants
   size?: keyof typeof sizes
-  /** Icono de Tabler antes del texto. */
+  /** Icono de Tabler antes del texto. Es decorativo: el texto ya dice lo que significa. */
   icon?: Icon
 }
 
