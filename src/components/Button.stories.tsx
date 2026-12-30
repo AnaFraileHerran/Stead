@@ -93,6 +93,15 @@ function BotonQueCarga({ onClick }: ButtonProps) {
   )
 }
 
+/**
+ * **Prueba de teclado.** Recorre los botones con Tab y comprueba que:
+ * - el foco pasa por las cuatro variantes y por el botón que se pone a cargar, en orden, y se salta el desactivado;
+ * - en cada uno se ve el anillo de foco doble;
+ * - Enter y Espacio lo pulsan;
+ * - al ponerse a cargar conserva el foco y no se puede volver a pulsar.
+ *
+ * El resultado está en la pestaña «Interactions».
+ */
 export const Teclado: Story = {
   args: { onClick: fn() },
   render: ({ onClick }) => (

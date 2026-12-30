@@ -86,6 +86,13 @@ export const Estrecha: Story = {
   },
 }
 
+/**
+ * **Prueba de teclado.** Recorre la tarjeta con Tab y comprueba que:
+ * - el foco pasa solo por los botones de dentro, en orden, y no por la tarjeta;
+ * - en cada uno se ve el anillo de foco doble.
+ *
+ * El resultado está en la pestaña «Interactions».
+ */
 export const Teclado: Story = {
   args: {
     icon: IconPill,
