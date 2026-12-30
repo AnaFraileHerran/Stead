@@ -12,6 +12,9 @@ const meta = {
   argTypes: {
     size: { options: ['sm', 'md', 'lg'] },
     icon: { control: false },
+    // No se pueden usar: el nombre del campo es su label.
+    'aria-label': { table: { disable: true } },
+    'aria-labelledby': { table: { disable: true } },
   },
 } satisfies Meta<typeof Input>
 

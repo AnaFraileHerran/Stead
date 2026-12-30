@@ -1,5 +1,5 @@
 import { IconLoader2, type Icon } from '@tabler/icons-react'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 const variants = {
   primary:
@@ -31,11 +31,16 @@ const iconSizes = {
   lg: 'size-button-icon-size-lg',
 }
 
-export type ButtonProps = ComponentProps<'button'> & {
+/** Un botón tiene siempre un nombre que lee el lector de pantalla: su texto o, si es solo un icono, su aria-label. */
+type Nombre =
+  | { children: ReactNode; 'aria-label'?: string }
+  | { children?: never; 'aria-label': string }
+
+export type ButtonProps = Omit<ComponentProps<'button'>, 'children' | 'aria-label'> & Nombre & {
   /** Importancia de la acción. */
   variant?: keyof typeof variants
   size?: keyof typeof sizes
-  /** Icono de Tabler antes del texto. */
+  /** Icono de Tabler antes del texto. Si el botón es solo este icono, lleva también `aria-label`. */
   iconLeft?: Icon
   /** Icono de Tabler después del texto. */
   iconRight?: Icon
