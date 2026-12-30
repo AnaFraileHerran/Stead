@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconCalendar, IconMail } from '@tabler/icons-react'
+import { expect, userEvent } from 'storybook/test'
+import { recorrerConTab } from '../stories/teclado/recorrer'
 import { Input } from './index'
 
 const meta = {
@@ -60,4 +62,28 @@ export const ConIcono: Story = {
       />
     </div>
   ),
+}
+
+export const Teclado: Story = {
+  render: () => (
+    <div className="grid max-w-sm gap-5">
+      <Input label="Nombre" placeholder="Escribe tu nombre" />
+      <Input label="Correo" icon={IconMail} placeholder="nombre@ejemplo.com" />
+      <Input label="Fecha" defaultValue="32/01/2027" error="Esta fecha no existe. Revisa el día." />
+      <Input label="Número de historia" defaultValue="000123" disabled />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement, step }) => {
+    const campo = (name: string) => canvas.getByRole('textbox', { name })
+
+    await step('Tab para en cada campo, salvo en el desactivado, y el foco se ve', () =>
+      recorrerConTab(canvasElement, ['Nombre', 'Correo', 'Fecha'].map(campo)),
+    )
+
+    await step('Se puede escribir en el campo que tiene el foco', async () => {
+      campo('Nombre').focus()
+      await userEvent.keyboard('Ana')
+      await expect(campo('Nombre')).toHaveValue('Ana')
+    })
+  },
 }

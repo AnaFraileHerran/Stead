@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconArrowRight, IconPlus } from '@tabler/icons-react'
-import { Button } from './index'
+import { useState } from 'react'
+import { expect, fn, userEvent } from 'storybook/test'
+import { recorrerConTab } from '../stories/teclado/recorrer'
+import { Button, type ButtonProps } from './index'
 
 const meta = {
   title: 'Componentes/Button',
@@ -72,4 +75,61 @@ export const Estados: Story = {
 export const AnchoCompleto: Story = {
   name: 'Ancho completo',
   args: { fullWidth: true },
+}
+
+/** Un botón que se pone a cargar al pulsarlo, como al guardar una toma. */
+function BotonQueCarga({ onClick }: ButtonProps) {
+  const [cargando, setCargando] = useState(false)
+  return (
+    <Button
+      loading={cargando}
+      onClick={(evento) => {
+        onClick?.(evento)
+        setCargando(true)
+      }}
+    >
+      Marcar toma
+    </Button>
+  )
+}
+
+export const Teclado: Story = {
+  args: { onClick: fn() },
+  render: ({ onClick }) => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button onClick={onClick}>Pedir cita</Button>
+      <Button variant="secondary">Ver análisis</Button>
+      <Button variant="ghost">Cancelar</Button>
+      <Button variant="danger">Borrar receta</Button>
+      <Button disabled>Desactivado</Button>
+      <BotonQueCarga onClick={onClick} />
+    </div>
+  ),
+  play: async ({ args, canvas, canvasElement, step }) => {
+    const boton = (name: string) => canvas.getByRole('button', { name })
+
+    await step('Tab para en cada botón, salvo en el desactivado, y el foco se ve', () =>
+      recorrerConTab(
+        canvasElement,
+        ['Pedir cita', 'Ver análisis', 'Cancelar', 'Borrar receta', 'Marcar toma'].map(boton),
+      ),
+    )
+
+    await step('Enter y Espacio pulsan el botón', async () => {
+      boton('Pedir cita').focus()
+      await userEvent.keyboard('{Enter}')
+      await userEvent.keyboard(' ')
+      await expect(args.onClick).toHaveBeenCalledTimes(2)
+    })
+
+    await step('Al ponerse a cargar, el botón conserva el foco y no se puede volver a pulsar', async () => {
+      boton('Marcar toma').focus()
+      await userEvent.keyboard('{Enter}')
+      await expect(boton('Marcar toma')).toHaveAttribute('aria-busy', 'true')
+      await expect(boton('Marcar toma')).toHaveFocus()
+      await userEvent.keyboard('{Enter}')
+      await userEvent.keyboard(' ')
+      await expect(args.onClick).toHaveBeenCalledTimes(3)
+    })
+  },
 }

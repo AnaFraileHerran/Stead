@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconPill } from '@tabler/icons-react'
+import { recorrerConTab } from '../stories/teclado/recorrer'
 import { Badge, Button, Card } from './index'
 
 const meta = {
@@ -82,5 +83,29 @@ export const Estrecha: Story = {
     icon: IconPill,
     aside: <Badge variant="warning">Caduca pronto</Badge>,
     className: 'max-w-60',
+  },
+}
+
+export const Teclado: Story = {
+  args: {
+    icon: IconPill,
+    aside: <Badge variant="success">Al día</Badge>,
+    footer: (
+      <>
+        <Button size="sm">Marcar toma</Button>
+        <Button size="sm" variant="secondary">
+          Ver receta
+        </Button>
+      </>
+    ),
+    className: 'max-w-sm',
+  },
+  play: async ({ canvas, canvasElement, step }) => {
+    await step('Tab para solo en los botones de dentro, no en la tarjeta, y el foco se ve', () =>
+      recorrerConTab(
+        canvasElement,
+        ['Marcar toma', 'Ver receta'].map((name) => canvas.getByRole('button', { name })),
+      ),
+    )
   },
 }
