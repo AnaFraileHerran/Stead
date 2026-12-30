@@ -1,0 +1,140 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Badge",
+  "file": "src/components/Badge.tsx",
+  "import": "import { Badge } from '../components'",
+  "purpose": "Etiqueta corta que dice el estado de algo, como «Tomada», «Olvidada» o «Caduca pronto».",
+  "neverUseFor": [
+    "Lanzar una acción o filtrar: no es interactivo. Para una acción, Button.",
+    "Dar un estado solo con el color o con un icono: siempre lleva texto.",
+    "Mensajes largos: el texto va en una sola línea y no se parte."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Texto de la etiqueta.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "neutral",
+      "required": false,
+      "description": "Lo que comunica: neutro, información, éxito, aviso o peligro.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "sm",
+      "required": false,
+      "description": "Tamaño de la etiqueta: cambia el texto y el espacio interior.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "Icon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler antes del texto. Es decorativo.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra. Las pantallas no la usan: para colocar el componente, se mete en una caja de maquetación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "span",
+      "optional": false,
+      "description": "La píldora. Lleva el fondo y el borde."
+    },
+    {
+      "part": "icon",
+      "element": "svg",
+      "optional": true,
+      "description": "Icono antes del texto, con icon."
+    },
+    {
+      "part": "text",
+      "element": "texto",
+      "optional": false,
+      "description": "Lo que dice la etiqueta."
+    }
+  ],
+  "tokens": [
+    "component.badge.background.neutral.subtle.default",
+    "component.badge.background.info.subtle.default",
+    "component.badge.background.success.subtle.default",
+    "component.badge.background.warning.subtle.default",
+    "component.badge.background.error.subtle.default",
+    "component.badge.text.neutral.default.default",
+    "component.badge.text.info.default.default",
+    "component.badge.text.success.default.default",
+    "component.badge.text.warning.default.default",
+    "component.badge.text.error.default.default",
+    "component.badge.icon.neutral.default.default",
+    "component.badge.icon.info.default.default",
+    "component.badge.icon.success.default.default",
+    "component.badge.icon.warning.default.default",
+    "component.badge.icon.error.default.default",
+    "component.badge.border.neutral.default.default",
+    "component.badge.border.info.subtle.default",
+    "component.badge.border.success.subtle.default",
+    "component.badge.border.warning.subtle.default",
+    "component.badge.border.error.subtle.default",
+    "component.badge.border-width",
+    "component.badge.radius",
+    "component.badge.padding-x.sm",
+    "component.badge.padding-x.md",
+    "component.badge.padding-y.sm",
+    "component.badge.padding-y.md",
+    "component.badge.icon-size.sm",
+    "component.badge.icon-size.md",
+    "component.badge.gap",
+    "component.badge.font-family",
+    "component.badge.font-size.sm",
+    "component.badge.font-size.md",
+    "component.badge.line-height.sm",
+    "component.badge.line-height.md",
+    "component.badge.font-weight"
+  ],
+  "a11y": {
+    "role": "generic",
+    "keyboard": [],
+    "notes": [
+      "No es interactivo: Tab no para en él.",
+      "El texto dice el estado por sí solo: el color y el icono solo lo refuerzan.",
+      "El icono es decorativo y está oculto al lector de pantalla.",
+      "Sus colores de texto e icono pasan en docs/contraste.md. El borde no se mide, porque es decorativo.",
+      "El panel de accesibilidad de Storybook no marca ningún fallo en sus historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir la variante, el tamaño, el texto y el icono de Tabler con sus props.",
+      "Colocarlo en la pantalla con una caja de maquetación, sin pasarle className."
+    ],
+    "mustEscalateToDS": [
+      "Una variante o un tamaño nuevos.",
+      "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía.",
+      "Que se pueda pulsar o cerrar."
+    ]
+  }
+}
