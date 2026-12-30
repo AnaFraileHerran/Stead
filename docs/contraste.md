@@ -8,25 +8,16 @@ El contraste de cada color con todos los fondos sobre los que puede ir, según l
 
 | Regla | Mínimo | Parejas | Pasan | No pasan | La más justa |
 |---|---|---|---|---|---|
-| Texto normal sobre fondos claros | 4,5:1 | 96 | 88 | 8 | 3,86:1 |
+| Texto normal sobre fondos claros | 4,5:1 | 96 | 96 | 0 | 5,79:1 |
 | Texto inverted sobre fondos fuertes | 4,5:1 | 60 | 60 | 0 | 4,52:1 |
 | Bordes sobre fondos claros | 3:1 | 84 | 84 | 0 | 3,86:1 |
 | Iconos normales sobre fondos claros | 3:1 | 96 | 96 | 0 | 3,86:1 |
 | Iconos inverted sobre fondos fuertes | 3:1 | 60 | 60 | 0 | 4,52:1 |
-| **Total** | | **396** | **388** | **8** | |
+| **Total** | | **396** | **396** | **0** | |
 
 ## Parejas que no pasan
 
-| Color | Fondo | Contraste | Mínimo | |
-|---|---|---|---|---|
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.default.hover` (slate.100) | 4,35:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.default.pressed` (slate.200) | 3,86:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.default.disabled` (slate.100) | 4,35:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.subtle.default` (slate.100) | 4,35:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.strong.default` (slate.200) | 3,86:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.info.subtle.default` (blue.50) | 4,38:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.warning.subtle.default` (orange.50) | 4,49:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.error.subtle.default` (red.50) | 4,35:1 | 4,5:1 | ❌ |
+Ninguna.
 
 ## Todas las parejas
 
@@ -46,18 +37,18 @@ El contraste de cada color con todos los fondos sobre los que puede ir, según l
 | `color.text.neutral.default.default` (slate.900) | `color.background.success.subtle.default` (green.50) | 17,03:1 | 4,5:1 | ✅ |
 | `color.text.neutral.default.default` (slate.900) | `color.background.warning.subtle.default` (orange.50) | 16,79:1 | 4,5:1 | ✅ |
 | `color.text.neutral.default.default` (slate.900) | `color.background.error.subtle.default` (red.50) | 16,30:1 | 4,5:1 | ✅ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.default.default` (slate.50) | 4,55:1 | 4,5:1 | ✅ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.default.hover` (slate.100) | 4,35:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.default.pressed` (slate.200) | 3,86:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.default.disabled` (slate.100) | 4,35:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.subtle.default` (slate.100) | 4,35:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.strong.default` (slate.200) | 3,86:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.neutral.raised.default` (white) | 4,76:1 | 4,5:1 | ✅ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.brand.subtle.default` (brand.50) | 4,53:1 | 4,5:1 | ✅ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.info.subtle.default` (blue.50) | 4,38:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.success.subtle.default` (green.50) | 4,55:1 | 4,5:1 | ✅ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.warning.subtle.default` (orange.50) | 4,49:1 | 4,5:1 | ❌ |
-| `color.text.neutral.default.disabled` (slate.500) | `color.background.error.subtle.default` (red.50) | 4,35:1 | 4,5:1 | ❌ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.neutral.default.default` (slate.50) | 7,25:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.neutral.default.hover` (slate.100) | 6,92:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.neutral.default.pressed` (slate.200) | 6,15:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.neutral.default.disabled` (slate.100) | 6,92:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.neutral.subtle.default` (slate.100) | 6,92:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.neutral.strong.default` (slate.200) | 6,15:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.neutral.raised.default` (white) | 7,58:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.brand.subtle.default` (brand.50) | 7,20:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.info.subtle.default` (blue.50) | 6,97:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.success.subtle.default` (green.50) | 7,25:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.warning.subtle.default` (orange.50) | 7,14:1 | 4,5:1 | ✅ |
+| `color.text.neutral.default.disabled` (slate.600) | `color.background.error.subtle.default` (red.50) | 6,93:1 | 4,5:1 | ✅ |
 | `color.text.neutral.subtle.default` (slate.600) | `color.background.neutral.default.default` (slate.50) | 7,25:1 | 4,5:1 | ✅ |
 | `color.text.neutral.subtle.default` (slate.600) | `color.background.neutral.default.hover` (slate.100) | 6,92:1 | 4,5:1 | ✅ |
 | `color.text.neutral.subtle.default` (slate.600) | `color.background.neutral.default.pressed` (slate.200) | 6,15:1 | 4,5:1 | ✅ |
