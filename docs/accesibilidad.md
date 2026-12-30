@@ -1,8 +1,10 @@
-# Accesibilidad
+# Accesibilidad en Stead DS
 
-La accesibilidad engloba muchos criterios, y Stead DS cubre estos seis: contraste, navegación por teclado, nombre accesible, lectura con lector de pantalla, zona táctil mínima y no depender solo del color.
+La accesibilidad engloba muchos criterios, que hacen que una interfaz se pueda usar sea cual sea la forma de acceder a ella. Stead DS cubre estos seis: **contraste**, **navegación por teclado**, **nombre accesible**, **lectura con lector de pantalla**, **zona táctil mínima** y **no depender solo del color**. Al final hay una [tabla con los que no cubre esta guía](#qué-no-se-cubre).
 
-Lo que queda fuera está en la [tabla del final](#qué-no-se-cubre).
+Cada regla tiene un ejemplo correcto (✅), uno incorrecto (❌) y una lista para comprobarla en cada componente y en cada pantalla.
+
+> **WCAG 2.2** son las pautas internacionales de accesibilidad web. Tienen tres niveles: A, AA y AAA. Stead DS se compromete con el **AA**, el que suelen pedir las normas legales (ver el [ADR-001](adr/001-alcance.md)).
 
 ## 1. Contraste
 
