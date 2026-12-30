@@ -51,7 +51,7 @@ export function Input({
       </label>
 
       <div
-        className={`flex items-center rounded-input-field-radius border-input-field-border-width-default bg-input-field-background-neutral has-focus-visible:outline-input-field-border-width-focus has-focus-visible:outline-offset-input-field-focus-offset has-focus-visible:outline-input-field-border-focus has-disabled:bg-input-field-background-neutral-disabled ${sizes[size]} ${error ? 'border-input-field-border-error' : 'border-input-field-border-neutral-strong'}`}
+        className={`flex items-center rounded-input-field-radius border-input-field-border-width-default bg-input-field-background-neutral has-focus-visible:outline-input-field-border-width-focus has-focus-visible:outline-offset-input-field-focus-offset has-focus-visible:outline-input-field-border-focus has-focus-visible:shadow-input-field-elevation-focus has-disabled:bg-input-field-background-neutral-disabled ${sizes[size]} ${error ? 'border-input-field-border-error' : 'border-input-field-border-neutral-strong'}`}
       >
         {LeadingIcon && (
           // Es una etiqueta para que, al pulsar el icono, se active el campo.

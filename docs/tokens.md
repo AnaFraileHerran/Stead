@@ -75,7 +75,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `semantic.color.border.warning.subtle.default` | `border-border-warning-subtle` | `primitive.color.orange.200` |
 | `semantic.color.border.error.default.default` | `border-border-error` | `primitive.color.red.700` |
 | `semantic.color.border.error.subtle.default` | `border-border-error-subtle` | `primitive.color.red.200` |
-| `semantic.color.border.focus.default.default` | `outline-border-focus` | `primitive.color.brand.800` |
+| `semantic.color.border.focus.default.default` | `outline-border-focus` | `primitive.color.brand.900` |
 | `semantic.typography.display.font-size` | `text-display` | `primitive.font-size.4xl` |
 | `semantic.typography.display.line-height` | `text-display` | `primitive.line-height.1000` |
 | `semantic.typography.display.font-weight` | `text-display` | `primitive.font-weight.500` |
@@ -124,6 +124,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `semantic.elevation.sm` | `shadow-elevation-sm` | offsetX: `primitive.shadow.offset.0`<br>offsetY: `primitive.shadow.offset.100`<br>blur: `primitive.shadow.blur.200`<br>spread: `primitive.shadow.offset.0`<br>color: `primitive.shadow.color.5` |
 | `semantic.elevation.md` | `shadow-elevation-md` | offsetX: `primitive.shadow.offset.0`<br>offsetY: `primitive.shadow.offset.400`<br>blur: `primitive.shadow.blur.800`<br>spread: `primitive.shadow.offset.0`<br>color: `primitive.shadow.color.10` |
 | `semantic.elevation.lg` | `shadow-elevation-lg` | offsetX: `primitive.shadow.offset.0`<br>offsetY: `primitive.shadow.offset.800`<br>blur: `primitive.shadow.blur.1600`<br>spread: `primitive.shadow.offset.0`<br>color: `primitive.shadow.color.10` |
+| `semantic.elevation.focus` | `shadow-elevation-focus` | offsetX: `primitive.shadow.offset.0`<br>offsetY: `primitive.shadow.offset.0`<br>blur: `primitive.shadow.offset.0`<br>spread: `primitive.shadow.offset.600`<br>color: `primitive.color.white` |
 
 ## De componente
 
@@ -157,6 +158,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.button.border-width.default` | `border-button-border-width-default` | `semantic.border-width.default` |
 | `component.button.border-width.focus` | `outline-button-border-width-focus` | `semantic.border-width.focus` |
 | `component.button.focus-offset` | `outline-offset-button-focus-offset` | `semantic.space.2xs` |
+| `component.button.elevation.focus` | `shadow-button-elevation-focus` | `semantic.elevation.focus` |
 | `component.button.radius` | `rounded-button-radius` | `semantic.radius.full` |
 | `component.button.padding-x.sm` | `px-button-padding-x-sm` | `semantic.space.md` |
 | `component.button.padding-x.md` | `px-button-padding-x-md` | `semantic.space.lg` |
@@ -200,6 +202,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.input.field.border-width.default` | `border-input-field-border-width-default` | `semantic.border-width.default` |
 | `component.input.field.border-width.focus` | `outline-input-field-border-width-focus` | `semantic.border-width.focus` |
 | `component.input.field.focus-offset` | `outline-offset-input-field-focus-offset` | `semantic.space.2xs` |
+| `component.input.field.elevation.focus` | `shadow-input-field-elevation-focus` | `semantic.elevation.focus` |
 | `component.input.field.radius` | `rounded-input-field-radius` | `semantic.radius.md` |
 | `component.input.field.padding-x` | `px-input-field-padding-x` | `semantic.space.md` |
 | `component.input.field.height.sm` | `h-input-field-height-sm` | `semantic.size.control.sm` |

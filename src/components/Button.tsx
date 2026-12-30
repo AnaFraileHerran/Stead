@@ -66,7 +66,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-button-gap rounded-button-radius font-button-font-family font-button-font-weight whitespace-nowrap transition-colors focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus disabled:pointer-events-none disabled:text-button-text-neutral-disabled ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-button-gap rounded-button-radius font-button-font-family font-button-font-weight whitespace-nowrap transition-colors focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus disabled:pointer-events-none disabled:text-button-text-neutral-disabled ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}
     >
       {IconLeft && (

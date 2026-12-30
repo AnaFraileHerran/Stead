@@ -112,6 +112,7 @@
   --shadow-elevation-sm: var(--semantic-elevation-sm);
   --shadow-elevation-md: var(--semantic-elevation-md);
   --shadow-elevation-lg: var(--semantic-elevation-lg);
+  --shadow-elevation-focus: var(--semantic-elevation-focus);
   --color-button-background-brand: var(--component-button-background-brand-default-default);
   --color-button-background-brand-hover: var(--component-button-background-brand-default-hover);
   --color-button-background-brand-pressed: var(--component-button-background-brand-default-pressed);
@@ -138,6 +139,7 @@
   --border-width-button-border-width-default: var(--component-button-border-width-default);
   --outline-width-button-border-width-focus: var(--component-button-border-width-focus);
   --outline-offset-button-focus-offset: var(--component-button-focus-offset);
+  --shadow-button-elevation-focus: var(--component-button-elevation-focus);
   --radius-button-radius: var(--component-button-radius);
   --spacing-button-padding-x-sm: var(--component-button-padding-x-sm);
   --spacing-button-padding-x-md: var(--component-button-padding-x-md);
@@ -176,6 +178,7 @@
   --border-width-input-field-border-width-default: var(--component-input-field-border-width-default);
   --outline-width-input-field-border-width-focus: var(--component-input-field-border-width-focus);
   --outline-offset-input-field-focus-offset: var(--component-input-field-focus-offset);
+  --shadow-input-field-elevation-focus: var(--component-input-field-elevation-focus);
   --radius-input-field-radius: var(--component-input-field-radius);
   --spacing-input-field-padding-x: var(--component-input-field-padding-x);
   --height-input-field-height-sm: var(--component-input-field-height-sm);
