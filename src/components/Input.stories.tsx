@@ -64,6 +64,14 @@ export const ConIcono: Story = {
   ),
 }
 
+/**
+ * **Prueba de teclado.** Recorre los campos con Tab y comprueba que:
+ * - el foco pasa por el campo normal, el que tiene icono y el que tiene un error, en orden, y se salta el desactivado;
+ * - en cada uno se ve el anillo de foco doble;
+ * - se puede escribir en el campo que tiene el foco.
+ *
+ * El resultado está en la pestaña «Interactions».
+ */
 export const Teclado: Story = {
   render: () => (
     <div className="grid max-w-sm gap-5">

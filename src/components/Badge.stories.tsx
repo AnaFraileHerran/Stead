@@ -62,6 +62,11 @@ export const ConIcono: Story = {
   ),
 }
 
+/**
+ * **Prueba de teclado.** Comprueba que Tab no para en la etiqueta, porque no es interactiva.
+ *
+ * El resultado está en la pestaña «Interactions».
+ */
 export const Teclado: Story = {
   args: { variant: 'success', icon: IconCheck, children: 'Tomada' },
   play: async ({ canvasElement, step }) => {
