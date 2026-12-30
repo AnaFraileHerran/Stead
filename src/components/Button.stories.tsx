@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { IconArrowRight, IconPlus } from '@tabler/icons-react'
+import { IconArrowRight, IconPlus, IconTrash } from '@tabler/icons-react'
 import { useState } from 'react'
 import { expect, fn, userEvent } from 'storybook/test'
 import { recorrerConTab } from '../stories/teclado/recorrer'
@@ -62,6 +62,12 @@ export const ConIcono: Story = {
   ),
 }
 
+/** Sin texto a la vista, el nombre va en `aria-label` y dice qué hace el botón, no qué se ve. */
+export const SoloIcono: Story = {
+  name: 'Solo icono',
+  args: { children: undefined, variant: 'secondary', iconLeft: IconTrash, 'aria-label': 'Borrar receta' },
+}
+
 export const Estados: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
@@ -78,7 +84,7 @@ export const AnchoCompleto: Story = {
 }
 
 /** Un botón que se pone a cargar al pulsarlo, como al guardar una toma. */
-function BotonQueCarga({ onClick }: ButtonProps) {
+function BotonQueCarga({ onClick }: Pick<ButtonProps, 'onClick'>) {
   const [cargando, setCargando] = useState(false)
   return (
     <Button

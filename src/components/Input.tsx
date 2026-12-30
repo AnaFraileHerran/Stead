@@ -7,8 +7,11 @@ const sizes = {
   lg: 'h-input-field-height-lg text-input-field-font-size-lg leading-input-field-line-height-lg',
 }
 
-export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
-  /** Nombre del campo. Siempre visible. */
+/** El nombre del campo es su label, a la vista: con un aria-label se oiría otro distinto. */
+type SinOtroNombre = { 'aria-label'?: never; 'aria-labelledby'?: never }
+
+export type InputProps = Omit<ComponentProps<'input'>, 'size' | 'aria-label' | 'aria-labelledby'> & SinOtroNombre & {
+  /** Nombre del campo. Siempre visible, y es el que lee el lector de pantalla. */
   label: string
   /** Ayuda debajo del campo. Se oculta si hay error. */
   hint?: string
@@ -54,13 +57,14 @@ export function Input({
         className={`flex items-center rounded-input-field-radius border-input-field-border-width-default bg-input-field-background-neutral has-focus-visible:outline-input-field-border-width-focus has-focus-visible:outline-offset-input-field-focus-offset has-focus-visible:outline-input-field-border-focus has-focus-visible:shadow-input-field-elevation-focus has-disabled:bg-input-field-background-neutral-disabled ${sizes[size]} ${error ? 'border-input-field-border-error' : 'border-input-field-border-neutral-strong'}`}
       >
         {LeadingIcon && (
-          // Es una etiqueta para que, al pulsar el icono, se active el campo.
-          <label
-            htmlFor={inputId}
+          // Es un adorno: el nombre del campo es solo su label. Al pulsarlo se activa el campo.
+          <span
+            aria-hidden="true"
+            onClick={(evento) => (evento.currentTarget.nextElementSibling as HTMLInputElement).focus()}
             className="flex h-full shrink-0 items-center pr-input-field-gap pl-input-field-padding-x text-input-field-icon-neutral-subtle"
           >
-            <LeadingIcon aria-hidden="true" className="size-input-field-icon-size" />
-          </label>
+            <LeadingIcon className="size-input-field-icon-size" />
+          </span>
         )}
         <input
           id={inputId}
