@@ -51,3 +51,21 @@ const alias = (ruta: string) => (buscar(`semantic.${ruta}`) as { $value: unknown
 export const color = (ruta: string) => colorCss(resolver<Color>(alias(`color.${ruta}`)))
 export const medida = (ruta: string) => css(resolver<Medida>(alias(ruta)))
 export const numero = (ruta: string) => resolver<number>(alias(ruta))
+
+/** El valor de un token semántico de color, para medirlo. */
+export const valorDeColor = (ruta: string) => resolver<Color>(alias(`color.${ruta}`))
+
+/** Cuánta luz da un color, de 0 (negro) a 1 (blanco), con la fórmula de WCAG 2.2. */
+function luminancia({ hex }: Color) {
+  const [rojo, verde, azul] = [1, 3, 5].map((inicio) => {
+    const canal = parseInt(hex.slice(inicio, inicio + 2), 16) / 255
+    return canal <= 0.04045 ? canal / 12.92 : ((canal + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * rojo + 0.7152 * verde + 0.0722 * azul
+}
+
+/** El contraste entre dos colores opacos: de 1 (iguales) a 21 (negro sobre blanco). */
+export function contraste(uno: Color, otro: Color) {
+  const [oscura, clara] = [luminancia(uno), luminancia(otro)].sort((a, b) => a - b)
+  return (clara + 0.05) / (oscura + 0.05)
+}
