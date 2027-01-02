@@ -132,7 +132,7 @@ component.[componente].[parte].[element].[role].[modifier].[state]
 
 Por ejemplo: `component.button.background.brand.default.hover` = `{semantic.color.background.brand.default.hover}`.
 
-- **`parte`** solo se pone si el componente tiene varias piezas con estilos distintos, como `label`, `field` y `message` en Input: `component.input.message.text.error.default.default`.
+- **`parte`** solo se pone si el componente tiene varias piezas con estilos distintos, como `label`, `field` y `message` en Input: `component.input.message.text.error.default.default`. En Button, `icon-only` reúne lo que cambia cuando el botón es solo un icono: `component.button.icon-only.width.md`.
 - **`role`** es el del color, no la variante. La variante se explica en la `$description`: el fondo `brand` de Button es el de la variante `primary`, y el fondo `error` es el de la variante `error`.
 - El nombre del componente va en minúsculas y, si tiene varias palabras, separado por guiones (`date-picker`).
 
@@ -142,7 +142,7 @@ Los que no son de color se llaman por la propiedad, y llevan la talla solo si ca
 |---|---|
 | `padding`, `padding-x`, `padding-y` | El margen interior: entero, a los lados, o arriba y abajo |
 | `gap` | La separación entre las piezas de dentro |
-| `height`, `icon-size`, `size` | La altura, el tamaño del icono y el de una pieza cuadrada, como el recuadro del icono |
+| `height`, `width`, `icon-size`, `size` | La altura, el ancho, el tamaño del icono y el de una pieza cuadrada, como el recuadro del icono |
 | `radius`, `border-width`, `elevation` | Las esquinas, el grosor del borde y la sombra |
 | `focus-offset` | La separación entre el control y su indicador de foco |
 | `font-family`, `font-size`, `line-height`, `font-weight` | El texto. La letra se pone una vez por componente |
@@ -156,7 +156,7 @@ Por ejemplo: `component.button.padding-x.md` = `{semantic.space.lg}` y `componen
 | Tipografía | `typography.[estilo].[propiedad]` | Estilo: `display`, `heading`, `title`, `body`, `label`, `caption`. Propiedad: `font-size`, `line-height`, `font-weight` |
 | Familia tipográfica | `font-family.[uso]` | `default` |
 | Espaciado | `space.[talla]` | `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` |
-| Tamaño | `size.[uso].[talla]` | Uso: `control` (solo la altura), `icon`, `icon-box`. Talla: `sm`, `md`, `lg` |
+| Tamaño | `size.[uso].[talla]` | Uso: `control` (la altura, y también el ancho de un botón de solo icono), `icon`, `icon-box`. Talla: `sm`, `md`, `lg` |
 | Radio | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
 | Grosor de borde | `border-width.[uso]` | `default`, `strong`, `focus` |
 | Sombra | `elevation.[talla]` | `sm`, `md`, `lg` y `focus`, el anillo blanco exterior del foco |

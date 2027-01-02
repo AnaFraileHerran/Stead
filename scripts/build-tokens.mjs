@@ -77,6 +77,7 @@ const utilidades = {
   'padding-y': ['py', 'spacing'],
   gap: ['gap', 'spacing'],
   height: ['h', 'height'],
+  width: ['w', 'width'],
   'icon-size': ['size', 'size'],
   size: ['size', 'size'],
   radius: ['rounded', 'radius'],
@@ -182,7 +183,7 @@ const tokensMd = `<!-- ${aviso} -->
 
 Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 
-- **La clase se forma con la utilidad de Tailwind y el nombre del token:** \`bg-\` pinta el fondo, \`text-\` el texto o el icono, \`border-\` el borde, \`outline-\` el foco, \`rounded-\` las esquinas, \`h-\` la altura, \`size-\` el tamaño de un icono y \`shadow-\` la sombra.
+- **La clase se forma con la utilidad de Tailwind y el nombre del token:** \`bg-\` pinta el fondo, \`text-\` el texto o el icono, \`border-\` el borde, \`outline-\` el foco, \`rounded-\` las esquinas, \`h-\` la altura, \`w-\` el ancho, \`size-\` el tamaño de un icono y \`shadow-\` la sombra.
 - **En los colores no se escribe \`default\`.**
 - **Los estilos de texto reúnen tres tokens en una clase:** \`text-heading\` pone el tamaño, el interlineado y el peso.
 - **Para un solo lado se cambia solo la utilidad:** \`pl-\` (izquierda) o \`pr-\` (derecha) en vez de \`px-\`, con el mismo nombre detrás.

@@ -20,9 +20,22 @@ const iconColors = {
 }
 
 const sizes = {
-  sm: 'h-button-height-sm px-button-padding-x-sm text-button-font-size-sm leading-button-line-height-sm',
-  md: 'h-button-height-md px-button-padding-x-md text-button-font-size-md leading-button-line-height-md',
-  lg: 'h-button-height-lg px-button-padding-x-lg text-button-font-size-lg leading-button-line-height-lg',
+  sm: 'h-button-height-sm text-button-font-size-sm leading-button-line-height-sm',
+  md: 'h-button-height-md text-button-font-size-md leading-button-line-height-md',
+  lg: 'h-button-height-lg text-button-font-size-lg leading-button-line-height-lg',
+}
+
+const paddings = {
+  sm: 'px-button-padding-x-sm',
+  md: 'px-button-padding-x-md',
+  lg: 'px-button-padding-x-lg',
+}
+
+/** El botón de solo icono es igual de ancho que de alto. */
+const iconOnlyWidths = {
+  sm: 'w-button-icon-only-width-sm',
+  md: 'w-button-icon-only-width-md',
+  lg: 'w-button-icon-only-width-lg',
 }
 
 const iconSizes = {
@@ -65,6 +78,10 @@ export function Button({
   ...props
 }: ButtonProps) {
   const IconStart = isLoading ? IconLoader2 : iconStart
+  const iconOnly = children == null && !(IconStart && IconEnd)
+  // Solo se pone un margen y un ancho, para que no compitan dos clases.
+  const padding = iconOnly ? 'px-button-icon-only-padding-x' : paddings[size]
+  const width = fullWidth ? 'w-full' : iconOnly ? iconOnlyWidths[size] : ''
   const iconClass = `shrink-0 ${iconSizes[size]} ${iconColors[variant]} group-aria-disabled/button:text-button-icon-neutral-disabled`
 
   return (
@@ -74,7 +91,7 @@ export function Button({
       // Mientras carga no se usa «disabled», que le quitaría el foco a quien lo acaba de pulsar con el teclado.
       aria-disabled={disabled || isLoading || undefined}
       aria-busy={isLoading || undefined}
-      className={`group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-button-gap rounded-button-radius font-button-font-family font-button-font-weight whitespace-nowrap transition-colors focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus aria-disabled:pointer-events-none aria-disabled:text-button-text-neutral-disabled ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-button-gap rounded-button-radius font-button-font-family font-button-font-weight whitespace-nowrap transition-colors focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus aria-disabled:pointer-events-none aria-disabled:text-button-text-neutral-disabled ${variants[variant]} ${sizes[size]} ${padding} ${width} ${className}`}
       onClick={isLoading ? (evento) => evento.preventDefault() : onClick}
       {...props}
     >

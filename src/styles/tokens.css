@@ -301,6 +301,10 @@
   --component-button-line-height-md: var(--semantic-typography-label-line-height);
   --component-button-line-height-lg: var(--semantic-typography-body-line-height);
   --component-button-font-weight: var(--semantic-typography-label-font-weight);
+  --component-button-icon-only-width-sm: var(--semantic-size-control-sm);
+  --component-button-icon-only-width-md: var(--semantic-size-control-md);
+  --component-button-icon-only-width-lg: var(--semantic-size-control-lg);
+  --component-button-icon-only-padding-x: var(--semantic-space-none);
   --component-input-gap: var(--semantic-space-sm);
   --component-input-font-family: var(--semantic-font-family-default);
   --component-input-label-text-neutral-default-default: var(--semantic-color-text-neutral-default-default);
