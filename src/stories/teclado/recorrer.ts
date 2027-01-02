@@ -4,7 +4,7 @@ import { expect, userEvent, waitFor } from 'storybook/test'
 // Siguen la regla de navegación por teclado de docs/accesibilidad.md.
 
 /** Comprueba que se ve el anillo de foco doble: por dentro el token de foco y por fuera el blanco. */
-async function comprobarAnillo(elemento: HTMLElement) {
+export async function comprobarAnillo(elemento: HTMLElement) {
   // Una caja con los tokens del anillo, para comparar con lo que pinta el navegador.
   const modelo = document.createElement('div')
   modelo.style.cssText =

@@ -98,12 +98,13 @@ export function Fondos() {
           <div
             style={{ ...caja, ...estilo('body'), background: tinta(token), color: color(textoPara(token.nombre)) }}
           >
-            Ibuprofeno 400 mg
+            {!token.nombre.includes('.overlay.') && 'Ibuprofeno 400 mg'}
           </div>
           <Ficha
             token={token}
             medicion={
-              <Contraste
+              // El velo no lleva texto encima: no tiene contraste que medir.
+              !token.nombre.includes('.overlay.') && <Contraste
                 uno={valorDeColor(textoPara(token.nombre))}
                 otro={resolver<Color>(token.valor)}
                 minimo={4.5}
@@ -299,6 +300,9 @@ export function Espaciado() {
 function MuestraDeTamano({ nombre, lado }: { nombre: string; lado: string }) {
   if (nombre.startsWith('size.icon.'))
     return <IconPill style={{ width: lado, height: lado }} color={color('icon.brand.default.default')} aria-hidden="true" />
+  // Un ancho máximo se enseña como una barra, que se corta si no cabe.
+  if (nombre.startsWith('size.container.'))
+    return <div style={{ width: lado, maxWidth: '100%', height: 24, background: color('background.brand.default.default') }} />
   return (
     <div
       style={{

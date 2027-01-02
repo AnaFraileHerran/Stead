@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
 const leer = (ruta) => JSON.parse(readFileSync(join(raiz, ruta), 'utf8'))
 const archivo = leer('tokens/tokens.json')
-const { groups, rules } = leer('tokens/contrast-pairs.json')
+const { groups, rules, notMeasured } = leer('tokens/contrast-pairs.json')
 
 // 1. Leer los colores semánticos
 
@@ -24,7 +24,12 @@ const listar = (nodo, ruta) =>
         .filter(([parte]) => !parte.startsWith('$'))
         .flatMap(([parte, hijo]) => listar(hijo, `${ruta}.${parte}`))
 
-const colores = listar(archivo.semantic.color, 'color')
+const todosLosColores = listar(archivo.semantic.color, 'color')
+// Lo que no lleva nada encima, como el velo de un diálogo, se deja fuera a propósito en contrast-pairs.json.
+for (const nombre of notMeasured.tokens) {
+  if (!todosLosColores.some((color) => color.nombre === nombre)) throw new Error(`${nombre} no corresponde a ningún token.`)
+}
+const colores = todosLosColores.filter(({ nombre }) => !notMeasured.tokens.includes(nombre))
 for (const { nombre, alpha = 1 } of colores) {
   if (alpha !== 1) throw new Error(`${nombre} es transparente: su contraste depende de lo que tenga detrás.`)
 }
@@ -115,6 +120,10 @@ ${resultados
   })
   .join('\n')}
 | **Total** | | **${todas.length}** | **${todas.length - fallos.length}** | **${fallos.length}** | |
+
+## Colores que no se miden
+
+${notMeasured.tokens.map((nombre) => `\`${nombre}\``).join(', ')}. ${notMeasured.reason}
 
 ## Parejas que no pasan
 

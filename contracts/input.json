@@ -5,7 +5,7 @@
   "import": "import { Input } from '../components'",
   "purpose": "Recoge un dato corto, de una línea, que la persona escribe, como su correo o la fecha de una cita.",
   "neverUseFor": [
-    "Escribir textos de varias líneas: Stead DS aún no tiene ese componente. Hay que proponerlo.",
+    "Escribir textos de varias líneas: usa Textarea.",
     "Elegir entre opciones cerradas: Stead DS aún no tiene un selector. Hay que proponerlo.",
     "Enseñar un dato que no se puede cambiar: se escribe como texto."
   ],
@@ -263,7 +263,7 @@
     "mustEscalateToDS": [
       "Un tamaño o un estado nuevos.",
       "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía.",
-      "Un componente nuevo para otro tipo de dato, como un selector o un texto de varias líneas."
+      "Un componente nuevo para otro tipo de dato, como un selector."
     ]
   },
   "guidelines": [],

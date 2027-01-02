@@ -4,7 +4,7 @@
 
 Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 
-- **La clase se forma con la utilidad de Tailwind y el nombre del token:** `bg-` pinta el fondo, `text-` el texto o el icono, `border-` el borde, `outline-` el foco, `rounded-` las esquinas, `h-` la altura, `w-` el ancho, `size-` el tamaño de un icono y `shadow-` la sombra.
+- **La clase se forma con la utilidad de Tailwind y el nombre del token:** `bg-` pinta el fondo, `text-` el texto o el icono, `border-` el borde, `outline-` el foco, `rounded-` las esquinas, `h-` la altura, `w-` el ancho, `max-w-` el ancho máximo, `min-h-` la altura mínima, `size-` el tamaño de un icono y `shadow-` la sombra.
 - **En los colores no se escribe `default`.**
 - **Los estilos de texto reúnen tres tokens en una clase:** `text-heading` pone el tamaño, el interlineado y el peso.
 - **Para un solo lado se cambia solo la utilidad:** `pl-` (izquierda) o `pr-` (derecha) en vez de `px-`, con el mismo nombre detrás.
@@ -22,6 +22,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `semantic.color.background.neutral.strong.default` | `bg-background-neutral-strong` | `primitive.color.slate.200` |
 | `semantic.color.background.neutral.raised.default` | `bg-background-neutral-raised` | `primitive.color.white` |
 | `semantic.color.background.neutral.inverted.default` | `bg-background-neutral-inverted` | `primitive.color.slate.900` |
+| `semantic.color.background.neutral.overlay.default` | `bg-background-neutral-overlay` | `primitive.shadow.color.25` |
 | `semantic.color.background.brand.default.default` | `bg-background-brand` | `primitive.color.brand.800` |
 | `semantic.color.background.brand.default.hover` | `bg-background-brand-hover` | `primitive.color.brand.900` |
 | `semantic.color.background.brand.default.pressed` | `bg-background-brand-pressed` | `primitive.color.brand.950` |
@@ -112,6 +113,7 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `semantic.size.icon.md` | `size-icon-md` | `primitive.spacing.500` |
 | `semantic.size.icon.lg` | `size-icon-lg` | `primitive.spacing.600` |
 | `semantic.size.icon-box.md` | `size-icon-box-md` | `primitive.spacing.1000` |
+| `semantic.size.container.sm` | `max-w-size-container-sm` | `primitive.spacing.11200` |
 | `semantic.radius.none` | `rounded-radius-none` | `primitive.radius.0` |
 | `semantic.radius.sm` | `rounded-radius-sm` | `primitive.radius.100` |
 | `semantic.radius.md` | `rounded-radius-md` | `primitive.radius.200` |
@@ -305,3 +307,111 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.badge.line-height.sm` | `leading-badge-line-height-sm` | `semantic.typography.caption.line-height` |
 | `component.badge.line-height.md` | `leading-badge-line-height-md` | `semantic.typography.label.line-height` |
 | `component.badge.font-weight` | `font-badge-font-weight` | `semantic.typography.label.font-weight` |
+
+### Textarea
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `component.textarea.gap` | `gap-textarea-gap` | `semantic.space.sm` |
+| `component.textarea.font-family` | `font-textarea-font-family` | `semantic.font-family.default` |
+| `component.textarea.label.text.neutral.default.default` | `text-textarea-label-text-neutral` | `semantic.color.text.neutral.default.default` |
+| `component.textarea.label.text.error.default.default` | `text-textarea-label-text-error` | `semantic.color.text.error.default.default` |
+| `component.textarea.label.font-size` | `text-textarea-label-font-size` | `semantic.typography.label.font-size` |
+| `component.textarea.label.line-height` | `leading-textarea-label-line-height` | `semantic.typography.label.line-height` |
+| `component.textarea.label.font-weight` | `font-textarea-label-font-weight` | `semantic.typography.label.font-weight` |
+| `component.textarea.field.background.neutral.default.default` | `bg-textarea-field-background-neutral` | `semantic.color.background.neutral.default.default` |
+| `component.textarea.field.background.neutral.default.disabled` | `bg-textarea-field-background-neutral-disabled` | `semantic.color.background.neutral.default.disabled` |
+| `component.textarea.field.text.neutral.default.default` | `text-textarea-field-text-neutral` | `semantic.color.text.neutral.default.default` |
+| `component.textarea.field.text.neutral.default.disabled` | `text-textarea-field-text-neutral-disabled` | `semantic.color.text.neutral.default.disabled` |
+| `component.textarea.field.text.neutral.subtle.default` | `text-textarea-field-text-neutral-subtle` | `semantic.color.text.neutral.subtle.default` |
+| `component.textarea.field.border.neutral.strong.default` | `border-textarea-field-border-neutral-strong` | `semantic.color.border.neutral.strong.default` |
+| `component.textarea.field.border.error.default.default` | `border-textarea-field-border-error` | `semantic.color.border.error.default.default` |
+| `component.textarea.field.border.focus.default.default` | `outline-textarea-field-border-focus` | `semantic.color.border.focus.default.default` |
+| `component.textarea.field.border-width.default` | `border-textarea-field-border-width-default` | `semantic.border-width.default` |
+| `component.textarea.field.border-width.focus` | `outline-textarea-field-border-width-focus` | `semantic.border-width.focus` |
+| `component.textarea.field.focus-offset` | `outline-offset-textarea-field-focus-offset` | `semantic.space.2xs` |
+| `component.textarea.field.elevation.focus` | `shadow-textarea-field-elevation-focus` | `semantic.elevation.focus` |
+| `component.textarea.field.radius` | `rounded-textarea-field-radius` | `semantic.radius.md` |
+| `component.textarea.field.padding-x` | `px-textarea-field-padding-x` | `semantic.space.md` |
+| `component.textarea.field.padding-y.sm` | `py-textarea-field-padding-y-sm` | `semantic.space.xs` |
+| `component.textarea.field.padding-y.md` | `py-textarea-field-padding-y-md` | `semantic.space.sm` |
+| `component.textarea.field.padding-y.lg` | `py-textarea-field-padding-y-lg` | `semantic.space.md` |
+| `component.textarea.field.min-height.sm` | `min-h-textarea-field-min-height-sm` | `semantic.size.control.sm` |
+| `component.textarea.field.min-height.md` | `min-h-textarea-field-min-height-md` | `semantic.size.control.md` |
+| `component.textarea.field.min-height.lg` | `min-h-textarea-field-min-height-lg` | `semantic.size.control.lg` |
+| `component.textarea.field.font-size.sm` | `text-textarea-field-font-size-sm` | `semantic.typography.label.font-size` |
+| `component.textarea.field.font-size.md` | `text-textarea-field-font-size-md` | `semantic.typography.label.font-size` |
+| `component.textarea.field.font-size.lg` | `text-textarea-field-font-size-lg` | `semantic.typography.body.font-size` |
+| `component.textarea.field.line-height.sm` | `leading-textarea-field-line-height-sm` | `semantic.typography.label.line-height` |
+| `component.textarea.field.line-height.md` | `leading-textarea-field-line-height-md` | `semantic.typography.label.line-height` |
+| `component.textarea.field.line-height.lg` | `leading-textarea-field-line-height-lg` | `semantic.typography.body.line-height` |
+| `component.textarea.field.font-weight` | `font-textarea-field-font-weight` | `semantic.typography.body.font-weight` |
+| `component.textarea.message.text.neutral.subtle.default` | `text-textarea-message-text-neutral-subtle` | `semantic.color.text.neutral.subtle.default` |
+| `component.textarea.message.text.error.default.default` | `text-textarea-message-text-error` | `semantic.color.text.error.default.default` |
+| `component.textarea.message.icon.error.default.default` | `text-textarea-message-icon-error` | `semantic.color.icon.error.default.default` |
+| `component.textarea.message.gap` | `gap-textarea-message-gap` | `semantic.space.sm` |
+| `component.textarea.message.icon-size` | `size-textarea-message-icon-size` | `semantic.size.icon.sm` |
+| `component.textarea.message.font-size` | `text-textarea-message-font-size` | `semantic.typography.label.font-size` |
+| `component.textarea.message.line-height` | `leading-textarea-message-line-height` | `semantic.typography.label.line-height` |
+| `component.textarea.message.font-weight` | `font-textarea-message-font-weight` | `semantic.typography.body.font-weight` |
+
+### Dialog
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `component.dialog.font-family` | `font-dialog-font-family` | `semantic.font-family.default` |
+| `component.dialog.backdrop.background.neutral.overlay.default` | `bg-dialog-backdrop-background-neutral-overlay` | `semantic.color.background.neutral.overlay.default` |
+| `component.dialog.backdrop.padding` | `p-dialog-backdrop-padding` | `semantic.space.lg` |
+| `component.dialog.background.neutral.raised.default` | `bg-dialog-background-neutral-raised` | `semantic.color.background.neutral.raised.default` |
+| `component.dialog.radius` | `rounded-dialog-radius` | `semantic.radius.xl` |
+| `component.dialog.elevation` | `shadow-dialog-elevation` | `semantic.elevation.lg` |
+| `component.dialog.max-width` | `max-w-dialog-max-width` | `semantic.size.container.sm` |
+| `component.dialog.padding-x` | `px-dialog-padding-x` | `semantic.space.xl` |
+| `component.dialog.padding-y` | `py-dialog-padding-y` | `semantic.space.xl` |
+| `component.dialog.gap` | `gap-dialog-gap` | `semantic.space.lg` |
+| `component.dialog.header.gap` | `gap-dialog-header-gap` | `semantic.space.md` |
+| `component.dialog.header.padding-x` | `px-dialog-header-padding-x` | `semantic.space.lg` |
+| `component.dialog.title.text.neutral.default.default` | `text-dialog-title-text-neutral` | `semantic.color.text.neutral.default.default` |
+| `component.dialog.title.font-size` | `text-dialog-title-font-size` | `semantic.typography.title.font-size` |
+| `component.dialog.title.line-height` | `leading-dialog-title-line-height` | `semantic.typography.title.line-height` |
+| `component.dialog.title.font-weight` | `font-dialog-title-font-weight` | `semantic.typography.title.font-weight` |
+| `component.dialog.body.text.neutral.subtle.default` | `text-dialog-body-text-neutral-subtle` | `semantic.color.text.neutral.subtle.default` |
+| `component.dialog.body.font-size` | `text-dialog-body-font-size` | `semantic.typography.body.font-size` |
+| `component.dialog.body.line-height` | `leading-dialog-body-line-height` | `semantic.typography.body.line-height` |
+| `component.dialog.body.font-weight` | `font-dialog-body-font-weight` | `semantic.typography.body.font-weight` |
+| `component.dialog.footer.gap` | `gap-dialog-footer-gap` | `semantic.space.sm` |
+
+### Toast
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `component.toast.font-family` | `font-toast-font-family` | `semantic.font-family.default` |
+| `component.toast.viewport.padding` | `p-toast-viewport-padding` | `semantic.space.xl` |
+| `component.toast.background.neutral.raised.default` | `bg-toast-background-neutral-raised` | `semantic.color.background.neutral.raised.default` |
+| `component.toast.background.info.subtle.default` | `bg-toast-background-info-subtle` | `semantic.color.background.info.subtle.default` |
+| `component.toast.background.success.subtle.default` | `bg-toast-background-success-subtle` | `semantic.color.background.success.subtle.default` |
+| `component.toast.background.warning.subtle.default` | `bg-toast-background-warning-subtle` | `semantic.color.background.warning.subtle.default` |
+| `component.toast.background.error.subtle.default` | `bg-toast-background-error-subtle` | `semantic.color.background.error.subtle.default` |
+| `component.toast.text.neutral.default.default` | `text-toast-text-neutral` | `semantic.color.text.neutral.default.default` |
+| `component.toast.icon.neutral.default.default` | `text-toast-icon-neutral` | `semantic.color.icon.neutral.default.default` |
+| `component.toast.icon.info.default.default` | `text-toast-icon-info` | `semantic.color.icon.info.default.default` |
+| `component.toast.icon.success.default.default` | `text-toast-icon-success` | `semantic.color.icon.success.default.default` |
+| `component.toast.icon.warning.default.default` | `text-toast-icon-warning` | `semantic.color.icon.warning.default.default` |
+| `component.toast.icon.error.default.default` | `text-toast-icon-error` | `semantic.color.icon.error.default.default` |
+| `component.toast.border.neutral.default.default` | `border-toast-border-neutral` | `semantic.color.border.neutral.default.default` |
+| `component.toast.border.info.subtle.default` | `border-toast-border-info-subtle` | `semantic.color.border.info.subtle.default` |
+| `component.toast.border.success.subtle.default` | `border-toast-border-success-subtle` | `semantic.color.border.success.subtle.default` |
+| `component.toast.border.warning.subtle.default` | `border-toast-border-warning-subtle` | `semantic.color.border.warning.subtle.default` |
+| `component.toast.border.error.subtle.default` | `border-toast-border-error-subtle` | `semantic.color.border.error.subtle.default` |
+| `component.toast.border-width` | `border-toast-border-width` | `semantic.border-width.default` |
+| `component.toast.radius` | `rounded-toast-radius` | `semantic.radius.lg` |
+| `component.toast.elevation` | `shadow-toast-elevation` | `semantic.elevation.lg` |
+| `component.toast.max-width` | `max-w-toast-max-width` | `semantic.size.container.sm` |
+| `component.toast.padding-x` | `px-toast-padding-x` | `semantic.space.lg` |
+| `component.toast.padding-y` | `py-toast-padding-y` | `semantic.space.md` |
+| `component.toast.gap` | `gap-toast-gap` | `semantic.space.md` |
+| `component.toast.icon-size` | `size-toast-icon-size` | `semantic.size.icon.md` |
+| `component.toast.font-size` | `text-toast-font-size` | `semantic.typography.label.font-size` |
+| `component.toast.line-height` | `leading-toast-line-height` | `semantic.typography.label.line-height` |
+| `component.toast.font-weight` | `font-toast-font-weight` | `semantic.typography.label.font-weight` |
+| `component.toast.close.padding` | `p-toast-close-padding` | `semantic.space.sm` |

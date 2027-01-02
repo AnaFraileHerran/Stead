@@ -1,0 +1,166 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Toast",
+  "file": "src/components/Toast.tsx",
+  "import": "import { Toast } from '../components'",
+  "purpose": "Confirma algo que acaba de pasar, sin interrumpir, como que se ha marcado una toma.",
+  "neverUseFor": [
+    "Pedir una decisión: usa Dialog.",
+    "Explicar el error de un campo: va en su errorMessage.",
+    "Etiquetar el estado de algo que sigue en la pantalla, como una receta caducada: usa Badge.",
+    "Enseñar dos a la vez: saldrían uno encima de otro. Apilarlos sería otro componente, y hay que proponerlo."
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "true si el aviso se ve. Lo decide la pantalla: no desaparece solo.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'error'",
+      "default": "neutral",
+      "required": false,
+      "description": "Lo que comunica el aviso. Cada una tiene su color y su icono.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "Lo que pasa al pulsar la X. Si no se indica, no hay X y el aviso lo quita la pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "El texto del aviso: una frase corta.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra. Las pantallas no la usan: el aviso se coloca solo, abajo y en el centro.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": [
+      "open"
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "viewport",
+      "element": "div",
+      "optional": false,
+      "description": "Coloca el aviso abajo, en el centro. Deja pulsar lo que tiene debajo."
+    },
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "La caja del aviso, con su fondo, su borde y su sombra. Solo se ve si está abierto."
+    },
+    {
+      "part": "message",
+      "element": "div",
+      "optional": false,
+      "description": "La zona que lee el lector de pantalla. Existe siempre, aunque esté vacía."
+    },
+    {
+      "part": "icon",
+      "element": "svg",
+      "optional": false,
+      "description": "El icono de la variante."
+    },
+    {
+      "part": "text",
+      "element": "span",
+      "optional": false,
+      "description": "El texto, con children."
+    },
+    {
+      "part": "close",
+      "element": "Button",
+      "optional": true,
+      "description": "La X, con onClose."
+    }
+  ],
+  "tokens": [
+    "component.toast.font-family",
+    "component.toast.viewport.padding",
+    "component.toast.background.neutral.raised.default",
+    "component.toast.background.info.subtle.default",
+    "component.toast.background.success.subtle.default",
+    "component.toast.background.warning.subtle.default",
+    "component.toast.background.error.subtle.default",
+    "component.toast.text.neutral.default.default",
+    "component.toast.icon.neutral.default.default",
+    "component.toast.icon.info.default.default",
+    "component.toast.icon.success.default.default",
+    "component.toast.icon.warning.default.default",
+    "component.toast.icon.error.default.default",
+    "component.toast.border.neutral.default.default",
+    "component.toast.border.info.subtle.default",
+    "component.toast.border.success.subtle.default",
+    "component.toast.border.warning.subtle.default",
+    "component.toast.border.error.subtle.default",
+    "component.toast.border-width",
+    "component.toast.radius",
+    "component.toast.elevation",
+    "component.toast.max-width",
+    "component.toast.padding-x",
+    "component.toast.padding-y",
+    "component.toast.gap",
+    "component.toast.icon-size",
+    "component.toast.font-size",
+    "component.toast.line-height",
+    "component.toast.font-weight",
+    "component.toast.close.padding"
+  ],
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      "Tab: llega a la X, si la hay.",
+      "Enter o Espacio: cierra el aviso, con el foco en la X."
+    ],
+    "notes": [
+      "El lector de pantalla lo lee sin que el foco se mueva. Con warning y error es un alert, que se lee enseguida; con las demás es un status, que espera a que termine lo que está diciendo.",
+      "El componente se deja siempre en la pantalla y se abre con open. Si se añade ya abierto, algunos lectores no lo leen.",
+      "No desaparece solo, para que dé tiempo a leerlo.",
+      "El color no es la única pista: cada variante tiene su icono. El icono está oculto al lector, así que el texto tiene que decir por sí solo si algo ha fallado.",
+      "Sus colores pasan en docs/contraste.md. El borde es decorativo.",
+      "El panel de accesibilidad de Storybook no marca ningún fallo en sus historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir la variante, el texto y si lleva X con sus props.",
+      "Decidir cuándo se abre y cuándo se cierra."
+    ],
+    "mustEscalateToDS": [
+      "Una variante o un icono nuevos.",
+      "Otra posición, apilar varios o que desaparezca solo.",
+      "Añadir una acción, como «Deshacer».",
+      "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ],
+  "guidelines": [],
+  "content": []
+}
