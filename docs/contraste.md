@@ -15,6 +15,10 @@ El contraste de cada color con todos los fondos sobre los que puede ir, según l
 | Iconos inverted sobre fondos fuertes | 3:1 | 60 | 60 | 0 | 4,52:1 |
 | **Total** | | **396** | **396** | **0** | |
 
+## Colores que no se miden
+
+`color.background.neutral.overlay.default`. Es transparente y no lleva nada encima: solo oscurece la pantalla que queda detrás de un diálogo.
+
 ## Parejas que no pasan
 
 Ninguna.

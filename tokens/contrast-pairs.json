@@ -27,6 +27,10 @@
       ]
     }
   },
+  "notMeasured": {
+    "reason": "Es transparente y no lleva nada encima: solo oscurece la pantalla que queda detrás de un diálogo.",
+    "tokens": ["color.background.neutral.overlay.default"]
+  },
   "rules": [
     {
       "name": "Texto normal sobre fondos claros",

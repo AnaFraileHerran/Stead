@@ -78,6 +78,8 @@ const utilidades = {
   gap: ['gap', 'spacing'],
   height: ['h', 'height'],
   width: ['w', 'width'],
+  'min-height': ['min-h', 'min-height'],
+  'max-width': ['max-w', 'container'],
   'icon-size': ['size', 'size'],
   size: ['size', 'size'],
   radius: ['rounded', 'radius'],
@@ -115,6 +117,8 @@ function clasesDe({ ruta, tipo }) {
   }
   // Los controles solo fijan la altura: el ancho depende de su contenido.
   if (cortas[0] === 'size' && cortas[1] === 'control') [utilidad, tema] = utilidades.height
+  // Un contenedor solo fija hasta dónde puede crecer a lo ancho.
+  else if (cortas[0] === 'size' && cortas[1] === 'container') [utilidad, tema] = utilidades['max-width']
 
   // La clase es border-width-default, no border-border-width-default. Igual con font-family-default y size-icon-md.
   else if (capa === 'semantic' && ['border-width', 'font-family', 'size'].includes(propiedad)) {
@@ -183,7 +187,7 @@ const tokensMd = `<!-- ${aviso} -->
 
 Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 
-- **La clase se forma con la utilidad de Tailwind y el nombre del token:** \`bg-\` pinta el fondo, \`text-\` el texto o el icono, \`border-\` el borde, \`outline-\` el foco, \`rounded-\` las esquinas, \`h-\` la altura, \`w-\` el ancho, \`size-\` el tamaño de un icono y \`shadow-\` la sombra.
+- **La clase se forma con la utilidad de Tailwind y el nombre del token:** \`bg-\` pinta el fondo, \`text-\` el texto o el icono, \`border-\` el borde, \`outline-\` el foco, \`rounded-\` las esquinas, \`h-\` la altura, \`w-\` el ancho, \`max-w-\` el ancho máximo, \`min-h-\` la altura mínima, \`size-\` el tamaño de un icono y \`shadow-\` la sombra.
 - **En los colores no se escribe \`default\`.**
 - **Los estilos de texto reúnen tres tokens en una clase:** \`text-heading\` pone el tamaño, el interlineado y el peso.
 - **Para un solo lado se cambia solo la utilidad:** \`pl-\` (izquierda) o \`pr-\` (derecha) en vez de \`px-\`, con el mismo nombre detrás.

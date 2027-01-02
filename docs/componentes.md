@@ -12,6 +12,9 @@ Una fila por componente de `src/components/`. Cuando crees un componente nuevo, 
 | Badge | ✅ | ✅ | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
 | Button | ✅ | ✅ | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
 | Card | ✅ | ✅ | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
+| Dialog | ✅ | ✅ | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
 | Input | ✅ | ✅ | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
+| Textarea | ✅ | ✅ | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
+| Toast | ✅ | ✅ | ✅ | ❌ | El grosor del trazo de los iconos (2, el que trae Tabler). |
 
 Todo lo demás (colores, espacios, alturas, tamaños de icono, bordes, radios, texto y sombras) ya usa las clases de sus tokens de componente. La tabla de clases está en [tokens.md](https://github.com/AnaFraileHerran/Stead/blob/main/docs/tokens.md).

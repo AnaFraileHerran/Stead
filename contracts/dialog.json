@@ -1,0 +1,177 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Dialog",
+  "file": "src/components/Dialog.tsx",
+  "import": "import { Dialog } from '../components'",
+  "purpose": "Interrumpe para pedir una decisión o un dato corto, como confirmar que se borra una receta.",
+  "neverUseFor": [
+    "Confirmar que algo ha salido bien: usa Toast, que no interrumpe.",
+    "Un formulario largo o varios pasos: van en una pantalla.",
+    "Abrir otro diálogo encima."
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "true si está abierto. Lo decide la pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": true,
+      "description": "Lo que pasa al cerrarlo con la X, con Esc o pulsando fuera. Tiene que poner open en false.",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Título del diálogo. Siempre a la vista, y es el nombre que lee el lector de pantalla. Sustituye al title de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "El contenido, debajo del título.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Acciones al final, a la derecha: uno o dos Button.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra. Las pantallas no la usan: el diálogo se coloca solo, en el centro.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": [
+      "open"
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "backdrop",
+      "element": "dialog",
+      "optional": false,
+      "description": "Ocupa toda la pantalla y la tapa con un velo oscuro. Al pulsarlo se cierra el diálogo."
+    },
+    {
+      "part": "panel",
+      "element": "div",
+      "optional": false,
+      "description": "La caja blanca del centro. Si el contenido no cabe, se desplaza por dentro."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": false,
+      "description": "El título y el botón de cerrar."
+    },
+    {
+      "part": "title",
+      "element": "h2",
+      "optional": false,
+      "description": "Dice qué se decide o qué se pide."
+    },
+    {
+      "part": "close",
+      "element": "Button",
+      "optional": false,
+      "description": "La X, arriba a la derecha."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "El contenido, con children."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Las acciones, con footer."
+    }
+  ],
+  "tokens": [
+    "component.dialog.font-family",
+    "component.dialog.backdrop.background.neutral.overlay.default",
+    "component.dialog.backdrop.padding",
+    "component.dialog.background.neutral.raised.default",
+    "component.dialog.radius",
+    "component.dialog.elevation",
+    "component.dialog.max-width",
+    "component.dialog.padding-x",
+    "component.dialog.padding-y",
+    "component.dialog.gap",
+    "component.dialog.header.gap",
+    "component.dialog.header.padding-x",
+    "component.dialog.title.text.neutral.default.default",
+    "component.dialog.title.font-size",
+    "component.dialog.title.line-height",
+    "component.dialog.title.font-weight",
+    "component.dialog.body.text.neutral.subtle.default",
+    "component.dialog.body.font-size",
+    "component.dialog.body.line-height",
+    "component.dialog.body.font-weight",
+    "component.dialog.footer.gap"
+  ],
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      "Tab: pasa por lo que hay dentro del diálogo. No llega a la pantalla de detrás.",
+      "Mayús + Tab: vuelve al anterior.",
+      "Esc: cierra el diálogo.",
+      "Enter o Espacio: pulsa el botón que tiene el foco."
+    ],
+    "notes": [
+      "Usa el elemento dialog de HTML: al abrirlo, el foco entra y el resto de la pantalla queda inactivo; al cerrarlo, el foco vuelve a donde estaba.",
+      "Su nombre es siempre el title a la vista. No admite aria-label ni aria-labelledby.",
+      "El foco empieza en la X, no en la acción: así nadie borra algo sin querer al pulsar Enter.",
+      "Pulsar fuera también lo cierra, y lo escrito se puede perder. Si lleva un campo importante, la pantalla guarda lo escrito o pregunta antes de poner open en false.",
+      "La X siempre está: cerrar no depende solo de Esc ni de pulsar fuera.",
+      "El título es un h2.",
+      "Sus colores pasan en docs/contraste.md. El velo no se mide porque no lleva nada encima.",
+      "El panel de accesibilidad de Storybook no marca ningún fallo en sus historias."
+    ]
+  },
+  "usage": {
+    "scope": "specific",
+    "where": [
+      "Antes de una acción que no se puede deshacer, como borrar una receta.",
+      "Para pedir un dato corto sin salir de la pantalla, como el motivo para anular una cita."
+    ]
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir el título, el contenido y las acciones con sus props.",
+      "Poner dentro otros componentes de Stead DS, como un Textarea."
+    ],
+    "mustEscalateToDS": [
+      "Otro ancho, otra posición u otra forma de cerrarlo.",
+      "Quitar la X.",
+      "Cambiar su aspecto: colores, radios, sombras, medidas o tipografía."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ],
+  "guidelines": [],
+  "content": []
+}

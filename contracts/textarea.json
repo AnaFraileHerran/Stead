@@ -1,0 +1,251 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Textarea",
+  "file": "src/components/Textarea.tsx",
+  "import": "import { Textarea } from '../components'",
+  "purpose": "Recoge un texto de varias líneas, como los síntomas que la persona cuenta antes de una cita.",
+  "neverUseFor": [
+    "Recoger un dato corto, de una línea, como un correo o una fecha: usa Input.",
+    "Elegir entre opciones cerradas: Stead DS aún no tiene un selector. Hay que proponerlo.",
+    "Enseñar un texto que no se puede cambiar: se escribe como texto."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Nombre del campo. Siempre a la vista, y es el que lee el lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ayuda debajo del campo. Se oculta si hay mensaje de error.",
+      "inherited": false
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Marca el campo como no válido, con el borde rojo. Si hay errorMessage, no hace falta.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto que explica el error y cómo arreglarlo. Si existe, el campo se marca como no válido.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño del campo: cambia el texto y el margen interior.",
+      "inherited": false
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "required": false,
+      "description": "Líneas que se ven al principio. Después, la persona puede agrandar el campo.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ejemplo. Desaparece al escribir y no sustituye al label.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Lo que hay escrito, cuando lo controla la pantalla. Va con onChange.",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Lo que hay escrito al empezar, si la pantalla no lo controla.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "(event: ChangeEvent) => void",
+      "default": null,
+      "required": false,
+      "description": "Lo que pasa cada vez que se escribe.",
+      "inherited": true
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Marca el campo como obligatorio y pone un asterisco junto al label.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactiva el campo: no se puede escribir y Tab se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del campo. Si no se indica, se crea uno para unirlo con su label.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra. Las pantallas no la usan: para colocar el componente, se mete en una caja de maquetación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      "focus-visible"
+    ],
+    "authored": [
+      "invalid",
+      "required",
+      "disabled"
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "Agrupa el nombre, el campo y el mensaje."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": false,
+      "description": "El nombre del campo, siempre a la vista."
+    },
+    {
+      "part": "required-mark",
+      "element": "span",
+      "optional": true,
+      "description": "El asterisco de los campos obligatorios. Está oculto al lector, que ya lo sabe por required."
+    },
+    {
+      "part": "field",
+      "element": "textarea",
+      "optional": false,
+      "description": "Donde se escribe. Lleva el fondo, el borde y el anillo de foco, y se agranda hacia abajo."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "El error o la ayuda, debajo del campo. Si hay error, solo sale el error."
+    },
+    {
+      "part": "message-icon",
+      "element": "svg",
+      "optional": true,
+      "description": "Icono de aviso junto al mensaje de error."
+    }
+  ],
+  "tokens": [
+    "component.textarea.gap",
+    "component.textarea.font-family",
+    "component.textarea.label.text.neutral.default.default",
+    "component.textarea.label.text.error.default.default",
+    "component.textarea.label.font-size",
+    "component.textarea.label.line-height",
+    "component.textarea.label.font-weight",
+    "component.textarea.field.background.neutral.default.default",
+    "component.textarea.field.background.neutral.default.disabled",
+    "component.textarea.field.text.neutral.default.default",
+    "component.textarea.field.text.neutral.default.disabled",
+    "component.textarea.field.text.neutral.subtle.default",
+    "component.textarea.field.border.neutral.strong.default",
+    "component.textarea.field.border.error.default.default",
+    "component.textarea.field.border.focus.default.default",
+    "component.textarea.field.border-width.default",
+    "component.textarea.field.border-width.focus",
+    "component.textarea.field.focus-offset",
+    "component.textarea.field.elevation.focus",
+    "component.textarea.field.radius",
+    "component.textarea.field.padding-x",
+    "component.textarea.field.padding-y.sm",
+    "component.textarea.field.padding-y.md",
+    "component.textarea.field.padding-y.lg",
+    "component.textarea.field.min-height.sm",
+    "component.textarea.field.min-height.md",
+    "component.textarea.field.min-height.lg",
+    "component.textarea.field.font-size.sm",
+    "component.textarea.field.font-size.md",
+    "component.textarea.field.font-size.lg",
+    "component.textarea.field.line-height.sm",
+    "component.textarea.field.line-height.md",
+    "component.textarea.field.line-height.lg",
+    "component.textarea.field.font-weight",
+    "component.textarea.message.text.neutral.subtle.default",
+    "component.textarea.message.text.error.default.default",
+    "component.textarea.message.icon.error.default.default",
+    "component.textarea.message.gap",
+    "component.textarea.message.icon-size",
+    "component.textarea.message.font-size",
+    "component.textarea.message.line-height",
+    "component.textarea.message.font-weight"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      "Tab: lleva el foco al campo. Se salta el desactivado.",
+      "Mayús + Tab: vuelve al anterior.",
+      "Enter: añade una línea.",
+      "Cualquier letra o número: escribe en el campo que tiene el foco."
+    ],
+    "notes": [
+      "Su nombre es siempre el label a la vista. No admite aria-label ni aria-labelledby.",
+      "El error y la ayuda están unidos al campo con aria-describedby, y un campo no válido lleva aria-invalid. No le pases otro aria-describedby: sustituiría a ese y el mensaje dejaría de leerse.",
+      "Un campo no válido no puede depender solo del borde rojo: errorMessage añade un icono y un texto que dice cómo arreglarlo. Si se usa invalid sin mensaje, la explicación tiene que estar cerca, por escrito.",
+      "El foco se ve con el anillo doble en el campo: por dentro el token de foco y por fuera uno blanco.",
+      "Sus colores pasan en docs/contraste.md, también el texto de ejemplo y el desactivado.",
+      "El panel de accesibilidad de Storybook no marca ningún fallo en sus historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir el tamaño, las líneas, el label, la ayuda y el error con sus props.",
+      "Colocarlo en la pantalla con una caja de maquetación, sin pasarle className."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño o un estado nuevos.",
+      "Cambiar su aspecto: colores, bordes, radios, sombras, medidas o tipografía.",
+      "Añadir un contador de caracteres o un texto con formato, como negritas."
+    ]
+  },
+  "guidelines": [],
+  "content": []
+}

@@ -74,7 +74,7 @@ Los tokens `semantic` de color se nombran con esta fórmula de cinco piezas, sie
 | **category** | El tipo de token. | `color` |
 | **element** | Qué parte de la interfaz se pinta. | `text`, `icon`, `background`, `border` |
 | **role** | Qué significa. | `neutral`, `brand`, `info`, `success`, `warning`, `error`; en `border`, también `focus` |
-| **modifier** | La intensidad o la variante dentro de ese significado. | `default`, `subtle`, `strong`, `inverted`; en `background`, también `raised` |
+| **modifier** | La intensidad o la variante dentro de ese significado. | `default`, `subtle`, `strong`, `inverted`; en `background`, también `raised` y `overlay` |
 | **state** | El estado de interacción. | `default`, `hover`, `pressed`, `disabled` |
 
 **Las cinco piezas se escriben siempre.** Si no hay una intensidad o un estado especial, se pone `default`: `color.text.neutral.default.default`. En el formato de tokens, un nombre no puede ser a la vez un token y un grupo, así que sin esta regla no podrían existir a la vez `color.text.neutral` y `color.text.neutral.subtle`.
@@ -99,6 +99,7 @@ Qué significa cada valor:
   - `subtle`: más suave (por ejemplo, un fondo claro detrás de un aviso, el borde que lo acompaña o un texto secundario).
   - `strong`: más marcado (por ejemplo, el borde de un campo de texto).
   - `raised`: una superficie que se levanta de la página con una sombra. Solo existe en `background`.
+  - `overlay`: el velo transparente que oscurece la pantalla que queda detrás de un diálogo. No lleva texto encima. Solo existe en `background`.
   - `inverted`: lo contrario de lo normal. En `background` es un fondo oscuro; en `text` e `icon`, el color claro que va encima del fondo intenso de su mismo role.
 - **state**
   - `default`: en reposo.
@@ -143,6 +144,7 @@ Los que no son de color se llaman por la propiedad, y llevan la talla solo si ca
 | `padding`, `padding-x`, `padding-y` | El margen interior: entero, a los lados, o arriba y abajo |
 | `gap` | La separación entre las piezas de dentro |
 | `height`, `width`, `icon-size`, `size` | La altura, el ancho, el tamaño del icono y el de una pieza cuadrada, como el recuadro del icono |
+| `max-width`, `min-height` | Hasta dónde puede crecer a lo ancho y hasta dónde puede encoger a lo alto |
 | `radius`, `border-width`, `elevation` | Las esquinas, el grosor del borde y la sombra |
 | `focus-offset` | La separación entre el control y su indicador de foco |
 | `font-family`, `font-size`, `line-height`, `font-weight` | El texto. La letra se pone una vez por componente |
@@ -156,7 +158,7 @@ Por ejemplo: `component.button.padding-x.md` = `{semantic.space.lg}` y `componen
 | Tipografía | `typography.[estilo].[propiedad]` | Estilo: `display`, `heading`, `title`, `body`, `label`, `caption`. Propiedad: `font-size`, `line-height`, `font-weight` |
 | Familia tipográfica | `font-family.[uso]` | `default` |
 | Espaciado | `space.[talla]` | `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` |
-| Tamaño | `size.[uso].[talla]` | Uso: `control` (la altura, y también el ancho de un botón de solo icono), `icon`, `icon-box`. Talla: `sm`, `md`, `lg` |
+| Tamaño | `size.[uso].[talla]` | Uso: `control` (la altura, y también el ancho de un botón de solo icono), `icon`, `icon-box`, `container` (el ancho máximo de una caja que aparece por encima de la pantalla). Talla: `sm`, `md`, `lg` |
 | Radio | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
 | Grosor de borde | `border-width.[uso]` | `default`, `strong`, `focus` |
 | Sombra | `elevation.[talla]` | `sm`, `md`, `lg` y `focus`, el anillo blanco exterior del foco |
