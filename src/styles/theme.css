@@ -159,6 +159,10 @@
   --leading-button-line-height-md: var(--component-button-line-height-md);
   --leading-button-line-height-lg: var(--component-button-line-height-lg);
   --font-weight-button-font-weight: var(--component-button-font-weight);
+  --width-button-icon-only-width-sm: var(--component-button-icon-only-width-sm);
+  --width-button-icon-only-width-md: var(--component-button-icon-only-width-md);
+  --width-button-icon-only-width-lg: var(--component-button-icon-only-width-lg);
+  --spacing-button-icon-only-padding-x: var(--component-button-icon-only-padding-x);
   --spacing-input-gap: var(--component-input-gap);
   --font-input-font-family: var(--component-input-font-family);
   --color-input-label-text-neutral: var(--component-input-label-text-neutral-default-default);

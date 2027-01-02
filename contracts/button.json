@@ -123,7 +123,7 @@
       "part": "container",
       "element": "button",
       "optional": false,
-      "description": "La píldora que se pulsa. Lleva el fondo, el borde y el anillo de foco."
+      "description": "La píldora que se pulsa. Lleva el fondo, el borde y el anillo de foco. Si el botón es solo un icono, es un círculo."
     },
     {
       "part": "icon-start",
@@ -190,7 +190,11 @@
     "component.button.line-height.sm",
     "component.button.line-height.md",
     "component.button.line-height.lg",
-    "component.button.font-weight"
+    "component.button.font-weight",
+    "component.button.icon-only.width.sm",
+    "component.button.icon-only.width.md",
+    "component.button.icon-only.width.lg",
+    "component.button.icon-only.padding-x"
   ],
   "a11y": {
     "role": "button",

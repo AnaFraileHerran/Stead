@@ -4,7 +4,7 @@
 
 Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 
-- **La clase se forma con la utilidad de Tailwind y el nombre del token:** `bg-` pinta el fondo, `text-` el texto o el icono, `border-` el borde, `outline-` el foco, `rounded-` las esquinas, `h-` la altura, `size-` el tamaño de un icono y `shadow-` la sombra.
+- **La clase se forma con la utilidad de Tailwind y el nombre del token:** `bg-` pinta el fondo, `text-` el texto o el icono, `border-` el borde, `outline-` el foco, `rounded-` las esquinas, `h-` la altura, `w-` el ancho, `size-` el tamaño de un icono y `shadow-` la sombra.
 - **En los colores no se escribe `default`.**
 - **Los estilos de texto reúnen tres tokens en una clase:** `text-heading` pone el tamaño, el interlineado y el peso.
 - **Para un solo lado se cambia solo la utilidad:** `pl-` (izquierda) o `pr-` (derecha) en vez de `px-`, con el mismo nombre detrás.
@@ -178,6 +178,10 @@ Qué clase de Tailwind se escribe para usar cada token y a qué token apunta.
 | `component.button.line-height.md` | `leading-button-line-height-md` | `semantic.typography.label.line-height` |
 | `component.button.line-height.lg` | `leading-button-line-height-lg` | `semantic.typography.body.line-height` |
 | `component.button.font-weight` | `font-button-font-weight` | `semantic.typography.label.font-weight` |
+| `component.button.icon-only.width.sm` | `w-button-icon-only-width-sm` | `semantic.size.control.sm` |
+| `component.button.icon-only.width.md` | `w-button-icon-only-width-md` | `semantic.size.control.md` |
+| `component.button.icon-only.width.lg` | `w-button-icon-only-width-lg` | `semantic.size.control.lg` |
+| `component.button.icon-only.padding-x` | `px-button-icon-only-padding-x` | `semantic.space.none` |
 
 ### Input
 
